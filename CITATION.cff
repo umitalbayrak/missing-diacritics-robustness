@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite the article and this software."
+title: "Missing Diacritics in User-Generated Text: code, split identifiers and results"
+authors:
+  - family-names: Albayrak
+    given-names: Ümit
+    affiliation: "Department of Computer Technologies, Ilgın Vocational School, Selçuk University, Konya, Türkiye"
+    orcid: "https://orcid.org/0000-0002-7942-7191"
+version: 1.0.0
+license: MIT
+repository-code: "https://github.com/umitalbayrak/missing-diacritics-robustness"
+keywords: [diacritics, multilingual language models, robustness, sentiment analysis, text normalization]
+preferred-citation:
+  type: article
+  title: "Missing Diacritics in User-Generated Text: A Cross-Lingual Robustness Study of Multilingual Sentiment Classifiers and Low-Cost Remedies"
+  authors:
+    - family-names: Albayrak
+      given-names: Ümit
+      orcid: "https://orcid.org/0000-0002-7942-7191"
+  journal: "IEEE Access"
+  year: 2027
+  notes: "Submitted"

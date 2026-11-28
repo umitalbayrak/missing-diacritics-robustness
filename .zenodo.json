@@ -1,0 +1,9 @@
+{
+  "title": "Missing Diacritics in User-Generated Text: code, split identifiers and results",
+  "upload_type": "software",
+  "description": "Code, hashed split identifiers and text-free results (scores and per-item predictions) for the article 'Missing Diacritics in User-Generated Text: A Cross-Lingual Robustness Study of Multilingual Sentiment Classifiers and Low-Cost Remedies'. No corpus text is redistributed.",
+  "creators": [{"name": "Albayrak, Ümit", "affiliation": "Selçuk University", "orcid": "0000-0002-7942-7191"}],
+  "license": "MIT",
+  "keywords": ["diacritics", "multilingual language models", "robustness", "sentiment analysis", "text normalization", "user-generated text"],
+  "language": "eng"
+}

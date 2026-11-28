@@ -1,0 +1,1081 @@
+tokenizer,lang,word,count,pieces_clean,pieces_stripped
+xlm-roberta-base,vi,viên,851,▁viên,▁vien
+xlm-roberta-base,vi,giảng,625,▁giảng,▁gian g
+xlm-roberta-base,vi,dạy,578,▁dạy,▁day
+xlm-roberta-base,vi,thầy,542,▁thầy,▁thay
+xlm-roberta-base,vi,học,536,▁học,▁hoc
+xlm-roberta-base,vi,bài,408,▁bài,▁bai
+xlm-roberta-base,vi,không,375,▁không,▁k hong
+xlm-roberta-base,vi,tình,365,▁tình,▁tinh
+xlm-roberta-base,vi,có,361,▁có,▁co
+xlm-roberta-base,vi,và,358,▁và,▁va
+xlm-roberta-base,vi,rất,339,▁rất,▁rat
+xlm-roberta-base,vi,nhiệt,326,▁nhiệt,▁nhi et
+xlm-roberta-base,vi,hiểu,324,▁hiểu,▁hie u
+xlm-roberta-base,vi,nhiều,324,▁nhiều,▁nhi eu
+xlm-roberta-base,vi,dễ,261,▁dễ,▁de
+xlm-roberta-base,vi,thực,257,▁thực,▁thu c
+xlm-roberta-base,vi,tập,254,▁tập,▁tap
+xlm-roberta-base,vi,cô,219,▁cô,▁co
+xlm-roberta-base,vi,nên,205,▁nên,▁nen
+xlm-roberta-base,vi,hơn,194,▁hơn,▁hon
+xlm-roberta-base,vi,môn,188,▁môn,▁mon
+xlm-roberta-base,vi,được,187,▁được,▁du oc
+xlm-roberta-base,vi,tâm,186,▁tâm,▁tam
+xlm-roberta-base,vi,thức,184,▁thức,▁thu c
+xlm-roberta-base,vi,kiến,175,▁kiến,▁ki en
+xlm-roberta-base,vi,cần,171,▁cần,▁can
+xlm-roberta-base,vi,với,163,▁với,▁voi
+xlm-roberta-base,vi,lớp,163,▁lớp,▁lop
+xlm-roberta-base,vi,để,163,▁để,▁de
+xlm-roberta-base,vi,tận,163,▁tận,▁tan
+bert-base-multilingual-cased,vi,viên,851,viên,vien
+bert-base-multilingual-cased,vi,giảng,625,giảng,gian ##g
+bert-base-multilingual-cased,vi,dạy,578,dạy,day
+bert-base-multilingual-cased,vi,thầy,542,th ##ầy,thay
+bert-base-multilingual-cased,vi,học,536,học,hoc
+bert-base-multilingual-cased,vi,bài,408,bài,bai
+bert-base-multilingual-cased,vi,không,375,không,k ##hong
+bert-base-multilingual-cased,vi,tình,365,tình,tinh
+bert-base-multilingual-cased,vi,có,361,có,co
+bert-base-multilingual-cased,vi,và,358,và,va
+bert-base-multilingual-cased,vi,rất,339,rất,rat
+bert-base-multilingual-cased,vi,nhiệt,326,nhiệt,n ##hie ##t
+bert-base-multilingual-cased,vi,hiểu,324,hiểu,hie ##u
+bert-base-multilingual-cased,vi,nhiều,324,nhiều,n ##hie ##u
+bert-base-multilingual-cased,vi,dễ,261,dễ,de
+bert-base-multilingual-cased,vi,thực,257,thực,thu ##c
+bert-base-multilingual-cased,vi,tập,254,tập,tap
+bert-base-multilingual-cased,vi,cô,219,cô,co
+bert-base-multilingual-cased,vi,nên,205,nên,nen
+bert-base-multilingual-cased,vi,hơn,194,hơn,hon
+bert-base-multilingual-cased,vi,môn,188,môn,mon
+bert-base-multilingual-cased,vi,được,187,được,duo ##c
+bert-base-multilingual-cased,vi,tâm,186,tâm,tam
+bert-base-multilingual-cased,vi,thức,184,thức,thu ##c
+bert-base-multilingual-cased,vi,kiến,175,kiến,ki ##en
+bert-base-multilingual-cased,vi,cần,171,cần,can
+bert-base-multilingual-cased,vi,với,163,với,voi
+bert-base-multilingual-cased,vi,lớp,163,lớp,lo ##p
+bert-base-multilingual-cased,vi,để,163,để,de
+bert-base-multilingual-cased,vi,tận,163,tận,tan
+microsoft/mdeberta-v3-base,vi,viên,851,▁v iên,▁vien
+microsoft/mdeberta-v3-base,vi,giảng,625,▁gi ảng,▁gia ng
+microsoft/mdeberta-v3-base,vi,dạy,578,▁d ạ y,▁day
+microsoft/mdeberta-v3-base,vi,thầy,542,▁th ầ y,▁ thay
+microsoft/mdeberta-v3-base,vi,học,536,▁họ c,▁hoc
+microsoft/mdeberta-v3-base,vi,bài,408,▁bà i,▁bai
+microsoft/mdeberta-v3-base,vi,không,375,▁không,▁ khong
+microsoft/mdeberta-v3-base,vi,tình,365,▁ t ình,▁ tinh
+microsoft/mdeberta-v3-base,vi,có,361,▁có,▁co
+microsoft/mdeberta-v3-base,vi,và,358,▁ và,▁va
+microsoft/mdeberta-v3-base,vi,rất,339,▁ r ất,▁ rat
+microsoft/mdeberta-v3-base,vi,nhiệt,326,▁nh iệt,▁nhi et
+microsoft/mdeberta-v3-base,vi,hiểu,324,▁h iểu,▁ hieu
+microsoft/mdeberta-v3-base,vi,nhiều,324,▁nh iều,▁nh ieu
+microsoft/mdeberta-v3-base,vi,dễ,261,▁d ễ,▁de
+microsoft/mdeberta-v3-base,vi,thực,257,▁th ực,▁thu c
+microsoft/mdeberta-v3-base,vi,tập,254,▁ t ập,▁tap
+microsoft/mdeberta-v3-base,vi,cô,219,▁cô,▁co
+microsoft/mdeberta-v3-base,vi,nên,205,▁ nên,▁ nen
+microsoft/mdeberta-v3-base,vi,hơn,194,▁h ơn,▁hon
+microsoft/mdeberta-v3-base,vi,môn,188,▁ môn,▁mon
+microsoft/mdeberta-v3-base,vi,được,187,▁ được,▁duo c
+microsoft/mdeberta-v3-base,vi,tâm,186,▁ tâm,▁tam
+microsoft/mdeberta-v3-base,vi,thức,184,▁th ức,▁thu c
+microsoft/mdeberta-v3-base,vi,kiến,175,▁ki ến,▁ki en
+microsoft/mdeberta-v3-base,vi,cần,171,▁c ần,▁can
+microsoft/mdeberta-v3-base,vi,với,163,▁v ới,▁voi
+microsoft/mdeberta-v3-base,vi,lớp,163,▁ l ớ p,▁lop
+microsoft/mdeberta-v3-base,vi,để,163,▁đ ể,▁de
+microsoft/mdeberta-v3-base,vi,tận,163,▁ t ận,▁tan
+xlm-roberta-base,cs,že,359,▁že,▁ze
+xlm-roberta-base,cs,při,175,▁při,▁pri
+xlm-roberta-base,cs,není,174,▁není,▁ne ni
+xlm-roberta-base,cs,má,160,▁má,▁ma
+xlm-roberta-base,cs,dobře,148,▁dobře,▁dobre
+xlm-roberta-base,cs,výrobek,140,▁výrob ek,▁vyro bek
+xlm-roberta-base,cs,takže,113,▁takže,▁tak ze
+xlm-roberta-base,cs,už,109,▁už,▁uz
+xlm-roberta-base,cs,spokojená,108,▁spokojen á,▁spokojen a
+xlm-roberta-base,cs,doporučuji,99,▁do poru ču ji,▁dopo ruc uji
+xlm-roberta-base,cs,než,95,▁než,▁nez
+xlm-roberta-base,cs,Doporučuji,89,▁Dopo ru ču ji,▁Dopo ruc uji
+xlm-roberta-base,cs,výrobkem,87,▁výrob kem,▁vy rob kem
+xlm-roberta-base,cs,když,84,▁když,▁kdy z
+xlm-roberta-base,cs,které,78,▁které,▁k tere
+xlm-roberta-base,cs,doporučit,71,▁do poru či t,▁do poru cit
+xlm-roberta-base,cs,mě,71,▁mě,▁me
+xlm-roberta-base,cs,až,70,▁až,▁az
+xlm-roberta-base,cs,již,68,▁již,▁ji z
+xlm-roberta-base,cs,protože,66,▁protože,▁proto ze
+xlm-roberta-base,cs,dobrý,65,▁dobrý,▁dobry
+xlm-roberta-base,cs,Výrobek,64,▁Výrob ek,▁Vy robe k
+xlm-roberta-base,cs,lepší,59,▁lepší,▁le psi
+xlm-roberta-base,cs,ještě,59,▁ještě,▁jest e
+xlm-roberta-base,cs,mám,55,▁mám,▁mam
+xlm-roberta-base,cs,kvalitní,55,▁kvalitní,▁kvalit ni
+xlm-roberta-base,cs,dobrá,55,▁dobrá,▁dobra
+xlm-roberta-base,cs,použití,54,▁použití,▁pou ziti
+xlm-roberta-base,cs,což,52,▁což,▁co z
+xlm-roberta-base,cs,být,52,▁být,▁byt
+bert-base-multilingual-cased,cs,že,359,že,ze
+bert-base-multilingual-cased,cs,při,175,při,pri
+bert-base-multilingual-cased,cs,není,174,není,nen ##i
+bert-base-multilingual-cased,cs,má,160,má,ma
+bert-base-multilingual-cased,cs,dobře,148,dobře,dobre
+bert-base-multilingual-cased,cs,výrobek,140,v ##ýr ##obe ##k,v ##yr ##obe ##k
+bert-base-multilingual-cased,cs,takže,113,takže,tak ##ze
+bert-base-multilingual-cased,cs,už,109,už,uz
+bert-base-multilingual-cased,cs,spokojená,108,sp ##oko ##jen ##á,sp ##oko ##jena
+bert-base-multilingual-cased,cs,doporučuji,99,dopo ##ru ##ču ##ji,dopo ##ru ##cu ##ji
+bert-base-multilingual-cased,cs,než,95,než,ne ##z
+bert-base-multilingual-cased,cs,Doporučuji,89,Dopo ##ru ##ču ##ji,Dopo ##ru ##cu ##ji
+bert-base-multilingual-cased,cs,výrobkem,87,v ##ýr ##ob ##kem,v ##yr ##ob ##kem
+bert-base-multilingual-cased,cs,když,84,když,kdy ##z
+bert-base-multilingual-cased,cs,které,78,které,kt ##ere
+bert-base-multilingual-cased,cs,doporučit,71,dopo ##ru ##čit,dopo ##ru ##cit
+bert-base-multilingual-cased,cs,mě,71,m ##ě,me
+bert-base-multilingual-cased,cs,až,70,až,az
+bert-base-multilingual-cased,cs,již,68,již,ji ##z
+bert-base-multilingual-cased,cs,protože,66,protože,proto ##ze
+bert-base-multilingual-cased,cs,dobrý,65,dob ##r ##ý,dob ##ry
+bert-base-multilingual-cased,cs,Výrobek,64,V ##ýr ##obe ##k,V ##yr ##obe ##k
+bert-base-multilingual-cased,cs,lepší,59,le ##p ##ší,le ##psi
+bert-base-multilingual-cased,cs,ještě,59,ještě,jest ##e
+bert-base-multilingual-cased,cs,mám,55,má ##m,mam
+bert-base-multilingual-cased,cs,kvalitní,55,k ##vali ##tní,k ##vali ##tni
+bert-base-multilingual-cased,cs,dobrá,55,dob ##rá,dobra
+bert-base-multilingual-cased,cs,použití,54,použití,pou ##zit ##i
+bert-base-multilingual-cased,cs,což,52,což,co ##z
+bert-base-multilingual-cased,cs,být,52,být,by ##t
+microsoft/mdeberta-v3-base,cs,že,359,▁že,▁ze
+microsoft/mdeberta-v3-base,cs,při,175,▁při,▁pri
+microsoft/mdeberta-v3-base,cs,není,174,▁ není,▁neni
+microsoft/mdeberta-v3-base,cs,má,160,▁má,▁ma
+microsoft/mdeberta-v3-base,cs,dobře,148,▁do bře,▁dobre
+microsoft/mdeberta-v3-base,cs,výrobek,140,▁výrob ek,▁ vyrob ek
+microsoft/mdeberta-v3-base,cs,takže,113,▁ takže,▁tak ze
+microsoft/mdeberta-v3-base,cs,už,109,▁už,▁uz
+microsoft/mdeberta-v3-base,cs,spokojená,108,▁spokojen á,▁spokojen a
+microsoft/mdeberta-v3-base,cs,doporučuji,99,▁ doporučuj i,▁dopo ru c uji
+microsoft/mdeberta-v3-base,cs,než,95,▁než,▁nez
+microsoft/mdeberta-v3-base,cs,Doporučuji,89,▁ Doporuč uji,▁Do por ucu ji
+microsoft/mdeberta-v3-base,cs,výrobkem,87,▁výrobk em,▁ vyrob kem
+microsoft/mdeberta-v3-base,cs,když,84,▁ kdy ž,▁ kdy z
+microsoft/mdeberta-v3-base,cs,které,78,▁ které,▁ kter e
+microsoft/mdeberta-v3-base,cs,doporučit,71,▁doporuč it,▁dopo ru cit
+microsoft/mdeberta-v3-base,cs,mě,71,▁mě,▁me
+microsoft/mdeberta-v3-base,cs,až,70,▁ až,▁az
+microsoft/mdeberta-v3-base,cs,již,68,▁ji ž,▁ji z
+microsoft/mdeberta-v3-base,cs,protože,66,▁pro tože,▁proto ze
+microsoft/mdeberta-v3-base,cs,dobrý,65,▁dobr ý,▁ dobry
+microsoft/mdeberta-v3-base,cs,Výrobek,64,▁ Výrob ek,▁Vy robe k
+microsoft/mdeberta-v3-base,cs,lepší,59,▁ lepší,▁ lepsi
+microsoft/mdeberta-v3-base,cs,ještě,59,▁je ště,▁jest e
+microsoft/mdeberta-v3-base,cs,mám,55,▁ mám,▁mam
+microsoft/mdeberta-v3-base,cs,kvalitní,55,▁kvalit ní,▁kvalit ni
+microsoft/mdeberta-v3-base,cs,dobrá,55,▁dobr á,▁ dobra
+microsoft/mdeberta-v3-base,cs,použití,54,▁ použit í,▁pou ziti
+microsoft/mdeberta-v3-base,cs,což,52,▁co ž,▁coz
+microsoft/mdeberta-v3-base,cs,být,52,▁b ýt,▁byt
+xlm-roberta-base,tr,çok,974,▁çok,▁cok
+xlm-roberta-base,tr,için,467,▁için,▁i cin
+xlm-roberta-base,tr,ürün,391,▁ürün,▁ urun
+xlm-roberta-base,tr,güzel,364,▁güzel,▁gu zel
+xlm-roberta-base,tr,değil,219,▁değil,▁de gil
+xlm-roberta-base,tr,hiç,213,▁hiç,▁hic
+xlm-roberta-base,tr,kötü,180,▁kötü,▁kot u
+xlm-roberta-base,tr,aldım,156,▁aldım,▁al dim
+xlm-roberta-base,tr,ürünü,130,▁ürünü,▁u runu
+xlm-roberta-base,tr,gerçekten,124,▁gerçekten,▁ger ce kten
+xlm-roberta-base,tr,gün,120,▁gün,▁gun
+xlm-roberta-base,tr,göre,102,▁göre,▁gore
+xlm-roberta-base,tr,teşekkürler,102,▁teşekkürler,▁te se kkur ler
+xlm-roberta-base,tr,böyle,90,▁böyle,▁bo yle
+xlm-roberta-base,tr,hızlı,90,▁hızlı,▁hi zli
+xlm-roberta-base,tr,büyük,89,▁büyük,▁buyuk
+xlm-roberta-base,tr,önce,89,▁önce,▁once
+xlm-roberta-base,tr,şey,88,▁şey,▁se y
+xlm-roberta-base,tr,başka,85,▁başka,▁bas ka
+xlm-roberta-base,tr,olması,83,▁olması,▁olma si
+xlm-roberta-base,tr,aynı,82,▁aynı,▁ay ni
+xlm-roberta-base,tr,mükemmel,73,▁mükemmel,▁mu ke mmel
+xlm-roberta-base,tr,ayrıca,70,▁ayrıca,▁ay rica
+xlm-roberta-base,tr,olduğunu,69,▁olduğunu,▁oldu gun u
+xlm-roberta-base,tr,şekilde,66,▁şekilde,▁se kilde
+xlm-roberta-base,tr,nasıl,64,▁nasıl,▁nasil
+xlm-roberta-base,tr,olduğu,63,▁olduğu,▁oldu gu
+xlm-roberta-base,tr,artık,61,▁artık,▁ar tik
+xlm-roberta-base,tr,arkadaşlar,60,▁arkadaşlar,▁arka das lar
+xlm-roberta-base,tr,ulaştı,59,▁ulaştı,▁u lasti
+bert-base-multilingual-cased,tr,çok,974,çok,co ##k
+bert-base-multilingual-cased,tr,için,467,için,ici ##n
+bert-base-multilingual-cased,tr,ürün,391,ü ##rün,ur ##un
+bert-base-multilingual-cased,tr,güzel,364,g ##üzel,gu ##zel
+bert-base-multilingual-cased,tr,değil,219,değil,de ##gil
+bert-base-multilingual-cased,tr,hiç,213,hiç,hi ##c
+bert-base-multilingual-cased,tr,kötü,180,k ##öt ##ü,kot ##u
+bert-base-multilingual-cased,tr,aldım,156,aldı ##m,al ##dim
+bert-base-multilingual-cased,tr,ürünü,130,ü ##rün ##ü,ur ##unu
+bert-base-multilingual-cased,tr,gerçekten,124,gerçek ##ten,ger ##cek ##ten
+bert-base-multilingual-cased,tr,gün,120,gün,gun
+bert-base-multilingual-cased,tr,göre,102,göre,go ##re
+bert-base-multilingual-cased,tr,teşekkürler,102,te ##şe ##kk ##ür ##ler,te ##sek ##kur ##ler
+bert-base-multilingual-cased,tr,böyle,90,b ##öyle,boy ##le
+bert-base-multilingual-cased,tr,hızlı,90,h ##ızlı,hi ##zli
+bert-base-multilingual-cased,tr,büyük,89,büyük,buy ##uk
+bert-base-multilingual-cased,tr,önce,89,önce,once
+bert-base-multilingual-cased,tr,şey,88,şey,se ##y
+bert-base-multilingual-cased,tr,başka,85,başka,bas ##ka
+bert-base-multilingual-cased,tr,olması,83,olması,ol ##masi
+bert-base-multilingual-cased,tr,aynı,82,aynı,ay ##ni
+bert-base-multilingual-cased,tr,mükemmel,73,m ##ük ##em ##mel,mu ##kem ##mel
+bert-base-multilingual-cased,tr,ayrıca,70,ayrıca,ay ##rica
+bert-base-multilingual-cased,tr,olduğunu,69,olduğunu,oldu ##gun ##u
+bert-base-multilingual-cased,tr,şekilde,66,şekilde,se ##kil ##de
+bert-base-multilingual-cased,tr,nasıl,64,nas ##ıl,nas ##il
+bert-base-multilingual-cased,tr,olduğu,63,olduğu,oldu ##gu
+bert-base-multilingual-cased,tr,artık,61,art ##ık,arti ##k
+bert-base-multilingual-cased,tr,arkadaşlar,60,ark ##ada ##şlar,ark ##adas ##lar
+bert-base-multilingual-cased,tr,ulaştı,59,ul ##a ##ştı,ul ##asti
+microsoft/mdeberta-v3-base,tr,çok,974,▁ çok,▁cok
+microsoft/mdeberta-v3-base,tr,için,467,▁için,▁ icin
+microsoft/mdeberta-v3-base,tr,ürün,391,▁ürün,▁ urun
+microsoft/mdeberta-v3-base,tr,güzel,364,▁güzel,▁gu zel
+microsoft/mdeberta-v3-base,tr,değil,219,▁değil,▁de gil
+microsoft/mdeberta-v3-base,tr,hiç,213,▁hi ç,▁hic
+microsoft/mdeberta-v3-base,tr,kötü,180,▁k ötü,▁kot u
+microsoft/mdeberta-v3-base,tr,aldım,156,▁aldı m,▁al dim
+microsoft/mdeberta-v3-base,tr,ürünü,130,▁ürün ü,▁ urun u
+microsoft/mdeberta-v3-base,tr,gerçekten,124,▁gerçek ten,▁ger c ekten
+microsoft/mdeberta-v3-base,tr,gün,120,▁gün,▁gun
+microsoft/mdeberta-v3-base,tr,göre,102,▁göre,▁gore
+microsoft/mdeberta-v3-base,tr,teşekkürler,102,▁ teşekkürler,▁ tese kkur ler
+microsoft/mdeberta-v3-base,tr,böyle,90,▁b öyle,▁boy le
+microsoft/mdeberta-v3-base,tr,hızlı,90,▁h ızlı,▁h izli
+microsoft/mdeberta-v3-base,tr,büyük,89,▁büyük,▁buy uk
+microsoft/mdeberta-v3-base,tr,önce,89,▁önce,▁ once
+microsoft/mdeberta-v3-base,tr,şey,88,▁şey,▁se y
+microsoft/mdeberta-v3-base,tr,başka,85,▁başka,▁bask a
+microsoft/mdeberta-v3-base,tr,olması,83,▁ olması,▁olmas i
+microsoft/mdeberta-v3-base,tr,aynı,82,▁ay nı,▁ ayni
+microsoft/mdeberta-v3-base,tr,mükemmel,73,▁m ükemmel,▁ muk emmel
+microsoft/mdeberta-v3-base,tr,ayrıca,70,▁ayrı ca,▁ay rica
+microsoft/mdeberta-v3-base,tr,olduğunu,69,▁olduğu nu,▁oldu gun u
+microsoft/mdeberta-v3-base,tr,şekilde,66,▁şekil de,▁se kilde
+microsoft/mdeberta-v3-base,tr,nasıl,64,▁na sıl,▁na sil
+microsoft/mdeberta-v3-base,tr,olduğu,63,▁olduğu,▁oldu gu
+microsoft/mdeberta-v3-base,tr,artık,61,▁artı k,▁ar tik
+microsoft/mdeberta-v3-base,tr,arkadaşlar,60,▁arkadaşlar,▁arkada s lar
+microsoft/mdeberta-v3-base,tr,ulaştı,59,▁ulaştı,▁ u lasti
+xlm-roberta-base,hu,és,241,▁és,▁es
+xlm-roberta-base,hu,már,112,▁már,▁mar
+xlm-roberta-base,hu,még,82,▁még,▁meg
+xlm-roberta-base,hu,jó,68,▁jó,▁jo
+xlm-roberta-base,hu,én,66,▁én,▁en
+xlm-roberta-base,hu,úgy,35,▁úgy,▁u gy
+xlm-roberta-base,hu,új,29,▁új,▁ uj
+xlm-roberta-base,hu,így,27,▁így,▁i gy
+xlm-roberta-base,hu,hát,24,▁hát,▁hat
+xlm-roberta-base,hu,után,23,▁után,▁utan
+xlm-roberta-base,hu,És,21,▁És,▁Es
+xlm-roberta-base,hu,Én,21,▁Én,▁En
+xlm-roberta-base,hu,miért,21,▁miért,▁mi ert
+xlm-roberta-base,hu,tényleg,20,▁tényleg,▁teny leg
+xlm-roberta-base,hu,között,19,▁között,▁ kozott
+xlm-roberta-base,hu,nélkül,19,▁nélkül,▁nel kul
+xlm-roberta-base,hu,két,19,▁két,▁ket
+xlm-roberta-base,hu,jól,18,▁jól,▁jo l
+xlm-roberta-base,hu,előtt,16,▁előtt,▁el ott
+xlm-roberta-base,hu,éves,16,▁éves,▁e ves
+xlm-roberta-base,hu,Már,16,▁Már,▁Mar
+xlm-roberta-base,hu,több,15,▁több,▁to bb
+xlm-roberta-base,hu,elég,15,▁elég,▁e leg
+xlm-roberta-base,hu,azért,15,▁azért,▁az ert
+xlm-roberta-base,hu,amúgy,14,▁amúgy,▁a mu gy
+xlm-roberta-base,hu,első,14,▁első,▁els o
+xlm-roberta-base,hu,közlekedik,14,▁közleked ik,▁ko zle ke dik
+xlm-roberta-base,hu,rá,14,▁rá,▁ra
+xlm-roberta-base,hu,tér,13,▁tér,▁ter
+xlm-roberta-base,hu,más,13,▁más,▁mas
+bert-base-multilingual-cased,hu,és,241,és,es
+bert-base-multilingual-cased,hu,már,112,már,mar
+bert-base-multilingual-cased,hu,még,82,még,meg
+bert-base-multilingual-cased,hu,jó,68,jó,jo
+bert-base-multilingual-cased,hu,én,66,én,en
+bert-base-multilingual-cased,hu,úgy,35,úgy,ug ##y
+bert-base-multilingual-cased,hu,új,29,új,u ##j
+bert-base-multilingual-cased,hu,így,27,így,ig ##y
+bert-base-multilingual-cased,hu,hát,24,hát,hat
+bert-base-multilingual-cased,hu,után,23,után,utan
+bert-base-multilingual-cased,hu,És,21,És,Es
+bert-base-multilingual-cased,hu,Én,21,É ##n,En
+bert-base-multilingual-cased,hu,miért,21,mi ##ért,mi ##ert
+bert-base-multilingual-cased,hu,tényleg,20,té ##ny ##leg,ten ##yle ##g
+bert-base-multilingual-cased,hu,között,19,között,ko ##zott
+bert-base-multilingual-cased,hu,nélkül,19,nélkül,nel ##kul
+bert-base-multilingual-cased,hu,két,19,két,ket
+bert-base-multilingual-cased,hu,jól,18,jól,jo ##l
+bert-base-multilingual-cased,hu,előtt,16,előtt,el ##ott
+bert-base-multilingual-cased,hu,éves,16,éves,ev ##es
+bert-base-multilingual-cased,hu,Már,16,Má ##r,Mar
+bert-base-multilingual-cased,hu,több,15,több,to ##bb
+bert-base-multilingual-cased,hu,elég,15,elég,ele ##g
+bert-base-multilingual-cased,hu,azért,15,azért,az ##ert
+bert-base-multilingual-cased,hu,amúgy,14,am ##ú ##gy,am ##ug ##y
+bert-base-multilingual-cased,hu,első,14,első,els ##o
+bert-base-multilingual-cased,hu,közlekedik,14,k ##öz ##lek ##edik,ko ##zle ##kedik
+bert-base-multilingual-cased,hu,rá,14,rá,ra
+bert-base-multilingual-cased,hu,tér,13,tér,ter
+bert-base-multilingual-cased,hu,más,13,más,mas
+microsoft/mdeberta-v3-base,hu,és,241,▁és,▁es
+microsoft/mdeberta-v3-base,hu,már,112,▁már,▁mar
+microsoft/mdeberta-v3-base,hu,még,82,▁mé g,▁meg
+microsoft/mdeberta-v3-base,hu,jó,68,▁jó,▁jo
+microsoft/mdeberta-v3-base,hu,én,66,▁ én,▁en
+microsoft/mdeberta-v3-base,hu,úgy,35,▁ úg y,▁ug y
+microsoft/mdeberta-v3-base,hu,új,29,▁új,▁ uj
+microsoft/mdeberta-v3-base,hu,így,27,▁ íg y,▁ ig y
+microsoft/mdeberta-v3-base,hu,hát,24,▁hát,▁hat
+microsoft/mdeberta-v3-base,hu,után,23,▁után,▁utan
+microsoft/mdeberta-v3-base,hu,És,21,▁É s,▁Es
+microsoft/mdeberta-v3-base,hu,Én,21,▁É n,▁En
+microsoft/mdeberta-v3-base,hu,miért,21,▁mi ért,▁m iert
+microsoft/mdeberta-v3-base,hu,tényleg,20,▁tény leg,▁teny leg
+microsoft/mdeberta-v3-base,hu,között,19,▁k özött,▁ kozott
+microsoft/mdeberta-v3-base,hu,nélkül,19,▁nélkül,▁nel kul
+microsoft/mdeberta-v3-base,hu,két,19,▁két,▁ket
+microsoft/mdeberta-v3-base,hu,jól,18,▁jól,▁jol
+microsoft/mdeberta-v3-base,hu,előtt,16,▁ előtt,▁el ott
+microsoft/mdeberta-v3-base,hu,éves,16,▁ éves,▁ eves
+microsoft/mdeberta-v3-base,hu,Már,16,▁Már,▁Mar
+microsoft/mdeberta-v3-base,hu,több,15,▁több,▁to bb
+microsoft/mdeberta-v3-base,hu,elég,15,▁elég,▁eleg
+microsoft/mdeberta-v3-base,hu,azért,15,▁ a zért,▁az ert
+microsoft/mdeberta-v3-base,hu,amúgy,14,▁am úg y,▁ amu gy
+microsoft/mdeberta-v3-base,hu,első,14,▁ első,▁els o
+microsoft/mdeberta-v3-base,hu,közlekedik,14,▁közleked ik,▁koz leke dik
+microsoft/mdeberta-v3-base,hu,rá,14,▁ rá,▁ra
+microsoft/mdeberta-v3-base,hu,tér,13,▁tér,▁ter
+microsoft/mdeberta-v3-base,hu,más,13,▁más,▁mas
+xlm-roberta-base,sk,že,113,▁že,▁ze
+xlm-roberta-base,sk,už,96,▁už,▁uz
+xlm-roberta-base,sk,sú,51,▁sú,▁su
+xlm-roberta-base,sk,má,50,▁má,▁ma
+xlm-roberta-base,sk,čo,41,▁čo,▁co
+xlm-roberta-base,sk,ešte,35,▁ešte,▁este
+xlm-roberta-base,sk,ktoré,33,▁ktoré,▁kto re
+xlm-roberta-base,sk,deň,31,▁deň,▁den
+xlm-roberta-base,sk,či,30,▁či,▁ci
+xlm-roberta-base,sk,ktorý,30,▁ktorý,▁ktory
+xlm-roberta-base,sk,Čo,30,▁Čo,▁Co
+xlm-roberta-base,sk,nás,26,▁nás,▁nas
+xlm-roberta-base,sk,nový,26,▁nový,▁no vy
+xlm-roberta-base,sk,keď,24,▁keď,▁ked
+xlm-roberta-base,sk,vám,23,▁vám,▁vam
+xlm-roberta-base,sk,vás,23,▁vás,▁vas
+xlm-roberta-base,sk,Už,22,▁Už,▁Uz
+xlm-roberta-base,sk,život,19,▁život,▁z ivo t
+xlm-roberta-base,sk,podľa,19,▁podľa,▁podla
+xlm-roberta-base,sk,však,18,▁však,▁vsak
+xlm-roberta-base,sk,Prešove,18,▁Prešov e,▁Pres ove
+xlm-roberta-base,sk,majú,17,▁majú,▁maju
+xlm-roberta-base,sk,ľudí,17,▁ľudí,▁ludi
+xlm-roberta-base,sk,opäť,17,▁opäť,▁op at
+xlm-roberta-base,sk,byť,17,▁byť,▁byt
+xlm-roberta-base,sk,ľudia,16,▁ľudia,▁ludi a
+xlm-roberta-base,sk,prečo,16,▁prečo,▁preco
+xlm-roberta-base,sk,nám,16,▁nám,▁nam
+xlm-roberta-base,sk,Keď,15,▁Keď,▁K ed
+xlm-roberta-base,sk,práve,15,▁práve,▁prave
+bert-base-multilingual-cased,sk,že,113,že,ze
+bert-base-multilingual-cased,sk,už,96,už,uz
+bert-base-multilingual-cased,sk,sú,51,sú,su
+bert-base-multilingual-cased,sk,má,50,má,ma
+bert-base-multilingual-cased,sk,čo,41,čo,co
+bert-base-multilingual-cased,sk,ešte,35,ešte,este
+bert-base-multilingual-cased,sk,ktoré,33,ktoré,kt ##ore
+bert-base-multilingual-cased,sk,deň,31,de ##ň,den
+bert-base-multilingual-cased,sk,či,30,či,ci
+bert-base-multilingual-cased,sk,ktorý,30,ktorý,kt ##ory
+bert-base-multilingual-cased,sk,Čo,30,Č ##o,Co
+bert-base-multilingual-cased,sk,nás,26,ná ##s,nas
+bert-base-multilingual-cased,sk,nový,26,nový,nov ##y
+bert-base-multilingual-cased,sk,keď,24,keď,ke ##d
+bert-base-multilingual-cased,sk,vám,23,v ##ám,va ##m
+bert-base-multilingual-cased,sk,vás,23,v ##ás,vas
+bert-base-multilingual-cased,sk,Už,22,Už,Uz
+bert-base-multilingual-cased,sk,život,19,život,zi ##vot
+bert-base-multilingual-cased,sk,podľa,19,podľa,pod ##la
+bert-base-multilingual-cased,sk,však,18,však,vs ##ak
+bert-base-multilingual-cased,sk,Prešove,18,Prešov ##e,Pre ##sov ##e
+bert-base-multilingual-cased,sk,majú,17,majú,maju
+bert-base-multilingual-cased,sk,ľudí,17,ľudí,lu ##di
+bert-base-multilingual-cased,sk,opäť,17,op ##äť,op ##at
+bert-base-multilingual-cased,sk,byť,17,byť,by ##t
+bert-base-multilingual-cased,sk,ľudia,16,ľ ##udia,lu ##dia
+bert-base-multilingual-cased,sk,prečo,16,pre ##čo,pre ##co
+bert-base-multilingual-cased,sk,nám,16,ná ##m,nam
+bert-base-multilingual-cased,sk,Keď,15,Ke ##ď,Ke ##d
+bert-base-multilingual-cased,sk,práve,15,pr ##áve,prav ##e
+microsoft/mdeberta-v3-base,sk,že,113,▁že,▁ze
+microsoft/mdeberta-v3-base,sk,už,96,▁už,▁uz
+microsoft/mdeberta-v3-base,sk,sú,51,▁sú,▁su
+microsoft/mdeberta-v3-base,sk,má,50,▁má,▁ma
+microsoft/mdeberta-v3-base,sk,čo,41,▁čo,▁co
+microsoft/mdeberta-v3-base,sk,ešte,35,▁ ešte,▁este
+microsoft/mdeberta-v3-base,sk,ktoré,33,▁ ktor é,▁ ktore
+microsoft/mdeberta-v3-base,sk,deň,31,▁de ň,▁den
+microsoft/mdeberta-v3-base,sk,či,30,▁či,▁ci
+microsoft/mdeberta-v3-base,sk,ktorý,30,▁ ktor ý,▁ ktor y
+microsoft/mdeberta-v3-base,sk,Čo,30,▁Č o,▁Co
+microsoft/mdeberta-v3-base,sk,nás,26,▁nás,▁nas
+microsoft/mdeberta-v3-base,sk,nový,26,▁ nový,▁ novy
+microsoft/mdeberta-v3-base,sk,keď,24,▁ke ď,▁ked
+microsoft/mdeberta-v3-base,sk,vám,23,▁ vám,▁vam
+microsoft/mdeberta-v3-base,sk,vás,23,▁vás,▁vas
+microsoft/mdeberta-v3-base,sk,Už,22,▁Už,▁Uz
+microsoft/mdeberta-v3-base,sk,život,19,▁život,▁ zivot
+microsoft/mdeberta-v3-base,sk,podľa,19,▁pod ľa,▁podla
+microsoft/mdeberta-v3-base,sk,však,18,▁v šak,▁ vsak
+microsoft/mdeberta-v3-base,sk,Prešove,18,▁Pre šov e,▁Pres ove
+microsoft/mdeberta-v3-base,sk,majú,17,▁ma jú,▁maju
+microsoft/mdeberta-v3-base,sk,ľudí,17,▁ ľu dí,▁ludi
+microsoft/mdeberta-v3-base,sk,opäť,17,▁ opä ť,▁opat
+microsoft/mdeberta-v3-base,sk,byť,17,▁by ť,▁byt
+microsoft/mdeberta-v3-base,sk,ľudia,16,▁ ľu dia,▁ludi a
+microsoft/mdeberta-v3-base,sk,prečo,16,▁preč o,▁preco
+microsoft/mdeberta-v3-base,sk,nám,16,▁nám,▁nam
+microsoft/mdeberta-v3-base,sk,Keď,15,▁K eď,▁Ked
+microsoft/mdeberta-v3-base,sk,práve,15,▁práv e,▁ prave
+xlm-roberta-base,pl,się,803,▁się,▁sie
+xlm-roberta-base,pl,że,503,▁że,▁ze
+xlm-roberta-base,pl,śmy,209,▁ śmy,▁s my
+xlm-roberta-base,pl,było,139,▁było,▁bylo
+xlm-roberta-base,pl,był,121,▁był,▁byl
+xlm-roberta-base,pl,już,113,▁już,▁juz
+xlm-roberta-base,pl,są,105,▁są,▁sa
+xlm-roberta-base,pl,była,96,▁była,▁byla
+xlm-roberta-base,pl,można,95,▁można,▁moz na
+xlm-roberta-base,pl,które,89,▁które,▁kto re
+xlm-roberta-base,pl,który,72,▁który,▁ktory
+xlm-roberta-base,pl,obsługa,66,▁obsługa,▁ob slu ga
+xlm-roberta-base,pl,może,66,▁może,▁moze
+xlm-roberta-base,pl,miała,65,▁miała,▁mi ala
+xlm-roberta-base,pl,też,58,▁też,▁tez
+xlm-roberta-base,pl,pokój,53,▁ pokój,▁pokoj
+xlm-roberta-base,pl,więc,52,▁więc,▁ wiec
+xlm-roberta-base,pl,zł,49,▁zł,▁z l
+xlm-roberta-base,pl,również,48,▁również,▁ro wnie z
+xlm-roberta-base,pl,były,48,▁były,▁byly
+xlm-roberta-base,pl,żeby,46,▁żeby,▁ze by
+xlm-roberta-base,pl,która,45,▁która,▁kto ra
+xlm-roberta-base,pl,być,43,▁być,▁by c
+xlm-roberta-base,pl,śniadania,40,▁śniada nia,▁s nia dania
+xlm-roberta-base,pl,naprawdę,40,▁naprawdę,▁napraw de
+xlm-roberta-base,pl,cały,38,▁cały,▁ca ly
+xlm-roberta-base,pl,wizytę,38,▁wizyt ę,▁wizyt e
+xlm-roberta-base,pl,wrażenie,36,▁wrażenie,▁wraz enie
+xlm-roberta-base,pl,Obsługa,36,▁Obsług a,▁Ob slu ga
+xlm-roberta-base,pl,miła,36,▁mi ła,▁mila
+bert-base-multilingual-cased,pl,się,803,się,sie
+bert-base-multilingual-cased,pl,że,503,że,ze
+bert-base-multilingual-cased,pl,śmy,209,ś ##my,sm ##y
+bert-base-multilingual-cased,pl,było,139,było,bylo
+bert-base-multilingual-cased,pl,był,121,był,byl
+bert-base-multilingual-cased,pl,już,113,już,ju ##z
+bert-base-multilingual-cased,pl,są,105,są,sa
+bert-base-multilingual-cased,pl,była,96,była,byla
+bert-base-multilingual-cased,pl,można,95,można,mo ##zna
+bert-base-multilingual-cased,pl,które,89,które,kt ##ore
+bert-base-multilingual-cased,pl,który,72,który,kt ##ory
+bert-base-multilingual-cased,pl,obsługa,66,ob ##s ##ług ##a,ob ##slu ##ga
+bert-base-multilingual-cased,pl,może,66,może,mo ##ze
+bert-base-multilingual-cased,pl,miała,65,miała,mia ##la
+bert-base-multilingual-cased,pl,też,58,też,tez
+bert-base-multilingual-cased,pl,pokój,53,po ##kó ##j,po ##koj
+bert-base-multilingual-cased,pl,więc,52,więc,wie ##c
+bert-base-multilingual-cased,pl,zł,49,zł,z ##l
+bert-base-multilingual-cased,pl,również,48,również,row ##nie ##z
+bert-base-multilingual-cased,pl,były,48,były,byly
+bert-base-multilingual-cased,pl,żeby,46,że ##by,ze ##by
+bert-base-multilingual-cased,pl,która,45,która,kt ##ora
+bert-base-multilingual-cased,pl,być,43,być,by ##c
+bert-base-multilingual-cased,pl,śniadania,40,ś ##nia ##dania,s ##nia ##dania
+bert-base-multilingual-cased,pl,naprawdę,40,napr ##aw ##dę,napr ##aw ##de
+bert-base-multilingual-cased,pl,cały,38,cały,cal ##y
+bert-base-multilingual-cased,pl,wizytę,38,wi ##zy ##tę,wi ##zy ##te
+bert-base-multilingual-cased,pl,wrażenie,36,w ##ra ##żenie,wraz ##enie
+bert-base-multilingual-cased,pl,Obsługa,36,Ob ##s ##ług ##a,Ob ##slu ##ga
+bert-base-multilingual-cased,pl,miła,36,mi ##ła,mil ##a
+microsoft/mdeberta-v3-base,pl,się,803,▁się,▁sie
+microsoft/mdeberta-v3-base,pl,że,503,▁że,▁ze
+microsoft/mdeberta-v3-base,pl,śmy,209,▁ śmy,▁smy
+microsoft/mdeberta-v3-base,pl,było,139,▁by ło,▁ bylo
+microsoft/mdeberta-v3-base,pl,był,121,▁ był,▁byl
+microsoft/mdeberta-v3-base,pl,już,113,▁ju ż,▁ juz
+microsoft/mdeberta-v3-base,pl,są,105,▁są,▁sa
+microsoft/mdeberta-v3-base,pl,była,96,▁ był a,▁ byla
+microsoft/mdeberta-v3-base,pl,można,95,▁ moż na,▁moz na
+microsoft/mdeberta-v3-base,pl,które,89,▁ któr e,▁ ktore
+microsoft/mdeberta-v3-base,pl,który,72,▁ któr y,▁ ktor y
+microsoft/mdeberta-v3-base,pl,obsługa,66,▁ o bsług a,▁ obslu ga
+microsoft/mdeberta-v3-base,pl,może,66,▁ moż e,▁ moze
+microsoft/mdeberta-v3-base,pl,miała,65,▁ miał a,▁mi ala
+microsoft/mdeberta-v3-base,pl,też,58,▁te ż,▁tez
+microsoft/mdeberta-v3-base,pl,pokój,53,▁pok ój,▁pokoj
+microsoft/mdeberta-v3-base,pl,więc,52,▁ więc,▁ wiec
+microsoft/mdeberta-v3-base,pl,zł,49,▁zł,▁z l
+microsoft/mdeberta-v3-base,pl,również,48,▁równ ież,▁ row nie z
+microsoft/mdeberta-v3-base,pl,były,48,▁by ły,▁by ly
+microsoft/mdeberta-v3-base,pl,żeby,46,▁że by,▁ze by
+microsoft/mdeberta-v3-base,pl,która,45,▁ któr a,▁ ktor a
+microsoft/mdeberta-v3-base,pl,być,43,▁by ć,▁by c
+microsoft/mdeberta-v3-base,pl,śniadania,40,▁ śni adania,▁ s niadani a
+microsoft/mdeberta-v3-base,pl,naprawdę,40,▁ napraw dę,▁ napraw de
+microsoft/mdeberta-v3-base,pl,cały,38,▁cał y,▁ca ly
+microsoft/mdeberta-v3-base,pl,wizytę,38,▁ wizy tę,▁ wizy te
+microsoft/mdeberta-v3-base,pl,wrażenie,36,▁wra żenie,▁wra zenie
+microsoft/mdeberta-v3-base,pl,Obsługa,36,▁O bsług a,▁Ob slug a
+microsoft/mdeberta-v3-base,pl,miła,36,▁mi ła,▁mila
+xlm-roberta-base,sv,är,525,▁är,▁ar
+xlm-roberta-base,sv,på,505,▁på,▁pa
+xlm-roberta-base,sv,för,270,▁för,▁for
+xlm-roberta-base,sv,så,195,▁så,▁sa
+xlm-roberta-base,sv,när,95,▁när,▁na r
+xlm-roberta-base,sv,här,73,▁här,▁har
+xlm-roberta-base,sv,från,60,▁från,▁fran
+xlm-roberta-base,sv,än,54,▁än,▁an
+xlm-roberta-base,sv,där,52,▁där,▁dar
+xlm-roberta-base,sv,får,52,▁får,▁far
+xlm-roberta-base,sv,då,51,▁då,▁da
+xlm-roberta-base,sv,gör,51,▁gör,▁gor
+xlm-roberta-base,sv,år,49,▁år,▁ar
+xlm-roberta-base,sv,Så,43,▁Så,▁Sa
+xlm-roberta-base,sv,över,38,▁över,▁over
+xlm-roberta-base,sv,går,35,▁går,▁gar
+xlm-roberta-base,sv,också,34,▁också,▁o cks a
+xlm-roberta-base,sv,få,33,▁få,▁fa
+xlm-roberta-base,sv,väl,32,▁väl,▁val
+xlm-roberta-base,sv,dinröst,31,▁din röst,▁din rost
+xlm-roberta-base,sv,måste,31,▁måste,▁mas te
+xlm-roberta-base,sv,Är,30,▁Är,▁Ar
+xlm-roberta-base,sv,alltså,28,▁alltså,▁allt sa
+xlm-roberta-base,sv,rätt,26,▁rätt,▁rat t
+xlm-roberta-base,sv,många,26,▁många,▁manga
+xlm-roberta-base,sv,själv,26,▁själv,▁s ja lv
+xlm-roberta-base,sv,jävla,25,▁jävla,▁ja vla
+xlm-roberta-base,sv,Löfven,24,▁Lö f ven,▁Lo f ven
+xlm-roberta-base,sv,gå,24,▁gå,▁ga
+xlm-roberta-base,sv,bästa,24,▁bästa,▁basta
+bert-base-multilingual-cased,sv,är,525,är,ar
+bert-base-multilingual-cased,sv,på,505,på,pa
+bert-base-multilingual-cased,sv,för,270,för,for
+bert-base-multilingual-cased,sv,så,195,så,sa
+bert-base-multilingual-cased,sv,när,95,när,nar
+bert-base-multilingual-cased,sv,här,73,här,har
+bert-base-multilingual-cased,sv,från,60,från,fra ##n
+bert-base-multilingual-cased,sv,än,54,än,an
+bert-base-multilingual-cased,sv,där,52,där,dar
+bert-base-multilingual-cased,sv,får,52,får,far
+bert-base-multilingual-cased,sv,då,51,då,da
+bert-base-multilingual-cased,sv,gör,51,gör,go ##r
+bert-base-multilingual-cased,sv,år,49,år,ar
+bert-base-multilingual-cased,sv,Så,43,Så,Sa
+bert-base-multilingual-cased,sv,över,38,över,over
+bert-base-multilingual-cased,sv,går,35,går,gar
+bert-base-multilingual-cased,sv,också,34,också,o ##cks ##a
+bert-base-multilingual-cased,sv,få,33,få,fa
+bert-base-multilingual-cased,sv,väl,32,v ##äl,val
+bert-base-multilingual-cased,sv,dinröst,31,din ##r ##öst,din ##rost
+bert-base-multilingual-cased,sv,måste,31,måste,mas ##te
+bert-base-multilingual-cased,sv,Är,30,Ä ##r,Ar
+bert-base-multilingual-cased,sv,alltså,28,allt ##så,allt ##sa
+bert-base-multilingual-cased,sv,rätt,26,rätt,rat ##t
+bert-base-multilingual-cased,sv,många,26,många,manga
+bert-base-multilingual-cased,sv,själv,26,själv,s ##jal ##v
+bert-base-multilingual-cased,sv,jävla,25,j ##ä ##v ##la,ja ##v ##la
+bert-base-multilingual-cased,sv,Löfven,24,L ##ö ##f ##ven,Lo ##f ##ven
+bert-base-multilingual-cased,sv,gå,24,gå,ga
+bert-base-multilingual-cased,sv,bästa,24,bästa,bas ##ta
+microsoft/mdeberta-v3-base,sv,är,525,▁är,▁ar
+microsoft/mdeberta-v3-base,sv,på,505,▁på,▁pa
+microsoft/mdeberta-v3-base,sv,för,270,▁för,▁for
+microsoft/mdeberta-v3-base,sv,så,195,▁så,▁sa
+microsoft/mdeberta-v3-base,sv,när,95,▁när,▁ nar
+microsoft/mdeberta-v3-base,sv,här,73,▁här,▁har
+microsoft/mdeberta-v3-base,sv,från,60,▁ från,▁fran
+microsoft/mdeberta-v3-base,sv,än,54,▁än,▁an
+microsoft/mdeberta-v3-base,sv,där,52,▁ där,▁dar
+microsoft/mdeberta-v3-base,sv,får,52,▁få r,▁far
+microsoft/mdeberta-v3-base,sv,då,51,▁då,▁da
+microsoft/mdeberta-v3-base,sv,gör,51,▁gör,▁gor
+microsoft/mdeberta-v3-base,sv,år,49,▁år,▁ar
+microsoft/mdeberta-v3-base,sv,Så,43,▁ Så,▁Sa
+microsoft/mdeberta-v3-base,sv,över,38,▁över,▁over
+microsoft/mdeberta-v3-base,sv,går,35,▁går,▁gar
+microsoft/mdeberta-v3-base,sv,också,34,▁ ocks å,▁ ocks a
+microsoft/mdeberta-v3-base,sv,få,33,▁få,▁fa
+microsoft/mdeberta-v3-base,sv,väl,32,▁väl,▁val
+microsoft/mdeberta-v3-base,sv,dinröst,31,▁din röst,▁din rost
+microsoft/mdeberta-v3-base,sv,måste,31,▁må ste,▁ maste
+microsoft/mdeberta-v3-base,sv,Är,30,▁Är,▁Ar
+microsoft/mdeberta-v3-base,sv,alltså,28,▁allt så,▁allt s a
+microsoft/mdeberta-v3-base,sv,rätt,26,▁rätt,▁ratt
+microsoft/mdeberta-v3-base,sv,många,26,▁m ånga,▁manga
+microsoft/mdeberta-v3-base,sv,själv,26,▁själv,▁ s ja lv
+microsoft/mdeberta-v3-base,sv,jävla,25,▁jä v la,▁jav la
+microsoft/mdeberta-v3-base,sv,Löfven,24,▁Lö f ven,▁Lo f ven
+microsoft/mdeberta-v3-base,sv,gå,24,▁gå,▁ga
+microsoft/mdeberta-v3-base,sv,bästa,24,▁b ästa,▁basta
+xlm-roberta-base,fr,à,3099,▁à,▁a
+xlm-roberta-base,fr,très,901,▁très,▁tres
+xlm-roberta-base,fr,même,566,▁même,▁meme
+xlm-roberta-base,fr,être,404,▁être,▁et re
+xlm-roberta-base,fr,ça,360,▁ça,▁ca
+xlm-roberta-base,fr,scénario,354,▁scénario,▁scenario
+xlm-roberta-base,fr,scène,302,▁scène,▁scene
+xlm-roberta-base,fr,cinéma,233,▁cinéma,▁cinema
+xlm-roberta-base,fr,scènes,229,▁scène s,▁scene s
+xlm-roberta-base,fr,où,226,▁où,▁ou
+xlm-roberta-base,fr,rôle,196,▁rôle,▁role
+xlm-roberta-base,fr,été,177,▁été,▁et e
+xlm-roberta-base,fr,réalisateur,171,▁ré alis ateur,▁reali s ateur
+xlm-roberta-base,fr,là,163,▁là,▁la
+xlm-roberta-base,fr,comédie,162,▁com édi e,▁come die
+xlm-roberta-base,fr,plutôt,146,▁plutôt,▁plu tot
+xlm-roberta-base,fr,était,141,▁était,▁eta it
+xlm-roberta-base,fr,après,133,▁après,▁a pres
+xlm-roberta-base,fr,début,128,▁début,▁debut
+xlm-roberta-base,fr,années,124,▁années,▁anne es
+xlm-roberta-base,fr,réalisation,122,▁réalisation,▁real isation
+xlm-roberta-base,fr,déjà,117,▁déjà,▁deja
+xlm-roberta-base,fr,drôle,113,▁drôle,▁dro le
+xlm-roberta-base,fr,intérêt,107,▁ intérêt,▁inter et
+xlm-roberta-base,fr,première,107,▁première,▁premier e
+xlm-roberta-base,fr,idée,106,▁idée,▁idee
+xlm-roberta-base,fr,époque,98,▁ époque,▁e po que
+xlm-roberta-base,fr,malgré,94,▁malgré,▁mal gre
+xlm-roberta-base,fr,côté,81,▁côté,▁co te
+xlm-roberta-base,fr,décors,80,▁décor s,▁decor s
+bert-base-multilingual-cased,fr,à,3099,à,a
+bert-base-multilingual-cased,fr,très,901,très,tres
+bert-base-multilingual-cased,fr,même,566,même,me ##me
+bert-base-multilingual-cased,fr,être,404,être,etre
+bert-base-multilingual-cased,fr,ça,360,ça,ca
+bert-base-multilingual-cased,fr,scénario,354,scénario,scenario
+bert-base-multilingual-cased,fr,scène,302,scène,scene
+bert-base-multilingual-cased,fr,cinéma,233,cinéma,cinema
+bert-base-multilingual-cased,fr,scènes,229,scènes,scenes
+bert-base-multilingual-cased,fr,où,226,où,ou
+bert-base-multilingual-cased,fr,rôle,196,rôle,role
+bert-base-multilingual-cased,fr,été,177,été,et ##e
+bert-base-multilingual-cased,fr,réalisateur,171,réalisateur,real ##isa ##teur
+bert-base-multilingual-cased,fr,là,163,là,la
+bert-base-multilingual-cased,fr,comédie,162,comédie,come ##die
+bert-base-multilingual-cased,fr,plutôt,146,plutôt,plu ##tot
+bert-base-multilingual-cased,fr,était,141,était,eta ##it
+bert-base-multilingual-cased,fr,après,133,après,apre ##s
+bert-base-multilingual-cased,fr,début,128,début,debut
+bert-base-multilingual-cased,fr,années,124,années,ann ##ees
+bert-base-multilingual-cased,fr,réalisation,122,réalisation,real ##isation
+bert-base-multilingual-cased,fr,déjà,117,déjà,deja
+bert-base-multilingual-cased,fr,drôle,113,dr ##ôle,dro ##le
+bert-base-multilingual-cased,fr,intérêt,107,intérêt,inter ##et
+bert-base-multilingual-cased,fr,première,107,première,premiere
+bert-base-multilingual-cased,fr,idée,106,idée,idee
+bert-base-multilingual-cased,fr,époque,98,époque,ep ##oq ##ue
+bert-base-multilingual-cased,fr,malgré,94,malgré,mal ##gre
+bert-base-multilingual-cased,fr,côté,81,côté,co ##te
+bert-base-multilingual-cased,fr,décors,80,décor ##s,de ##cor ##s
+microsoft/mdeberta-v3-base,fr,à,3099,▁ à,▁ a
+microsoft/mdeberta-v3-base,fr,très,901,▁ trè s,▁tres
+microsoft/mdeberta-v3-base,fr,même,566,▁ même,▁meme
+microsoft/mdeberta-v3-base,fr,être,404,▁ être,▁et re
+microsoft/mdeberta-v3-base,fr,ça,360,▁ça,▁ca
+microsoft/mdeberta-v3-base,fr,scénario,354,▁ scé nario,▁ scenario
+microsoft/mdeberta-v3-base,fr,scène,302,▁sc ène,▁scene
+microsoft/mdeberta-v3-base,fr,cinéma,233,▁ ciné ma,▁cinema
+microsoft/mdeberta-v3-base,fr,scènes,229,▁sc ènes,▁ scenes
+microsoft/mdeberta-v3-base,fr,où,226,▁ o ù,▁ou
+microsoft/mdeberta-v3-base,fr,rôle,196,▁ rôle,▁role
+microsoft/mdeberta-v3-base,fr,été,177,▁ été,▁et e
+microsoft/mdeberta-v3-base,fr,réalisateur,171,▁ réalis ateur,▁real is ateur
+microsoft/mdeberta-v3-base,fr,là,163,▁là,▁la
+microsoft/mdeberta-v3-base,fr,comédie,162,▁ com édie,▁come die
+microsoft/mdeberta-v3-base,fr,plutôt,146,▁plut ôt,▁plut ot
+microsoft/mdeberta-v3-base,fr,était,141,▁ étai t,▁eta it
+microsoft/mdeberta-v3-base,fr,après,133,▁ après,▁apres
+microsoft/mdeberta-v3-base,fr,début,128,▁dé but,▁debut
+microsoft/mdeberta-v3-base,fr,années,124,▁ année s,▁anne es
+microsoft/mdeberta-v3-base,fr,réalisation,122,▁ré alisation,▁re alisation
+microsoft/mdeberta-v3-base,fr,déjà,117,▁dé jà,▁deja
+microsoft/mdeberta-v3-base,fr,drôle,113,▁d rôle,▁d role
+microsoft/mdeberta-v3-base,fr,intérêt,107,▁intér êt,▁inter et
+microsoft/mdeberta-v3-base,fr,première,107,▁pre mière,▁premier e
+microsoft/mdeberta-v3-base,fr,idée,106,▁ idée,▁idee
+microsoft/mdeberta-v3-base,fr,époque,98,▁ épo que,▁epo que
+microsoft/mdeberta-v3-base,fr,malgré,94,▁mal gré,▁mal gre
+microsoft/mdeberta-v3-base,fr,côté,81,▁cô té,▁ cote
+microsoft/mdeberta-v3-base,fr,décors,80,▁déc ors,▁decor s
+xlm-roberta-base,de,für,173,▁für,▁fur
+xlm-roberta-base,de,über,42,▁über,▁u ber
+xlm-roberta-base,de,schön,20,▁schön,▁schon
+xlm-roberta-base,de,hätte,20,▁hätte,▁hatte
+xlm-roberta-base,de,wäre,17,▁wäre,▁ware
+xlm-roberta-base,de,können,13,▁können,▁ko nnen
+xlm-roberta-base,de,möchte,11,▁möchte,▁mocht e
+xlm-roberta-base,de,Für,10,▁Für,▁Fur
+xlm-roberta-base,de,Ö,10,▁Ö,▁O
+xlm-roberta-base,de,hören,10,▁hören,▁horen
+xlm-roberta-base,de,müssen,10,▁müssen,▁muss en
+xlm-roberta-base,de,könnte,9,▁könnte,▁konnte
+xlm-roberta-base,de,Österreich,9,▁Österreich,▁O ster reich
+xlm-roberta-base,de,würde,9,▁würde,▁wurde
+xlm-roberta-base,de,übrigens,9,▁übrigens,▁u bri gens
+xlm-roberta-base,de,wünsche,9,▁wünsche,▁w un sche
+xlm-roberta-base,de,früher,7,▁früher,▁fru her
+xlm-roberta-base,de,länger,7,▁länger,▁langer
+xlm-roberta-base,de,schöne,7,▁schöne,▁schon e
+xlm-roberta-base,de,wär,7,▁w är,▁war
+xlm-roberta-base,de,läuft,7,▁läuft,▁ lauf t
+xlm-roberta-base,de,früh,6,▁früh,▁fru h
+xlm-roberta-base,de,überhaupt,6,▁überhaupt,▁u ber haupt
+xlm-roberta-base,de,hält,6,▁hält,▁halt
+xlm-roberta-base,de,gehört,6,▁gehört,▁ge hor t
+xlm-roberta-base,de,schönen,6,▁schönen,▁schon en
+xlm-roberta-base,de,später,5,▁später,▁spa ter
+xlm-roberta-base,de,zurück,5,▁zurück,▁zur uck
+xlm-roberta-base,de,gefällt,5,▁gefällt,▁ge fall t
+xlm-roberta-base,de,glücklich,5,▁glücklich,▁glu ck lich
+bert-base-multilingual-cased,de,für,173,für,fur
+bert-base-multilingual-cased,de,über,42,über,u ##ber
+bert-base-multilingual-cased,de,schön,20,s ##ch ##ön,schon
+bert-base-multilingual-cased,de,hätte,20,hätte,hatte
+bert-base-multilingual-cased,de,wäre,17,wäre,ware
+bert-base-multilingual-cased,de,können,13,können,konnen
+bert-base-multilingual-cased,de,möchte,11,möchte,mocht ##e
+bert-base-multilingual-cased,de,Für,10,Für,Fu ##r
+bert-base-multilingual-cased,de,Ö,10,Ö,O
+bert-base-multilingual-cased,de,hören,10,hören,horen
+bert-base-multilingual-cased,de,müssen,10,müssen,muss ##en
+bert-base-multilingual-cased,de,könnte,9,könnte,konnte
+bert-base-multilingual-cased,de,Österreich,9,Österreich,Ost ##erre ##ich
+bert-base-multilingual-cased,de,würde,9,würde,wurde
+bert-base-multilingual-cased,de,übrigens,9,übrigen ##s,u ##bri ##gens
+bert-base-multilingual-cased,de,wünsche,9,w ##ün ##sche,w ##uns ##che
+bert-base-multilingual-cased,de,früher,7,früher,fr ##uh ##er
+bert-base-multilingual-cased,de,länger,7,länger,langer
+bert-base-multilingual-cased,de,schöne,7,s ##ch ##öne,schon ##e
+bert-base-multilingual-cased,de,wär,7,w ##är,war
+bert-base-multilingual-cased,de,läuft,7,läuft,lau ##ft
+bert-base-multilingual-cased,de,früh,6,früh,fr ##uh
+bert-base-multilingual-cased,de,überhaupt,6,überhaupt,u ##ber ##hau ##pt
+bert-base-multilingual-cased,de,hält,6,hält,halt
+bert-base-multilingual-cased,de,gehört,6,gehört,ge ##hor ##t
+bert-base-multilingual-cased,de,schönen,6,s ##ch ##önen,schon ##en
+bert-base-multilingual-cased,de,später,5,später,sp ##ater
+bert-base-multilingual-cased,de,zurück,5,zurück,zur ##uck
+bert-base-multilingual-cased,de,gefällt,5,ge ##f ##ällt,ge ##fall ##t
+bert-base-multilingual-cased,de,glücklich,5,g ##lü ##ck ##lich,g ##lu ##ck ##lich
+microsoft/mdeberta-v3-base,de,für,173,▁für,▁fur
+microsoft/mdeberta-v3-base,de,über,42,▁über,▁ uber
+microsoft/mdeberta-v3-base,de,schön,20,▁schön,▁ schon
+microsoft/mdeberta-v3-base,de,hätte,20,▁h ätte,▁ hatte
+microsoft/mdeberta-v3-base,de,wäre,17,▁ wär e,▁ ware
+microsoft/mdeberta-v3-base,de,können,13,▁können,▁konn en
+microsoft/mdeberta-v3-base,de,möchte,11,▁mö chte,▁mo chte
+microsoft/mdeberta-v3-base,de,Für,10,▁Für,▁Fur
+microsoft/mdeberta-v3-base,de,Ö,10,▁Ö,▁O
+microsoft/mdeberta-v3-base,de,hören,10,▁ hören,▁ horen
+microsoft/mdeberta-v3-base,de,müssen,10,▁m üssen,▁muss en
+microsoft/mdeberta-v3-base,de,könnte,9,▁könn te,▁konn te
+microsoft/mdeberta-v3-base,de,Österreich,9,▁Österreich,▁Oster reich
+microsoft/mdeberta-v3-base,de,würde,9,▁ würd e,▁wurde
+microsoft/mdeberta-v3-base,de,übrigens,9,▁üb rigen s,▁ubr igens
+microsoft/mdeberta-v3-base,de,wünsche,9,▁ wünsche,▁ wunsch e
+microsoft/mdeberta-v3-base,de,früher,7,▁ früh er,▁fru her
+microsoft/mdeberta-v3-base,de,länger,7,▁ länger,▁ langer
+microsoft/mdeberta-v3-base,de,schöne,7,▁ schöne,▁ schon e
+microsoft/mdeberta-v3-base,de,wär,7,▁ wär,▁war
+microsoft/mdeberta-v3-base,de,läuft,7,▁ läuf t,▁ lauf t
+microsoft/mdeberta-v3-base,de,früh,6,▁ früh,▁fru h
+microsoft/mdeberta-v3-base,de,überhaupt,6,▁über haupt,▁ uber haupt
+microsoft/mdeberta-v3-base,de,hält,6,▁ hält,▁halt
+microsoft/mdeberta-v3-base,de,gehört,6,▁ gehör t,▁ge hort
+microsoft/mdeberta-v3-base,de,schönen,6,▁schön en,▁ schon en
+microsoft/mdeberta-v3-base,de,später,5,▁spä ter,▁spat er
+microsoft/mdeberta-v3-base,de,zurück,5,▁zurück,▁zur uck
+microsoft/mdeberta-v3-base,de,gefällt,5,▁ge fällt,▁ge fall t
+microsoft/mdeberta-v3-base,de,glücklich,5,▁ glück lich,▁ g luck lich
+xlm-roberta-base,es,más,105,▁más,▁mas
+xlm-roberta-base,es,días,34,▁días,▁dias
+xlm-roberta-base,es,día,33,▁día,▁dia
+xlm-roberta-base,es,qué,31,▁qué,▁que
+xlm-roberta-base,es,está,30,▁está,▁esta
+xlm-roberta-base,es,vía,26,▁vía,▁via
+xlm-roberta-base,es,mañana,23,▁mañana,▁manana
+xlm-roberta-base,es,año,21,▁año,▁ano
+xlm-roberta-base,es,Qué,20,▁ Qué,▁Que
+xlm-roberta-base,es,así,20,▁así,▁asi
+xlm-roberta-base,es,México,19,▁México,▁Mexico
+xlm-roberta-base,es,España,16,▁España,▁Espa na
+xlm-roberta-base,es,años,16,▁años,▁anos
+xlm-roberta-base,es,sí,15,▁sí,▁si
+xlm-roberta-base,es,aquí,15,▁aquí,▁aqui
+xlm-roberta-base,es,también,15,▁también,▁tam bi en
+xlm-roberta-base,es,aún,14,▁aún,▁a un
+xlm-roberta-base,es,Cómo,13,▁ Cómo,▁Como
+xlm-roberta-base,es,sueño,13,▁sueño,▁su eno
+xlm-roberta-base,es,niños,11,▁niños,▁ni nos
+xlm-roberta-base,es,tú,11,▁tú,▁tu
+xlm-roberta-base,es,él,9,▁él,▁el
+xlm-roberta-base,es,ahí,9,▁ahí,▁a hi
+xlm-roberta-base,es,sólo,9,▁sólo,▁solo
+xlm-roberta-base,es,música,8,▁música,▁musica
+xlm-roberta-base,es,corazón,8,▁corazón,▁coraz on
+xlm-roberta-base,es,algún,8,▁algún,▁algun
+xlm-roberta-base,es,Más,8,▁Más,▁Mas
+xlm-roberta-base,es,móvil,8,▁móvil,▁mo vil
+xlm-roberta-base,es,será,8,▁será,▁sera
+bert-base-multilingual-cased,es,más,105,más,mas
+bert-base-multilingual-cased,es,días,34,días,dias
+bert-base-multilingual-cased,es,día,33,día,dia
+bert-base-multilingual-cased,es,qué,31,qué,que
+bert-base-multilingual-cased,es,está,30,está,esta
+bert-base-multilingual-cased,es,vía,26,vía,via
+bert-base-multilingual-cased,es,mañana,23,mañana,manana
+bert-base-multilingual-cased,es,año,21,año,ano
+bert-base-multilingual-cased,es,Qué,20,Qué,Que
+bert-base-multilingual-cased,es,así,20,así,asi
+bert-base-multilingual-cased,es,México,19,México,Mexico
+bert-base-multilingual-cased,es,España,16,España,Es ##pana
+bert-base-multilingual-cased,es,años,16,años,anos
+bert-base-multilingual-cased,es,sí,15,sí,si
+bert-base-multilingual-cased,es,aquí,15,aquí,aqui
+bert-base-multilingual-cased,es,también,15,también,tam ##bien
+bert-base-multilingual-cased,es,aún,14,aún,aun
+bert-base-multilingual-cased,es,Cómo,13,Có ##mo,Como
+bert-base-multilingual-cased,es,sueño,13,sueño,sue ##no
+bert-base-multilingual-cased,es,niños,11,niños,nin ##os
+bert-base-multilingual-cased,es,tú,11,tú,tu
+bert-base-multilingual-cased,es,él,9,él,el
+bert-base-multilingual-cased,es,ahí,9,ahí,ah ##i
+bert-base-multilingual-cased,es,sólo,9,sólo,solo
+bert-base-multilingual-cased,es,música,8,música,musica
+bert-base-multilingual-cased,es,corazón,8,corazón,coraz ##on
+bert-base-multilingual-cased,es,algún,8,algún,algun
+bert-base-multilingual-cased,es,Más,8,Más,Mas
+bert-base-multilingual-cased,es,móvil,8,mó ##vil,mo ##vil
+bert-base-multilingual-cased,es,será,8,será,sera
+microsoft/mdeberta-v3-base,es,más,105,▁más,▁mas
+microsoft/mdeberta-v3-base,es,días,34,▁ días,▁dias
+microsoft/mdeberta-v3-base,es,día,33,▁día,▁dia
+microsoft/mdeberta-v3-base,es,qué,31,▁ qué,▁que
+microsoft/mdeberta-v3-base,es,está,30,▁está,▁esta
+microsoft/mdeberta-v3-base,es,vía,26,▁ vía,▁via
+microsoft/mdeberta-v3-base,es,mañana,23,▁ mañ ana,▁ manana
+microsoft/mdeberta-v3-base,es,año,21,▁año,▁ano
+microsoft/mdeberta-v3-base,es,Qué,20,▁ Qué,▁Que
+microsoft/mdeberta-v3-base,es,así,20,▁ así,▁asi
+microsoft/mdeberta-v3-base,es,México,19,▁México,▁Mexico
+microsoft/mdeberta-v3-base,es,España,16,▁España,▁Espan a
+microsoft/mdeberta-v3-base,es,años,16,▁años,▁anos
+microsoft/mdeberta-v3-base,es,sí,15,▁sí,▁si
+microsoft/mdeberta-v3-base,es,aquí,15,▁ aquí,▁aqui
+microsoft/mdeberta-v3-base,es,también,15,▁ también,▁tambi en
+microsoft/mdeberta-v3-base,es,aún,14,▁ a ún,▁au n
+microsoft/mdeberta-v3-base,es,Cómo,13,▁ Cómo,▁Como
+microsoft/mdeberta-v3-base,es,sueño,13,▁ s ueño,▁su en o
+microsoft/mdeberta-v3-base,es,niños,11,▁ niño s,▁ni nos
+microsoft/mdeberta-v3-base,es,tú,11,▁tú,▁tu
+microsoft/mdeberta-v3-base,es,él,9,▁él,▁el
+microsoft/mdeberta-v3-base,es,ahí,9,▁ a hí,▁ ahi
+microsoft/mdeberta-v3-base,es,sólo,9,▁sól o,▁solo
+microsoft/mdeberta-v3-base,es,música,8,▁ música,▁musica
+microsoft/mdeberta-v3-base,es,corazón,8,▁cor azón,▁co razon
+microsoft/mdeberta-v3-base,es,algún,8,▁al gún,▁ algun
+microsoft/mdeberta-v3-base,es,Más,8,▁ Más,▁Mas
+microsoft/mdeberta-v3-base,es,móvil,8,▁m óvil,▁ movil
+microsoft/mdeberta-v3-base,es,será,8,▁se rá,▁sera
+xlm-roberta-base,yo,ó,245,▁ó,▁o
+xlm-roberta-base,yo,tí,238,▁tí,▁ti
+xlm-roberta-base,yo,ní,227,▁ní,▁ni
+xlm-roberta-base,yo,ń,206,▁ ń,▁n
+xlm-roberta-base,yo,ò,177,▁ ò,▁o
+xlm-roberta-base,yo,ṣe,158,▁ ṣ e,▁se
+xlm-roberta-base,yo,bá,142,▁bá,▁ba
+xlm-roberta-base,yo,àwọn,135,▁à w ọ n,▁a won
+xlm-roberta-base,yo,kí,120,▁kí,▁ki
+xlm-roberta-base,yo,ẹ,115,▁ ẹ,▁e
+xlm-roberta-base,yo,sí,110,▁sí,▁si
+xlm-roberta-base,yo,wọ́n,110,▁w ọ ́ n,▁won
+xlm-roberta-base,yo,tó,104,▁tó,▁to
+xlm-roberta-base,yo,fún,98,▁fú n,▁fun
+xlm-roberta-base,yo,á,91,▁á,▁a
+xlm-roberta-base,yo,kò,87,▁k ò,▁ko
+xlm-roberta-base,yo,jẹ́,87,▁j ẹ ́,▁je
+xlm-roberta-base,yo,Ẹ,85,▁ Ẹ,▁E
+xlm-roberta-base,yo,ọmọ,84,▁ ọ m ọ,▁om o
+xlm-roberta-base,yo,wá,84,▁w á,▁wa
+xlm-roberta-base,yo,ló,72,▁ló,▁lo
+xlm-roberta-base,yo,rẹ̀,70,▁r ẹ ̀,▁re
+xlm-roberta-base,yo,bí,69,▁bí,▁bi
+xlm-roberta-base,yo,gbé,68,▁g bé,▁g be
+xlm-roberta-base,yo,kú,68,▁kú,▁ku
+xlm-roberta-base,yo,yìí,68,▁y ì í,▁yi i
+xlm-roberta-base,yo,wọn,68,▁w ọ n,▁won
+xlm-roberta-base,yo,máa,67,▁má a,▁maa
+xlm-roberta-base,yo,àti,66,▁à ti,▁ati
+xlm-roberta-base,yo,lọ,61,▁l ọ,▁lo
+bert-base-multilingual-cased,yo,ó,245,ó,o
+bert-base-multilingual-cased,yo,tí,238,tí,ti
+bert-base-multilingual-cased,yo,ní,227,ní,ni
+bert-base-multilingual-cased,yo,ń,206,ń,n
+bert-base-multilingual-cased,yo,ò,177,ò,o
+bert-base-multilingual-cased,yo,ṣe,158,ṣ ##e,se
+bert-base-multilingual-cased,yo,bá,142,bá,ba
+bert-base-multilingual-cased,yo,àwọn,135,àwọn,awon
+bert-base-multilingual-cased,yo,kí,120,k ##í,ki
+bert-base-multilingual-cased,yo,ẹ,115,ẹ,e
+bert-base-multilingual-cased,yo,sí,110,sí,si
+bert-base-multilingual-cased,yo,wọ́n,110,w ##ọ́n,won
+bert-base-multilingual-cased,yo,tó,104,tó,to
+bert-base-multilingual-cased,yo,fún,98,f ##ún,fun
+bert-base-multilingual-cased,yo,á,91,á,a
+bert-base-multilingual-cased,yo,kò,87,kò,ko
+bert-base-multilingual-cased,yo,jẹ́,87,jẹ́,je
+bert-base-multilingual-cased,yo,Ẹ,85,Ẹ,E
+bert-base-multilingual-cased,yo,ọmọ,84,ọ ##m ##ọ,om ##o
+bert-base-multilingual-cased,yo,wá,84,w ##á,wa
+bert-base-multilingual-cased,yo,ló,72,l ##ó,lo
+bert-base-multilingual-cased,yo,rẹ̀,70,r ##ẹ̀,re
+bert-base-multilingual-cased,yo,bí,69,bí,bi
+bert-base-multilingual-cased,yo,gbé,68,g ##bé,g ##be
+bert-base-multilingual-cased,yo,kú,68,k ##ú,ku
+bert-base-multilingual-cased,yo,yìí,68,y ##ìí,yi ##i
+bert-base-multilingual-cased,yo,wọn,68,w ##ọn,won
+bert-base-multilingual-cased,yo,máa,67,má ##a,maa
+bert-base-multilingual-cased,yo,àti,66,àti,ati
+bert-base-multilingual-cased,yo,lọ,61,l ##ọ,lo
+microsoft/mdeberta-v3-base,yo,ó,245,▁ ó,▁ o
+microsoft/mdeberta-v3-base,yo,tí,238,▁tí,▁ti
+microsoft/mdeberta-v3-base,yo,ní,227,▁ ní,▁ni
+microsoft/mdeberta-v3-base,yo,ń,206,▁ ń,▁ n
+microsoft/mdeberta-v3-base,yo,ò,177,▁ ò,▁ o
+microsoft/mdeberta-v3-base,yo,ṣe,158,▁ ṣe,▁se
+microsoft/mdeberta-v3-base,yo,bá,142,▁bá,▁ba
+microsoft/mdeberta-v3-base,yo,àwọn,135,▁ à wọn,▁ awon
+microsoft/mdeberta-v3-base,yo,kí,120,▁kí,▁ki
+microsoft/mdeberta-v3-base,yo,ẹ,115,▁ ẹ,▁ e
+microsoft/mdeberta-v3-base,yo,sí,110,▁sí,▁si
+microsoft/mdeberta-v3-base,yo,wọ́n,110,▁ wọ ́ n,▁won
+microsoft/mdeberta-v3-base,yo,tó,104,▁tó,▁to
+microsoft/mdeberta-v3-base,yo,fún,98,▁fú n,▁fun
+microsoft/mdeberta-v3-base,yo,á,91,▁ á,▁ a
+microsoft/mdeberta-v3-base,yo,kò,87,▁ kò,▁ko
+microsoft/mdeberta-v3-base,yo,jẹ́,87,▁ j ẹ ́,▁je
+microsoft/mdeberta-v3-base,yo,Ẹ,85,▁ Ẹ,▁E
+microsoft/mdeberta-v3-base,yo,ọmọ,84,▁ ọ mọ,▁om o
+microsoft/mdeberta-v3-base,yo,wá,84,▁w á,▁wa
+microsoft/mdeberta-v3-base,yo,ló,72,▁ ló,▁lo
+microsoft/mdeberta-v3-base,yo,rẹ̀,70,▁ rẹ ̀,▁re
+microsoft/mdeberta-v3-base,yo,bí,69,▁bí,▁bi
+microsoft/mdeberta-v3-base,yo,gbé,68,▁gb é,▁ gbe
+microsoft/mdeberta-v3-base,yo,kú,68,▁kú,▁ku
+microsoft/mdeberta-v3-base,yo,yìí,68,▁ y ì í,▁yi i
+microsoft/mdeberta-v3-base,yo,wọn,68,▁ wọn,▁won
+microsoft/mdeberta-v3-base,yo,máa,67,▁má a,▁maa
+microsoft/mdeberta-v3-base,yo,àti,66,▁ à ti,▁ ati
+microsoft/mdeberta-v3-base,yo,lọ,61,▁ lọ,▁lo
+xlm-roberta-base,pl_tw,się,322,▁się,▁sie
+xlm-roberta-base,pl_tw,że,184,▁że,▁ze
+xlm-roberta-base,pl_tw,już,58,▁już,▁juz
+xlm-roberta-base,pl_tw,może,44,▁może,▁moze
+xlm-roberta-base,pl_tw,też,43,▁też,▁tez
+xlm-roberta-base,pl_tw,będzie,42,▁będzie,▁be dzie
+xlm-roberta-base,pl_tw,było,40,▁było,▁bylo
+xlm-roberta-base,pl_tw,są,33,▁są,▁sa
+xlm-roberta-base,pl_tw,dziś,30,▁dziś,▁dzi s
+xlm-roberta-base,pl_tw,być,28,▁być,▁by c
+xlm-roberta-base,pl_tw,można,26,▁można,▁moz na
+xlm-roberta-base,pl_tw,coś,24,▁coś,▁cos
+xlm-roberta-base,pl_tw,będę,20,▁będę,▁bede
+xlm-roberta-base,pl_tw,właśnie,19,▁właśnie,▁w las nie
+xlm-roberta-base,pl_tw,niż,16,▁niż,▁niz
+xlm-roberta-base,pl_tw,żeby,16,▁żeby,▁ze by
+xlm-roberta-base,pl_tw,dzień,16,▁dzień,▁ dzien
+xlm-roberta-base,pl_tw,które,16,▁które,▁kto re
+xlm-roberta-base,pl_tw,mój,15,▁mój,▁moj
+xlm-roberta-base,pl_tw,ktoś,15,▁ktoś,▁kto s
+xlm-roberta-base,pl_tw,więcej,14,▁więcej,▁wie cej
+xlm-roberta-base,pl_tw,którzy,14,▁którzy,▁kto rzy
+xlm-roberta-base,pl_tw,była,14,▁była,▁byla
+xlm-roberta-base,pl_tw,mają,13,▁mają,▁maja
+xlm-roberta-base,pl_tw,był,12,▁był,▁byl
+xlm-roberta-base,pl_tw,zdjęcie,12,▁zdjęcie,▁z dje cie
+xlm-roberta-base,pl_tw,kogoś,12,▁kogoś,▁ko gos
+xlm-roberta-base,pl_tw,mieć,12,▁mieć,▁mi ec
+xlm-roberta-base,pl_tw,miała,11,▁miała,▁mi ala
+xlm-roberta-base,pl_tw,Już,11,▁Już,▁Ju z
+bert-base-multilingual-cased,pl_tw,się,322,się,sie
+bert-base-multilingual-cased,pl_tw,że,184,że,ze
+bert-base-multilingual-cased,pl_tw,już,58,już,ju ##z
+bert-base-multilingual-cased,pl_tw,może,44,może,mo ##ze
+bert-base-multilingual-cased,pl_tw,też,43,też,tez
+bert-base-multilingual-cased,pl_tw,będzie,42,będzie,bed ##zie
+bert-base-multilingual-cased,pl_tw,było,40,było,bylo
+bert-base-multilingual-cased,pl_tw,są,33,są,sa
+bert-base-multilingual-cased,pl_tw,dziś,30,dziś,d ##zis
+bert-base-multilingual-cased,pl_tw,być,28,być,by ##c
+bert-base-multilingual-cased,pl_tw,można,26,można,mo ##zna
+bert-base-multilingual-cased,pl_tw,coś,24,co ##ś,cos
+bert-base-multilingual-cased,pl_tw,będę,20,b ##ę ##dę,bed ##e
+bert-base-multilingual-cased,pl_tw,właśnie,19,właśnie,w ##las ##nie
+bert-base-multilingual-cased,pl_tw,niż,16,niż,niz
+bert-base-multilingual-cased,pl_tw,żeby,16,że ##by,ze ##by
+bert-base-multilingual-cased,pl_tw,dzień,16,dzień,d ##zien
+bert-base-multilingual-cased,pl_tw,które,16,które,kt ##ore
+bert-base-multilingual-cased,pl_tw,mój,15,mó ##j,mo ##j
+bert-base-multilingual-cased,pl_tw,ktoś,15,kt ##o ##ś,kt ##os
+bert-base-multilingual-cased,pl_tw,więcej,14,więcej,wie ##cej
+bert-base-multilingual-cased,pl_tw,którzy,14,którzy,kt ##or ##zy
+bert-base-multilingual-cased,pl_tw,była,14,była,byla
+bert-base-multilingual-cased,pl_tw,mają,13,mają,maja
+bert-base-multilingual-cased,pl_tw,był,12,był,byl
+bert-base-multilingual-cased,pl_tw,zdjęcie,12,z ##d ##jęcie,z ##dje ##cie
+bert-base-multilingual-cased,pl_tw,kogoś,12,ko ##go ##ś,ko ##gos
+bert-base-multilingual-cased,pl_tw,mieć,12,mieć,mi ##ec
+bert-base-multilingual-cased,pl_tw,miała,11,miała,mia ##la
+bert-base-multilingual-cased,pl_tw,Już,11,Już,Ju ##z
+microsoft/mdeberta-v3-base,pl_tw,się,322,▁się,▁sie
+microsoft/mdeberta-v3-base,pl_tw,że,184,▁że,▁ze
+microsoft/mdeberta-v3-base,pl_tw,już,58,▁ju ż,▁ juz
+microsoft/mdeberta-v3-base,pl_tw,może,44,▁ moż e,▁ moze
+microsoft/mdeberta-v3-base,pl_tw,też,43,▁te ż,▁tez
+microsoft/mdeberta-v3-base,pl_tw,będzie,42,▁b ędzie,▁be dzie
+microsoft/mdeberta-v3-base,pl_tw,było,40,▁by ło,▁ bylo
+microsoft/mdeberta-v3-base,pl_tw,są,33,▁są,▁sa
+microsoft/mdeberta-v3-base,pl_tw,dziś,30,▁dzi ś,▁ dzis
+microsoft/mdeberta-v3-base,pl_tw,być,28,▁by ć,▁by c
+microsoft/mdeberta-v3-base,pl_tw,można,26,▁ moż na,▁moz na
+microsoft/mdeberta-v3-base,pl_tw,coś,24,▁co ś,▁cos
+microsoft/mdeberta-v3-base,pl_tw,będę,20,▁ będ ę,▁bede
+microsoft/mdeberta-v3-base,pl_tw,właśnie,19,▁wła śnie,▁w las nie
+microsoft/mdeberta-v3-base,pl_tw,niż,16,▁ niż,▁niz
+microsoft/mdeberta-v3-base,pl_tw,żeby,16,▁że by,▁ze by
+microsoft/mdeberta-v3-base,pl_tw,dzień,16,▁ dzień,▁dzi en
+microsoft/mdeberta-v3-base,pl_tw,które,16,▁ któr e,▁ ktore
+microsoft/mdeberta-v3-base,pl_tw,mój,15,▁m ój,▁moj
+microsoft/mdeberta-v3-base,pl_tw,ktoś,15,▁k toś,▁k tos
+microsoft/mdeberta-v3-base,pl_tw,więcej,14,▁ więcej,▁wie cej
+microsoft/mdeberta-v3-base,pl_tw,którzy,14,▁ któr zy,▁k torzy
+microsoft/mdeberta-v3-base,pl_tw,była,14,▁ był a,▁ byla
+microsoft/mdeberta-v3-base,pl_tw,mają,13,▁ma ją,▁maja
+microsoft/mdeberta-v3-base,pl_tw,był,12,▁ był,▁byl
+microsoft/mdeberta-v3-base,pl_tw,zdjęcie,12,▁zdjęci e,▁z dje cie
+microsoft/mdeberta-v3-base,pl_tw,kogoś,12,▁ko goś,▁ko gos
+microsoft/mdeberta-v3-base,pl_tw,mieć,12,▁m ieć,▁mie c
+microsoft/mdeberta-v3-base,pl_tw,miała,11,▁ miał a,▁mi ala
+microsoft/mdeberta-v3-base,pl_tw,Już,11,▁Ju ż,▁Ju z

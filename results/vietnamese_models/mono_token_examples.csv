@@ -1,0 +1,21 @@
+model,word,form,text,pieces
+uitnlp/visobert,dạy,intact,dạy,▁d ạy
+uitnlp/visobert,dạy,stripped,day,▁d ay
+uitnlp/visobert,học,intact,học,▁h ọc
+uitnlp/visobert,học,stripped,hoc,▁h oc
+uitnlp/visobert,thầy,intact,thầy,▁th ầy
+uitnlp/visobert,thầy,stripped,thay,▁th ay
+uitnlp/visobert,hiểu,intact,hiểu,▁h iểu
+uitnlp/visobert,hiểu,stripped,hieu,▁h ieu
+uitnlp/visobert,không,intact,không,▁kh ông
+uitnlp/visobert,không,stripped,khong,▁kh ong
+vinai/phobert-base-v2,dạy,intact,dạy,dạy
+vinai/phobert-base-v2,dạy,stripped,day,day
+vinai/phobert-base-v2,học,intact,học,học
+vinai/phobert-base-v2,học,stripped,hoc,hoc
+vinai/phobert-base-v2,thầy,intact,thầy,thầy
+vinai/phobert-base-v2,thầy,stripped,thay,thay
+vinai/phobert-base-v2,hiểu,intact,hiểu,hiểu
+vinai/phobert-base-v2,hiểu,stripped,hieu,hi@@ eu
+vinai/phobert-base-v2,không,intact,không,không
+vinai/phobert-base-v2,không,stripped,khong,kh@@ ong

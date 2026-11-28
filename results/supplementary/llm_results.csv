@@ -1,0 +1,1261 @@
+task,model,lang,cond,n,acc,macro_f1,n_affected,acc_affected,label_mass,quant,n_unique_prompts,n_prompts,seconds_all_conds,template,when
+sentiment,Qwen/Qwen3-4B,vi,r0,2000,0.9045,0.903981282885468,2000,0.9045,0.995043694972992,bfloat16,5466,6000,68.73547792434692,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 17:58
+sentiment,Qwen/Qwen3-4B,vi,r100,2000,0.7855,0.7854999463749865,2000,0.7855,0.9970374703407288,bfloat16,5466,6000,68.73547792434692,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 17:58
+sentiment,Qwen/Qwen3-4B,vi,restore,2000,0.884,0.8838577257139997,2000,0.884,0.997408092021942,bfloat16,5466,6000,68.73547792434692,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 17:58
+sentiment,Qwen/Qwen3-4B,cs,r0,2000,0.873,0.8719860011148306,1839,0.8771071234366503,0.9960604310035706,bfloat16,5141,6000,130.10587763786316,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 18:00
+sentiment,Qwen/Qwen3-4B,cs,r100,2000,0.866,0.8649780186229572,1839,0.8694942903752039,0.9964653253555298,bfloat16,5141,6000,130.10587763786316,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 18:00
+sentiment,Qwen/Qwen3-4B,cs,restore,2000,0.873,0.8719628994858353,1839,0.8760195758564437,0.996964693069458,bfloat16,5141,6000,130.10587763786316,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 18:00
+sentiment,Qwen/Qwen3-4B,tr,r0,2000,0.9075,0.907453148156254,1916,0.9102296450939458,0.9982504844665528,bfloat16,5157,6000,134.8374366760254,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 18:02
+sentiment,Qwen/Qwen3-4B,tr,r100,2000,0.8965,0.8964606291542359,1916,0.8987473903966597,0.99931138753891,bfloat16,5157,6000,134.8374366760254,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 18:02
+sentiment,Qwen/Qwen3-4B,tr,restore,2000,0.905,0.904965692615034,1916,0.907098121085595,0.998443067073822,bfloat16,5157,6000,134.8374366760254,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 18:02
+sentiment,Qwen/Qwen3-4B,hu,r0,2000,0.8175,0.815855543971552,1728,0.8200231481481481,0.9924881458282472,bfloat16,5002,6000,81.73377203941345,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 18:04
+sentiment,Qwen/Qwen3-4B,hu,r100,2000,0.7975,0.7949507767948072,1728,0.796875,0.9954233169555664,bfloat16,5002,6000,81.73377203941345,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 18:04
+sentiment,Qwen/Qwen3-4B,hu,restore,2000,0.816,0.814215727850274,1728,0.8182870370370371,0.9946215748786926,bfloat16,5002,6000,81.73377203941345,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 18:04
+sentiment,Qwen/Qwen3-4B,sk,r0,2000,0.821,0.8207273262632464,1711,0.8305084745762712,0.9869207739830016,bfloat16,5055,6000,89.85997939109802,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 18:05
+sentiment,Qwen/Qwen3-4B,sk,r100,2000,0.804,0.8038674143721156,1711,0.8106370543541789,0.9914432168006896,bfloat16,5055,6000,89.85997939109802,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 18:05
+sentiment,Qwen/Qwen3-4B,sk,restore,2000,0.819,0.8187905218432507,1711,0.8264172998246639,0.9863190054893494,bfloat16,5055,6000,89.85997939109802,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 18:05
+sentiment,Qwen/Qwen3-4B,pl,r0,2000,0.931,0.9309823314768582,1745,0.9346704871060172,0.9957575798034668,bfloat16,4696,6000,113.03830862045288,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 18:07
+sentiment,Qwen/Qwen3-4B,pl,r100,2000,0.925,0.9249324391952758,1745,0.9277936962750716,0.996475875377655,bfloat16,4696,6000,113.03830862045288,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 18:07
+sentiment,Qwen/Qwen3-4B,pl,restore,2000,0.929,0.9289624211207728,1745,0.9335243553008596,0.9955880045890808,bfloat16,4696,6000,113.03830862045288,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 18:07
+sentiment,Qwen/Qwen3-4B,sv,r0,2000,0.805,0.8049367995230454,1851,0.797947055645597,0.9874226450920104,bfloat16,4599,6000,74.50702977180481,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 18:08
+sentiment,Qwen/Qwen3-4B,sv,r100,2000,0.793,0.7925984706391573,1851,0.7849810913019989,0.9917055368423462,bfloat16,4599,6000,74.50702977180481,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 18:08
+sentiment,Qwen/Qwen3-4B,sv,restore,2000,0.799,0.7988742964352721,1851,0.7920043219881145,0.9881888031959534,bfloat16,4599,6000,74.50702977180481,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 18:08
+sentiment,Qwen/Qwen3-4B,fr,r0,2000,0.926,0.9258753965415863,1936,0.9266528925619836,0.9998735189437866,bfloat16,5477,6000,240.34285473823547,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 18:13
+sentiment,Qwen/Qwen3-4B,fr,r100,2000,0.9245,0.9243363963730576,1936,0.925103305785124,0.9999195337295532,bfloat16,5477,6000,240.34285473823547,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 18:13
+sentiment,Qwen/Qwen3-4B,fr,restore,2000,0.926,0.92586923332759,1936,0.9266528925619836,0.9998988509178162,bfloat16,5477,6000,240.34285473823547,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 18:13
+sentiment,Qwen/Qwen3-4B,de,r0,2000,0.846,0.845480195377249,1057,0.8420056764427626,0.9839481711387634,bfloat16,3266,6000,52.60936713218689,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 18:13
+sentiment,Qwen/Qwen3-4B,de,r100,2000,0.845,0.8444585602482241,1057,0.8401135288552507,0.9860703945159912,bfloat16,3266,6000,52.60936713218689,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 18:13
+sentiment,Qwen/Qwen3-4B,de,restore,2000,0.8435,0.8428862745098039,1057,0.8372753074739829,0.9850900173187256,bfloat16,3266,6000,52.60936713218689,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 18:13
+sentiment,Qwen/Qwen3-4B,es,r0,2000,0.6805,0.6797466841377631,1088,0.6608455882352942,0.9783362746238708,bfloat16,3580,6000,55.77902626991272,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 18:14
+sentiment,Qwen/Qwen3-4B,es,r100,2000,0.6755,0.6745685337858285,1088,0.6516544117647058,0.9801645278930664,bfloat16,3580,6000,55.77902626991272,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 18:14
+sentiment,Qwen/Qwen3-4B,es,restore,2000,0.6785,0.6776114164666361,1088,0.6544117647058824,0.978318214416504,bfloat16,3580,6000,55.77902626991272,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 18:14
+topic,Qwen/Qwen3-4B,vi,r0,204,0.8186274509803921,0.7828544865989558,204,0.8186274509803921,0.9335383176803588,bfloat16,611,612,12.50067663192749,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 18:15
+topic,Qwen/Qwen3-4B,vi,r100,204,0.7058823529411765,0.6689825086602218,204,0.7058823529411765,0.909293532371521,bfloat16,611,612,12.50067663192749,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 18:15
+topic,Qwen/Qwen3-4B,vi,restore,204,0.6176470588235294,0.5704743229721205,204,0.6176470588235294,0.9447087049484252,bfloat16,611,612,12.50067663192749,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 18:15
+topic,Qwen/Qwen3-4B,cs,r0,204,0.7892156862745098,0.7488507750192452,204,0.7892156862745098,0.9552841186523438,bfloat16,601,612,13.300863027572632,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 18:15
+topic,Qwen/Qwen3-4B,cs,r100,204,0.75,0.704595067524785,204,0.75,0.9594682455062866,bfloat16,601,612,13.300863027572632,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 18:15
+topic,Qwen/Qwen3-4B,cs,restore,204,0.7696078431372549,0.7172800808766017,204,0.7696078431372549,0.9595522284507751,bfloat16,601,612,13.300863027572632,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 18:15
+topic,Qwen/Qwen3-4B,tr,r0,204,0.7794117647058824,0.7246550419267613,203,0.7832512315270936,0.9183570146560668,bfloat16,581,612,12.074557781219482,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 18:15
+topic,Qwen/Qwen3-4B,tr,r100,204,0.7892156862745098,0.7456215274167234,203,0.7931034482758621,0.9176780581474304,bfloat16,581,612,12.074557781219482,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 18:15
+topic,Qwen/Qwen3-4B,tr,restore,204,0.7696078431372549,0.7150924522339329,203,0.7733990147783252,0.905425786972046,bfloat16,581,612,12.074557781219482,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 18:15
+topic,Qwen/Qwen3-4B,hu,r0,204,0.8137254901960784,0.8022948929745911,204,0.8137254901960784,0.937067687511444,bfloat16,606,612,13.66056990623474,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 18:15
+topic,Qwen/Qwen3-4B,hu,r100,204,0.7598039215686274,0.7449478492172027,204,0.7598039215686274,0.93510103225708,bfloat16,606,612,13.66056990623474,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 18:15
+topic,Qwen/Qwen3-4B,hu,restore,204,0.7892156862745098,0.766484154260709,204,0.7892156862745098,0.944214165210724,bfloat16,606,612,13.66056990623474,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 18:15
+topic,Qwen/Qwen3-4B,sk,r0,204,0.7745098039215687,0.7392399153754328,204,0.7745098039215687,0.9266142845153807,bfloat16,599,612,13.348928928375244,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 18:16
+topic,Qwen/Qwen3-4B,sk,r100,204,0.7941176470588235,0.7544929712177099,204,0.7941176470588235,0.9271060228347778,bfloat16,599,612,13.348928928375244,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 18:16
+topic,Qwen/Qwen3-4B,sk,restore,204,0.7843137254901961,0.7544868688653475,204,0.7843137254901961,0.9321029782295228,bfloat16,599,612,13.348928928375244,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 18:16
+topic,Qwen/Qwen3-4B,pl,r0,204,0.7892156862745098,0.7346520698284967,203,0.7881773399014779,0.9238444566726683,bfloat16,553,612,11.552111625671388,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 18:16
+topic,Qwen/Qwen3-4B,pl,r100,204,0.7696078431372549,0.7341578617815189,203,0.7684729064039408,0.9349607825279236,bfloat16,553,612,11.552111625671388,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 18:16
+topic,Qwen/Qwen3-4B,pl,restore,204,0.7892156862745098,0.7426697472419379,203,0.7881773399014779,0.9293319582939148,bfloat16,553,612,11.552111625671388,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 18:16
+topic,Qwen/Qwen3-4B,sv,r0,204,0.803921568627451,0.776997672580945,204,0.803921568627451,0.911447286605835,bfloat16,534,612,10.725558042526243,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 18:16
+topic,Qwen/Qwen3-4B,sv,r100,204,0.7647058823529411,0.7318847992679646,204,0.7647058823529411,0.92140793800354,bfloat16,534,612,10.725558042526243,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 18:16
+topic,Qwen/Qwen3-4B,sv,restore,204,0.7990196078431373,0.7720227403434273,204,0.7990196078431373,0.916252613067627,bfloat16,534,612,10.725558042526243,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 18:16
+topic,Qwen/Qwen3-4B,fr,r0,204,0.8431372549019608,0.8168868190627586,198,0.8383838383838383,0.936019003391266,bfloat16,513,612,10.331199645996094,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 18:16
+topic,Qwen/Qwen3-4B,fr,r100,204,0.8284313725490197,0.8031101840871265,198,0.8232323232323232,0.9362851977348328,bfloat16,513,612,10.331199645996094,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 18:16
+topic,Qwen/Qwen3-4B,fr,restore,204,0.8382352941176471,0.8125534171689666,198,0.8333333333333334,0.9384610056877136,bfloat16,513,612,10.331199645996094,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 18:16
+topic,Qwen/Qwen3-4B,de,r0,204,0.7990196078431373,0.7553809906043928,166,0.7891566265060241,0.9366241097450256,bfloat16,447,612,9.019357681274414,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 18:16
+topic,Qwen/Qwen3-4B,de,r100,204,0.7990196078431373,0.7582186213899769,166,0.7891566265060241,0.9350882172584534,bfloat16,447,612,9.019357681274414,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 18:16
+topic,Qwen/Qwen3-4B,de,restore,204,0.803921568627451,0.7620213119771899,166,0.7951807228915663,0.9346547722816468,bfloat16,447,612,9.019357681274414,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 18:16
+topic,Qwen/Qwen3-4B,es,r0,204,0.8480392156862745,0.8185654229860446,181,0.8453038674033149,0.9431616067886353,bfloat16,466,612,9.25805640220642,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 18:16
+topic,Qwen/Qwen3-4B,es,r100,204,0.8284313725490197,0.7904085560473035,181,0.8232044198895028,0.9448985457420348,bfloat16,466,612,9.25805640220642,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 18:16
+topic,Qwen/Qwen3-4B,es,restore,204,0.8333333333333334,0.7994340693392782,181,0.8287292817679558,0.9443626999855042,bfloat16,466,612,9.25805640220642,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 18:16
+topic,Qwen/Qwen3-4B,yo,r0,204,0.3578431372549019,0.3476426384522991,174,0.3275862068965517,0.9489054679870604,bfloat16,582,612,16.04118824005127,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 18:17
+topic,Qwen/Qwen3-4B,yo,r100,204,0.3872549019607843,0.3888016142402107,174,0.3620689655172414,0.9309503436088562,bfloat16,582,612,16.04118824005127,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 18:17
+topic,Qwen/Qwen3-4B,yo,restore,204,0.3627450980392157,0.3559103489944147,174,0.3333333333333333,0.949516534805298,bfloat16,582,612,16.04118824005127,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 18:17
+sentiment,Qwen/Qwen3-8B,vi,r0,2000,0.8795,0.8784372682079913,2000,0.8795,0.9977525472640992,bfloat16,5466,6000,113.53105759620668,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 22:31
+sentiment,Qwen/Qwen3-8B,vi,r100,2000,0.81,0.8091938439908614,2000,0.81,0.9995909929275512,bfloat16,5466,6000,113.53105759620668,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 22:31
+sentiment,Qwen/Qwen3-8B,vi,restore,2000,0.865,0.8646339702555711,2000,0.865,0.998713493347168,bfloat16,5466,6000,113.53105759620668,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 22:31
+sentiment,Qwen/Qwen3-8B,cs,r0,2000,0.851,0.8488597022434697,1839,0.8510059815116912,0.9985902309417723,bfloat16,5141,6000,215.8867928981781,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 22:35
+sentiment,Qwen/Qwen3-8B,cs,r100,2000,0.8395,0.8373678518801113,1839,0.8384991843393148,0.9997111558914183,bfloat16,5141,6000,215.8867928981781,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 22:35
+sentiment,Qwen/Qwen3-8B,cs,restore,2000,0.85,0.8478084415584416,1839,0.8493746601413812,0.998996078968048,bfloat16,5141,6000,215.8867928981781,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 22:35
+sentiment,Qwen/Qwen3-8B,tr,r0,2000,0.9125,0.9124950778481288,1916,0.9144050104384134,0.9993667006492616,bfloat16,5157,6000,223.7835671901703,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 22:38
+sentiment,Qwen/Qwen3-8B,tr,r100,2000,0.901,0.9009746495102746,1916,0.9024008350730688,0.9997894167900084,bfloat16,5157,6000,223.7835671901703,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 22:38
+sentiment,Qwen/Qwen3-8B,tr,restore,2000,0.915,0.9149931144422698,1916,0.9164926931106472,0.9995785355567932,bfloat16,5157,6000,223.7835671901703,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 22:38
+sentiment,Qwen/Qwen3-8B,hu,r0,2000,0.846,0.845241684252839,1728,0.8495370370370371,0.9974874258041382,bfloat16,5002,6000,135.78402280807495,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 22:41
+sentiment,Qwen/Qwen3-8B,hu,r100,2000,0.831,0.8300181850367724,1728,0.8321759259259259,0.9974181056022644,bfloat16,5002,6000,135.78402280807495,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 22:41
+sentiment,Qwen/Qwen3-8B,hu,restore,2000,0.8415,0.8405669579798375,1728,0.8454861111111112,0.9976915121078492,bfloat16,5002,6000,135.78402280807495,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 22:41
+sentiment,Qwen/Qwen3-8B,sk,r0,2000,0.8215,0.8212872871935821,1711,0.8281706604324957,0.9887555837631226,bfloat16,5055,6000,149.95979690551758,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 22:43
+sentiment,Qwen/Qwen3-8B,sk,r100,2000,0.8135,0.8134361485218315,1711,0.8188194038573934,0.9922027587890624,bfloat16,5055,6000,149.95979690551758,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 22:43
+sentiment,Qwen/Qwen3-8B,sk,restore,2000,0.82,0.8198782376886775,1711,0.8270017533606079,0.9887718558311462,bfloat16,5055,6000,149.95979690551758,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 22:43
+sentiment,Qwen/Qwen3-8B,pl,r0,2000,0.945,0.9449973048679384,1745,0.9495702005730658,0.9980384707450868,bfloat16,4696,6000,184.7274954319,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 22:46
+sentiment,Qwen/Qwen3-8B,pl,r100,2000,0.94,0.93999399939994,1745,0.943839541547278,0.9987812638282776,bfloat16,4696,6000,184.7274954319,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 22:46
+sentiment,Qwen/Qwen3-8B,pl,restore,2000,0.9455,0.945493990712476,1745,0.9501432664756448,0.99836927652359,bfloat16,4696,6000,184.7274954319,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 22:46
+sentiment,Qwen/Qwen3-8B,sv,r0,2000,0.817,0.8169851757992397,1851,0.8125337655321447,0.9925296902656556,bfloat16,4599,6000,123.1634156703949,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 22:48
+sentiment,Qwen/Qwen3-8B,sv,r100,2000,0.8055,0.8054014845015289,1851,0.8001080497028633,0.994871199131012,bfloat16,4599,6000,123.1634156703949,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 22:48
+sentiment,Qwen/Qwen3-8B,sv,restore,2000,0.814,0.8139397164681357,1851,0.8092922744462453,0.9936922788619996,bfloat16,4599,6000,123.1634156703949,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 22:48
+sentiment,Qwen/Qwen3-8B,fr,r0,2000,0.9505,0.950498502579703,1936,0.9514462809917356,0.9998826384544371,bfloat16,5477,6000,392.9244248867035,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 22:55
+sentiment,Qwen/Qwen3-8B,fr,r100,2000,0.949,0.948999948999949,1936,0.949896694214876,0.9999481439590454,bfloat16,5477,6000,392.9244248867035,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 22:55
+sentiment,Qwen/Qwen3-8B,fr,restore,2000,0.949,0.9489987249681242,1936,0.949896694214876,0.9998736381530762,bfloat16,5477,6000,392.9244248867035,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 22:55
+sentiment,Qwen/Qwen3-8B,de,r0,2000,0.858,0.8576720764641734,1057,0.8571428571428571,0.9907814860343932,bfloat16,3266,6000,85.77889680862427,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 22:56
+sentiment,Qwen/Qwen3-8B,de,r100,2000,0.85,0.8496956336581578,1057,0.8420056764427626,0.9905850887298584,bfloat16,3266,6000,85.77889680862427,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 22:56
+sentiment,Qwen/Qwen3-8B,de,restore,2000,0.855,0.8546789858798085,1057,0.8514664143803217,0.9909780025482178,bfloat16,3266,6000,85.77889680862427,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 22:56
+sentiment,Qwen/Qwen3-8B,es,r0,2000,0.6725,0.6715948332591706,1088,0.6378676470588235,0.9899205565452576,bfloat16,3580,6000,92.23931169509888,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 22:58
+sentiment,Qwen/Qwen3-8B,es,r100,2000,0.6735,0.6725975971270814,1088,0.6397058823529411,0.99056875705719,bfloat16,3580,6000,92.23931169509888,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 22:58
+sentiment,Qwen/Qwen3-8B,es,restore,2000,0.6755,0.6746703280039922,1088,0.6415441176470589,0.9900261163711548,bfloat16,3580,6000,92.23931169509888,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 22:58
+topic,Qwen/Qwen3-8B,vi,r0,204,0.8382352941176471,0.8033832887993907,204,0.8382352941176471,0.9601865410804749,bfloat16,611,612,20.941052675247192,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 22:58
+topic,Qwen/Qwen3-8B,vi,r100,204,0.7794117647058824,0.7586129760667168,204,0.7794117647058824,0.9572110772132874,bfloat16,611,612,20.941052675247192,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 22:58
+topic,Qwen/Qwen3-8B,vi,restore,204,0.6519607843137255,0.6105985968054933,204,0.6519607843137255,0.9500951766967772,bfloat16,611,612,20.941052675247192,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 22:58
+topic,Qwen/Qwen3-8B,cs,r0,204,0.8333333333333334,0.8116484765337366,204,0.8333333333333334,0.9471704959869384,bfloat16,601,612,22.59698271751404,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 22:59
+topic,Qwen/Qwen3-8B,cs,r100,204,0.8088235294117647,0.7811088345206387,204,0.8088235294117647,0.9525513052940368,bfloat16,601,612,22.59698271751404,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 22:59
+topic,Qwen/Qwen3-8B,cs,restore,204,0.8235294117647058,0.8042455058887269,204,0.8235294117647058,0.9555596709251404,bfloat16,601,612,22.59698271751404,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 22:59
+topic,Qwen/Qwen3-8B,tr,r0,204,0.8431372549019608,0.81095454778578,203,0.8472906403940886,0.93721342086792,bfloat16,581,612,20.426066637039185,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 22:59
+topic,Qwen/Qwen3-8B,tr,r100,204,0.8088235294117647,0.7796686938548136,203,0.812807881773399,0.9405145049095154,bfloat16,581,612,20.426066637039185,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 22:59
+topic,Qwen/Qwen3-8B,tr,restore,204,0.8235294117647058,0.7904184238352622,203,0.8275862068965517,0.9331009984016418,bfloat16,581,612,20.426066637039185,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 22:59
+topic,Qwen/Qwen3-8B,hu,r0,204,0.8578431372549019,0.8463989052977198,204,0.8578431372549019,0.9385084509849548,bfloat16,606,612,23.21265864372253,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 22:59
+topic,Qwen/Qwen3-8B,hu,r100,204,0.8088235294117647,0.7960296952980455,204,0.8088235294117647,0.9381760358810424,bfloat16,606,612,23.21265864372253,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 22:59
+topic,Qwen/Qwen3-8B,hu,restore,204,0.8480392156862745,0.8372397637313568,204,0.8480392156862745,0.9365333914756776,bfloat16,606,612,23.21265864372253,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 22:59
+topic,Qwen/Qwen3-8B,sk,r0,204,0.8186274509803921,0.783446152595717,204,0.8186274509803921,0.957680344581604,bfloat16,599,612,22.51986813545227,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 23:00
+topic,Qwen/Qwen3-8B,sk,r100,204,0.7990196078431373,0.7683014705477482,204,0.7990196078431373,0.9504373669624328,bfloat16,599,612,22.51986813545227,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 23:00
+topic,Qwen/Qwen3-8B,sk,restore,204,0.8186274509803921,0.7804305524251637,204,0.8186274509803921,0.9539631009101868,bfloat16,599,612,22.51986813545227,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 23:00
+topic,Qwen/Qwen3-8B,pl,r0,204,0.8431372549019608,0.7985766884160144,203,0.8423645320197044,0.9410388469696044,bfloat16,553,612,19.49209761619568,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 23:00
+topic,Qwen/Qwen3-8B,pl,r100,204,0.8431372549019608,0.8082177182707871,203,0.8423645320197044,0.9403195977211,bfloat16,553,612,19.49209761619568,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 23:00
+topic,Qwen/Qwen3-8B,pl,restore,204,0.8431372549019608,0.8039868863659934,203,0.8423645320197044,0.9386186003684998,bfloat16,553,612,19.49209761619568,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 23:00
+topic,Qwen/Qwen3-8B,sv,r0,204,0.8382352941176471,0.8056140021250137,204,0.8382352941176471,0.931462287902832,bfloat16,534,612,17.86827802658081,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 23:00
+topic,Qwen/Qwen3-8B,sv,r100,204,0.7892156862745098,0.7526713550132753,204,0.7892156862745098,0.9281991124153136,bfloat16,534,612,17.86827802658081,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 23:00
+topic,Qwen/Qwen3-8B,sv,restore,204,0.8382352941176471,0.8087534403857406,204,0.8382352941176471,0.928901195526123,bfloat16,534,612,17.86827802658081,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 23:00
+topic,Qwen/Qwen3-8B,fr,r0,204,0.8529411764705882,0.8121226292156051,198,0.8535353535353535,0.9382309913635254,bfloat16,513,612,17.284920692443848,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 23:01
+topic,Qwen/Qwen3-8B,fr,r100,204,0.8333333333333334,0.7928709656471199,198,0.8333333333333334,0.936822474002838,bfloat16,513,612,17.284920692443848,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 23:01
+topic,Qwen/Qwen3-8B,fr,restore,204,0.8382352941176471,0.7957178065719436,198,0.8383838383838383,0.9399589896202089,bfloat16,513,612,17.284920692443848,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 23:01
+topic,Qwen/Qwen3-8B,de,r0,204,0.8186274509803921,0.7943198856865289,166,0.8253012048192772,0.9428033828735352,bfloat16,447,612,15.090394496917725,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 23:01
+topic,Qwen/Qwen3-8B,de,r100,204,0.8088235294117647,0.7855811915394574,166,0.8132530120481928,0.9496678113937378,bfloat16,447,612,15.090394496917725,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 23:01
+topic,Qwen/Qwen3-8B,de,restore,204,0.8137254901960784,0.7808692518985604,166,0.8192771084337349,0.9414896965026855,bfloat16,447,612,15.090394496917725,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 23:01
+topic,Qwen/Qwen3-8B,es,r0,204,0.8578431372549019,0.8261242958873872,181,0.850828729281768,0.9416568279266356,bfloat16,466,612,15.499754905700684,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 23:01
+topic,Qwen/Qwen3-8B,es,r100,204,0.8725490196078431,0.8452633540840365,181,0.8674033149171271,0.9433744549751282,bfloat16,466,612,15.499754905700684,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 23:01
+topic,Qwen/Qwen3-8B,es,restore,204,0.8774509803921569,0.846589379853575,181,0.8729281767955801,0.94336998462677,bfloat16,466,612,15.499754905700684,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 23:01
+topic,Qwen/Qwen3-8B,yo,r0,204,0.37254901960784315,0.34058435164425943,174,0.3793103448275862,0.9810536503791809,bfloat16,582,612,27.082147121429443,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 23:02
+topic,Qwen/Qwen3-8B,yo,r100,204,0.3627450980392157,0.33784570508365286,174,0.367816091954023,0.9856525659561157,bfloat16,582,612,27.082147121429443,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 23:02
+topic,Qwen/Qwen3-8B,yo,restore,204,0.4166666666666667,0.3974145953330403,174,0.40229885057471265,0.9807248115539551,bfloat16,582,612,27.082147121429443,"<|im_start|>user
+<yönerge>
+
+Text: <metin><|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+",2026-11-27 23:02

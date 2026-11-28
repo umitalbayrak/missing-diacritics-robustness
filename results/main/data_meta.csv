@@ -1,0 +1,13 @@
+lang,name,domain,source,scale,n_raw,n_min_words,n_conflict_keys,n_duplicates_removed,n_clean,n_train,n_val,n_test,n_lex
+vi,Vietnamca,öğrenci geri bildirimi,uitnlp/vietnamese_students_feedback,1.0,15477,15462,1,205,15255,6000,1000,2000,6934
+cs,Çekçe,ürün yorumu,Brand24/mms:cs_mall_product_reviews,1.0,37316,35863,4,317,35530,6000,1000,2000,48087
+tr,Türkçe,yorum,winvoker/turkish-sentiment-analysis-dataset,1.0,60000,59148,7,236,58897,6000,1000,2000,49897
+hu,Macarca,tweet,Brand24/mms:hu_twitter_sentiment,1.0,38974,38273,3,28,38239,6000,1000,2000,46854
+sk,Slovakça,tweet,Brand24/mms:sk_twitter_sentiment,1.0,43781,43621,3,32,43583,6000,1000,2000,47420
+pl,Lehçe,yorum,Brand24/mms:pl_polemo,1.0,41733,41545,2,194,41335,6000,1000,2000,47595
+sv,İsveççe,tweet,Brand24/mms:sv_twitter_sentiment,1.0,28004,27741,0,25,27716,6000,1000,2000,32041
+fr,Fransızca,film yorumu,tblard/allocine,1.0,60000,59860,0,104,59756,6000,1000,2000,50756
+de,Almanca,tweet,Brand24/mms:de_twitter_sentiment,1.0,42277,41847,1,28,41817,6000,1000,2000,81057
+es,İspanyolca,tweet,Brand24/mms:es_twitter_sentiment,1.0,51234,50557,20,69,50422,6000,1000,2000,101300
+yo,Yoruba,tweet,mteb/AfriSentiClassification,0.503,8659,8659,2,192,8463,3018,502,1006,7842
+pl_tw,Lehçe (tweet),tweet,Brand24/mms:pl_twitter_sentiment,1.0,60000,59208,1,61,59145,6000,1000,2000,94820

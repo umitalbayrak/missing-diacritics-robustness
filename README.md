@@ -1,0 +1,85 @@
+# Missing Diacritics in User-Generated Text
+
+Code, split identifiers and text-free results for the article
+
+> Ü. Albayrak, "Missing Diacritics in User-Generated Text: A Cross-Lingual Robustness Study of Multilingual Sentiment Classifiers and Low-Cost Remedies," submitted to *IEEE Access*, 2027.
+
+The study fine-tunes multilingual encoders (XLM-R, mBERT, mDeBERTa) for binary sentiment classification on user-generated text in ten Latin-script languages (Vietnamese, Czech, Hungarian, Slovak, Turkish, Polish, Swedish, French, Spanish, German), removes a controlled share of diacritics from the test text, and compares three low-cost remedies: lexicon-based restoration of the input, fine-tuning on mixed text, and consistent stripping. Supplementary experiments use multi-way parallel topic data (SIB-200), two zero-shot LLMs (Qwen3-4B and Qwen3-8B), Vietnamese-specific encoders (PhoBERT, ViSoBERT) and two control corpora (Polish tweets, Yoruba tweets).
+
+**No text from any corpus is redistributed in this repository.** It contains code, model predictions, aggregate statistics and hashed text identifiers only.
+
+## Contents
+
+| Path | What it contains |
+|---|---|
+| `notebooks/01_main_experiment.ipynb` | Data download and cleaning, splits, diacritic removal, restoration lexicon, 288 fine-tuning runs, test conditions, statistics |
+| `notebooks/02_parallel_data_and_llms.ipynb` | SIB-200 parallel topic classification (93 runs) and zero-shot evaluation of two Qwen3 models (42 jobs) |
+| `notebooks/03_vietnamese_models_and_split_ids.ipynb` | PhoBERT and ViSoBERT on Vietnamese (12 runs); export of the split identifiers |
+| `analysis/` | Scripts that produce every table, figure and number in the article from `results/` |
+| `results/main/` | Per-run scores (`results.csv`), per-item predictions (`preds/*.npz`), language and tokenizer statistics, text-level features |
+| `results/supplementary/` | SIB-200 and LLM scores and predictions |
+| `results/vietnamese_models/` | PhoBERT and ViSoBERT scores and predictions |
+| `split_ids/<lang>.csv` | For each training, validation and test text: split, label, and the first 20 hexadecimal digits of the SHA-256 digest of its NFC-normalized text |
+
+The notebooks were written for Google Colab; their comments and messages are in Turkish, while all code identifiers, file names and outputs are in English.
+
+## Reproducing the experiments
+
+1. Open `notebooks/01_main_experiment.ipynb` in Google Colab with a GPU runtime. Store a Hugging Face access token as the Colab secret `HF_TOKEN` (needed for some dataset downloads). Run all cells. The notebook downloads the corpora from their original sources, builds the splits with a fixed seed (13), and resumes where it stopped if the session ends. The main grid took about 17 hours on an NVIDIA L4 GPU.
+2. Run `notebooks/02_parallel_data_and_llms.ipynb` and `notebooks/03_vietnamese_models_and_split_ids.ipynb` in the same Google Drive account; they reuse the data folder created in step 1.
+3. To check that your splits match ours, compare the digests in `split_ids/` with those of your own split files (the last section of notebook 03 computes them).
+
+Seeds were 13, 42 and 7 for model training. Results can differ slightly across GPU types and library versions; the article reports means over the three seeds with bootstrap intervals.
+
+## Reproducing the tables, figures and numbers
+
+Python 3.10 or later with `numpy`, `pandas`, `scipy`, `matplotlib` and `statsmodels`. Run the scripts **from the repository root**:
+
+```bash
+python analysis/fig_data.py            # collects results into analysis/output/figdata.pkl
+python analysis/fig0_overview.py       # Fig. 1 (study design)
+python analysis/fig1_loss.py           # Fig. 2
+python analysis/fig2_dose.py           # Fig. 3
+python analysis/fig3_remedy.py         # Fig. 4
+python analysis/fig4_density.py        # Fig. 5
+python analysis/fig5_tokens.py         # Fig. 6
+python analysis/make_tables.py         # Tables I-VI (LaTeX) in analysis/output/tex/
+python analysis/facts.py               # every number cited in the text
+python analysis/robustness_checks.py   # seed resampling, Holm correction, macro-F1, remedy comparisons (Section IV-H)
+python analysis/vietnamese_models.py   # Table VII
+```
+
+The figures use the Liberation Sans and Liberation Serif fonts (metric-compatible with Arial and Times New Roman). All bootstrap computations use fixed random seeds.
+
+## Data sources and licenses
+
+The corpora are downloaded from their original distributors and remain subject to their own licenses. Please cite the original authors when you use them.
+
+| Language | Corpus | License as stated by the distributor |
+|---|---|---|
+| Vietnamese | UIT-VSFC (Nguyen et al., KSE 2018) | not specified on the Hugging Face card; used for research with attribution |
+| Czech | Mall.cz product reviews (Habernal et al., WASSA 2013), via the MMS collection | CC BY-NC-SA (most likely 3.0; not stated separately for this subset) |
+| Turkish | Turkish Sentiment Analysis Dataset (winvoker, Hugging Face), positive and negative rows | CC BY-SA 4.0 |
+| Hungarian, Slovak, Swedish, Spanish, German; Polish tweets | Twitter sentiment corpus (Mozetič et al., PLoS ONE 2016), via the MMS collection | CC BY-SA 4.0 |
+| Polish reviews | PolEmo 2.0 (Kocoń et al., CoNLL 2019), via the MMS collection | CC BY-SA 4.0 |
+| French | Allociné reviews (Blard, 2020) | MIT |
+| Yoruba | AfriSenti (Muhammad et al., EMNLP 2023) | CC BY 4.0 |
+| — | MMS multilingual sentiment collection (Augustyniak et al., NeurIPS 2023) | CC BY-NC 4.0 (packaging) |
+| 10 languages + Yoruba | SIB-200 (Adelani et al., EACL 2024), built on Flores-200 | CC BY-SA 4.0 |
+| — | Qwen3-4B, Qwen3-8B | Apache 2.0 |
+| — | PhoBERT base v2 | AGPL-3.0 |
+| — | ViSoBERT | released for research purposes |
+
+The prediction files in `results/` contain the gold labels of the test sets (needed to recompute every interval). These label vectors are derived from the corpora above and are shared for non-commercial research under the same terms as their sources.
+
+## License
+
+The code in `notebooks/` and `analysis/` is released under the MIT License (see `LICENSE`). The derived results in `results/` and `split_ids/` are released under CC BY 4.0, subject to the source licenses noted above.
+
+## Citation
+
+If you use this repository, please cite the article (see `CITATION.cff`). The archived release has a DOI on Zenodo.
+
+## Use of generative AI
+
+Generative AI (Claude, Anthropic) was used under the author's direction to write and test code, prepare figures and tables, and draft text. The author designed the study, ran all experiments and verified the code and results.
