@@ -7,29 +7,21 @@ import statsmodels.api as sm
 warnings.filterwarnings("ignore")
 P = os.environ.get("RES_MAIN", "results/main"); P3 = os.environ.get("RES_EK3", "results/second_run"); PS = os.environ.get("RES_SUP", "results/supplementary")
 OUT = os.environ.get("OUT_DIR", "analysis/output"); os.makedirs(OUT, exist_ok=True)
-rng = np.random.default_rng(20261130); B = 20000; BH = 5000
+rng = np.random.default_rng(20261130); B = 20000; BH = 20000
 MODELS = ["xlm-roberta-base", "bert-base-multilingual-cased", "mdeberta-v3-base"]; SHORT = dict(zip(MODELS, ["XLM-R", "mBERT", "mDeBERTa"]))
 LANGS = ["vi", "cs", "hu", "sk", "tr", "pl", "sv", "fr", "es", "de"]; EU = LANGS[1:]; SEEDS = [13, 42, 7]
 pd.set_option("display.width", 280); pd.set_option("display.max_rows", 300); pd.set_option("display.max_columns", 60)
 def old(l, m, reg): return [np.load(f"{P}/preds/{l}__{m}__{reg}__{s}.npz") for s in SEEDS]
 def new(l, m): return [np.load(f"{P3}/preds/ek3__{l}__{m}__{s}.npz") for s in SEEDS]
 def corr(zs, key): return np.stack([(z[key] == z["y"]).astype(float) for z in zs])
-def ci(d, b=B):
-    """Paired bootstrap over texts of a per-text difference d (averaged over seeds): mean, 95% interval, two-sided p (floor 1/b)."""
-    n = len(d); bs = np.concatenate([d[rng.integers(0, n, (2000, n))].mean(1) for _ in range(b // 2000)])
-    p = 2 * min((bs <= 0).mean(), (bs >= 0).mean()); return d.mean() * 100, round(np.percentile(bs, 2.5) * 100, 10) + 0.0, round(np.percentile(bs, 97.5) * 100, 10) + 0.0, max(p, 1 / b)   # rounding removes floating-point residue such as -1e-17 at an endpoint that is exactly zero
-def ci_h(D, b=BH):
-    """Seeds and texts resampled jointly; D is seed x text."""
-    S, n = D.shape; out = np.empty(b)
-    for i in range(0, b, 250):
-        k = min(250, b - i); si = rng.integers(0, S, (k, S)); ti = rng.integers(0, n, (k, n))
-        out[i:i + k] = D[si[:, :, None], ti[:, None, :]].mean((1, 2))
-    return round(np.percentile(out, 2.5) * 100, 10) + 0.0, round(np.percentile(out, 97.5) * 100, 10) + 0.0
+from bootlib import paired, joint, rng_for, holm as _holm
+def ci(d, b=B): return paired(d, b)      # one bootstrap for all scripts (see bootlib.py)
+def ci_h(D, b=B): return joint(D, b)
 def perm_p(d, b=B):
     """Paired sign-flip permutation test of mean(d) = 0 (exchangeability of the two conditions within a text)."""
-    n = len(d); obs = abs(d.mean()); cnt = 0
+    n = len(d); obs = abs(d.mean()); cnt = 0; r = rng_for(d, [1.0])
     for _ in range(b // 2000):
-        s = rng.choice([-1.0, 1.0], (2000, n)); cnt += (np.abs((s * d).mean(1)) >= obs - 1e-15).sum()
+        s = r.choice([-1.0, 1.0], (2000, n)); cnt += (np.abs((s * d).mean(1)) >= obs - 1e-15).sum()
     return (cnt + 1) / (b + 1)
 def holm(p, alpha=0.05):
     p = np.asarray(p); o = np.argsort(p); m = len(p); rej = np.zeros(m, bool); adj = np.empty(m); run = 0.0; ok = True
@@ -138,9 +130,9 @@ XC = pd.DataFrame(cors); XC.to_csv(f"{OUT}/r2_correlations.csv", index=False); p
 # difference between parallel and sentiment rank correlations: bootstrap over the nine languages
 dd = []
 for mo in ("XLM-R", "mBERT", "mDeBERTa"):
-    bs = []
-    for _ in range(5000):
-        ix = rng.choice(EU, len(EU), replace=True)
+    bs = []; r_ = rng_for(L[mo].values, LS[mo].values)
+    for _ in range(B):
+        ix = r_.choice(EU, len(EU), replace=True)
         if len(set(ix)) < 4: continue
         bs.append(ss.spearmanr(sdens.loc[ix], LS.loc[ix, mo]).statistic - ss.spearmanr(dens.loc[ix], L.loc[ix, mo]).statistic)
     bs = np.array(bs); bs = bs[~np.isnan(bs)]; dd.append(f"{mo}: {np.percentile(bs, 2.5):.2f}..{np.percentile(bs, 97.5):.2f}")
@@ -319,13 +311,15 @@ def shares(keys, idx=None):
 k22 = [k for k in D1 if sel.loc[k, "lo"] > 0]; k19 = [k for k in D1 if sel.loc[k, "holm_boot"]]; k1 = [k for k in k22 if sel.loc[k, "loss"] > 1]
 for nm, ks in (("22 measurable", k22), ("19 after Holm", k19), (f"{len(k1)} with loss > 1 point", k1), ("19 European measurable", [k for k in k22 if k[0] != "vi"])):
     print(f"  {nm}: median share regained", {r: round(v, 1) for r, v in shares(ks).items()})
-bs = {"LEX": [], "MIX": [], "FOLD": []}
-for _ in range(2000):
-    idx = {l: rng.integers(0, len(D1[(l, "XLM-R")]["C0"]), len(D1[(l, "XLM-R")]["C0"])) for l in LANGS}
+bs = {"LEX": [], "MIX": [], "FOLD": []}; r_ = rng_for(*[D1[k]["C0"] - D1[k]["C100"] for k in k22])   # the 22 combinations are held fixed; texts are resampled within each language
+for _ in range(B):
+    idx = {l: r_.integers(0, len(D1[(l, "XLM-R")]["C0"]), len(D1[(l, "XLM-R")]["C0"])) for l in LANGS}
     s_ = shares(k22, idx)
     for r in bs: bs[r].append(s_[r])
-print("  95% interval for the median share (texts resampled within language, 22 cells):", {r: (round(np.percentile(v, 2.5), 1), round(np.percentile(v, 97.5), 1)) for r, v in bs.items()})
-pd.DataFrame([dict(remedy=r, median=shares(k22)[r], lo=np.percentile(v, 2.5), hi=np.percentile(v, 97.5), median_holm19=shares(k19)[r]) for r, v in bs.items()]).to_csv(f"{OUT}/r3_median_share.csv", index=False)
+from bootlib import interval
+IV = {r: interval(v) for r, v in bs.items()}
+print("  95% interval for the median share (texts resampled within language, 22 cells held fixed):", {r: tuple(round(x, 1) for x in IV[r]) for r in bs})
+pd.DataFrame([dict(remedy=r, median=shares(k22)[r], lo=IV[r][0], hi=IV[r][1], median_holm19=shares(k19)[r]) for r, v in bs.items()]).to_csv(f"{OUT}/r3_median_share.csv", index=False)
 
 # ======================================================================================================================
 print("\n== 13. Near-duplicate threshold sensitivity (0.7, 0.8, 0.9), first run ==")
@@ -336,7 +330,7 @@ for l in LANGS:
         zo = old(l, m, "clean"); a = zo[0]["affected"]; D = (corr(zo, "r0") - corr(zo, "r100")).mean(0); G = (corr(zo, "restore") - corr(zo, "r100")).mean(0)
         row = dict(lang=l, model=SHORT[m], loss=D[a].mean() * 100, gain=G[a].mean() * 100)
         for t in (0.7, 0.8, 0.9):
-            k1_ = a & (g2.maxsim_train.values < t); k2_ = k1_ & (g2.maxsim_pool.values < t); c = ci(D[k1_], 5000)
+            k1_ = a & (g2.maxsim_train.values < t); k2_ = k1_ & (g2.maxsim_pool.values < t); c = ci(D[k1_])
             row.update({f"drop_train_{t}": int(a.sum() - k1_.sum()), f"loss_{t}": c[0], f"lo_{t}": c[1], f"drop_pool_{t}": int(a.sum() - k2_.sum()), f"gain_{t}": G[k2_].mean() * 100})
         nd.append(row)
 XN = pd.DataFrame(nd); XN.to_csv(f"{OUT}/r2_near_duplicates.csv", index=False)

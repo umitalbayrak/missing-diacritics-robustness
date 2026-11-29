@@ -3,11 +3,10 @@ import collections, glob, os, pickle
 import numpy as np, pandas as pd
 MAIN, EK = "results/main", "results/supplementary"
 rng = np.random.default_rng(7)
-def boot(d, B=20000):
-    """Paired bootstrap over texts (20,000 resamples, as in every other script); endpoints rounded to 1e-10 so that an
-    endpoint that is exactly zero is not printed with a floating-point residue."""
-    n = len(d); m = np.concatenate([d[rng.integers(0, n, (2000, n))].mean(1) for _ in range(B // 2000)]) * 100
-    return float(d.mean() * 100), round(float(np.percentile(m, 2.5)), 10) + 0.0, round(float(np.percentile(m, 97.5)), 10) + 0.0
+from bootlib import paired
+def boot(d):
+    """Paired bootstrap over texts (bootlib.py: 20,000 resamples seeded from the data, order-statistic endpoints)."""
+    t = paired(d); return float(t[0]), float(t[1]), float(t[2])
 P = collections.defaultdict(dict)
 for f in glob.glob(f"{MAIN}/preds/*.npz"):
     lang, model, reg, seed = os.path.basename(f)[:-4].split("__")

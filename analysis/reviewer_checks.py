@@ -7,19 +7,13 @@ from statsmodels.stats.outliers_influence import variance_inflation_factor as vi
 from sklearn.metrics import f1_score
 warnings.filterwarnings("ignore")
 P = os.environ.get("RES_MAIN", "results/main"); PS = os.environ.get("RES_SUP", "results/supplementary"); OUT = os.environ.get("OUT_DIR", "analysis/output")
-rng = np.random.default_rng(20261128); B = 20000          # sınırdaki hücreler kararlı olsun diye ana tablolardakinden (5.000) büyük
+rng = np.random.default_rng(20261128); B = 20000
 MODELS = ["xlm-roberta-base", "bert-base-multilingual-cased", "mdeberta-v3-base"]; SHORT = dict(zip(MODELS, ["XLM-R", "mBERT", "mDeBERTa"]))
 LANGS = ["vi", "cs", "hu", "sk", "tr", "pl", "sv", "fr", "es", "de"]; EU = LANGS[1:]; SEEDS = [13, 42, 7]
 pd.set_option("display.width", 260); pd.set_option("display.max_rows", 200); pd.set_option("display.max_columns", 40)
 def load(l, m, reg): return [np.load(f"{P}/preds/{l}__{m}__{reg}__{s}.npz") for s in SEEDS]
 def corr(zs, key): return np.stack([(z[key] == z["y"]).astype(float) for z in zs])
-def ci(d):
-    n = len(d); bs = np.concatenate([d[rng.integers(0, n, (2000, n))].mean(1) for _ in range(B // 2000)])
-    p = 2 * min((bs <= 0).mean(), (bs >= 0).mean()); return d.mean() * 100, round(np.percentile(bs, 2.5) * 100, 10) + 0.0, round(np.percentile(bs, 97.5) * 100, 10) + 0.0, max(p, 1 / B)   # rounding removes floating-point residue such as -1e-17 at an endpoint that is exactly zero
-def ci_h(D):
-    S, n = D.shape; out = np.empty(B)
-    for b in range(B): out[b] = D[rng.integers(0, S, S)][:, rng.integers(0, n, n)].mean()
-    return round(np.percentile(out, 2.5) * 100, 10) + 0.0, round(np.percentile(out, 97.5) * 100, 10) + 0.0
+from bootlib import paired as ci, joint as ci_h      # one bootstrap for all scripts (see bootlib.py)
 def mf1(zs, key, mask=None):
     return 100 * np.mean([f1_score(z["y"] if mask is None else z["y"][mask], z[key] if mask is None else z[key][mask], average="macro") for z in zs])
 FT = {l: pd.read_csv(f"{P}/test_features_{l}.csv") for l in LANGS}

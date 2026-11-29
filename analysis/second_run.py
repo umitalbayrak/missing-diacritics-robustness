@@ -10,9 +10,8 @@ pd.set_option("display.width", 280); pd.set_option("display.max_rows", 200); pd.
 def new(l, m): return [np.load(f"{P3}/preds/ek3__{l}__{m}__{s}.npz") for s in SEEDS]
 def old(l, m, reg): return [np.load(f"{P}/preds/{l}__{m}__{reg}__{s}.npz") for s in SEEDS]
 def corr(zs, key): return np.stack([(z[key] == z["y"]).astype(float) for z in zs])
-def ci(d):
-    n = len(d); bs = np.concatenate([d[rng.integers(0, n, (2000, n))].mean(1) for _ in range(B // 2000)])
-    return d.mean() * 100, round(np.percentile(bs, 2.5) * 100, 10) + 0.0, round(np.percentile(bs, 97.5) * 100, 10) + 0.0   # removes floating-point residue at endpoints that are exactly zero
+from bootlib import paired
+def ci(d): return paired(d)[:3]      # one bootstrap for all scripts (see bootlib.py)
 def f(t): return f"{t[0]:.2f} [{t[1]:.2f}, {t[2]:.2f}]"
 FT = {l: pd.read_csv(f"{P3}/features/features_{l}.csv") for l in LANGS + ["pl_tw"]}
 rows = []

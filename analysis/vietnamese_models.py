@@ -3,8 +3,8 @@
 import numpy as np, pandas as pd
 rng = np.random.default_rng(20261128); B = 20000; SEEDS = [13, 42, 7]
 V, M = "results/vietnamese_models/mono_preds", "results/main/preds"
-def ci(d):
-    bs = d[rng.integers(0, len(d), (B, len(d)))].mean(1); return d.mean() * 100, np.percentile(bs, 2.5) * 100, np.percentile(bs, 97.5) * 100
+from bootlib import paired
+def ci(d): return paired(d)[:3]      # one bootstrap for all scripts (see bootlib.py)
 def corr(zs, k): return np.stack([(z[k] == z["y"]).astype(float) for z in zs])
 rows = []
 for task in ("sent", "sib"):

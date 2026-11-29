@@ -8,9 +8,8 @@ rng = np.random.default_rng(20261201); B = 20000
 MODELS = ["xlm-roberta-base", "bert-base-multilingual-cased", "mdeberta-v3-base"]; SHORT = dict(zip(MODELS, ["XLM-R", "mBERT", "mDeBERTa"])); SEEDS = [13, 42, 7]
 pd.set_option("display.width", 250); pd.set_option("display.max_columns", 40)
 def corr(zs, key): return np.stack([(z[key] == z["y"]).astype(float) for z in zs])
-def ci(d):
-    n = len(d); bs = np.concatenate([d[rng.integers(0, n, (2000, n))].mean(1) for _ in range(B // 2000)])
-    return d.mean() * 100, round(np.percentile(bs, 2.5) * 100, 10) + 0.0, round(np.percentile(bs, 97.5) * 100, 10) + 0.0
+from bootlib import paired
+def ci(d): return paired(d)[:3]      # one bootstrap for all scripts (see bootlib.py)
 def fmt(t): return f"{t[0]:.2f} [{t[1]:.2f}, {t[2]:.2f}]"
 
 print("== 1. Turkish sentiment: original and corrected restoration on the same models (affected test texts) ==")
