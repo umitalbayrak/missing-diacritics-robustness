@@ -1,7 +1,7 @@
 # Vietnamese-specific encoders (PhoBERT, ViSoBERT): losses, intervals and restoration gains (Table VII).
 # Run from the repository root:  python analysis/vietnamese_models.py
 import numpy as np, pandas as pd
-rng = np.random.default_rng(20261128); B = 5000; SEEDS = [13, 42, 7]
+rng = np.random.default_rng(20261128); B = 20000; SEEDS = [13, 42, 7]
 V, M = "results/vietnamese_models/mono_preds", "results/main/preds"
 def ci(d):
     bs = d[rng.integers(0, len(d), (B, len(d)))].mean(1); return d.mean() * 100, np.percentile(bs, 2.5) * 100, np.percentile(bs, 97.5) * 100

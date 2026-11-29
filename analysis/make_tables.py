@@ -3,6 +3,8 @@ import pickle, numpy as np, pandas as pd
 D = pickle.load(open("analysis/output/figdata.pkl", "rb"))
 rem, sib, llm, st, sst = D["rem"], D["sib"], D["llm"], D["stats"].set_index("lang"), D["sibstats"].set_index("lang")
 meta = pd.read_csv("results/main/data_meta.csv").set_index("lang")
+# restoration accuracy: the lexicon-level measure of Supplementary Table S6 (case-free; the same as the measure on restored text in every language except Turkish)
+s3 = pd.read_csv("results/second_run/ek3_stats_lang.csv").set_index("lang")
 ORDER = ["vi", "cs", "hu", "sk", "tr", "pl", "sv", "fr", "es", "de"]
 NAME = {"vi": "Vietnamese", "cs": "Czech", "hu": "Hungarian", "sk": "Slovak", "tr": "Turkish", "pl": "Polish", "sv": "Swedish", "fr": "French", "es": "Spanish", "de": "German", "yo": "Yoruba", "pl_tw": "Polish (tweets)"}
 ENC = [("xlm-roberta-base", "XLM-R"), ("bert-base-multilingual-cased", "mBERT"), ("mdeberta-v3-base", "mDeBERTa")]
@@ -22,14 +24,14 @@ def ci(v, lo, hi): return f"{f1(v)}\\,{{\\scriptsize[{f1(lo)}, {f1(hi)}]}}"
 def sgn(v): return ("+" if round(float(v), 6) >= 0.05 else "") + f1(v)
 T = []
 # ---------- Tablo 1: veri
-r = ["\\begin{table*}[t]", "\\caption{Sentiment corpora. All splits are class-balanced (positive/negative) and disjoint; diacritic statistics refer to the test split. Restoration accuracy is the share of diacritic-bearing test words that the pooled unigram lexicon (training set and lexicon pool) restores correctly; for Turkish it includes the words whose dotted capital \\.{I} was not restored (Section~\\ref{sec:lexicon}).}", "\\label{tab:data}", "\\centering\\small\\setlength{\\tabcolsep}{2.9pt}",
+r = ["\\begin{table*}[t]", "\\caption{Sentiment corpora. All splits are class-balanced (positive/negative) and disjoint; diacritic statistics refer to the test split. Restoration accuracy is the share of diacritic-bearing test words that the pooled unigram lexicon (training set and lexicon pool) restores correctly, counted on lowercased words (as in Supplementary Table~S6).}", "\\label{tab:data}", "\\centering\\small\\setlength{\\tabcolsep}{2.9pt}",
      "\\begin{tabular}{lllrrrrr}", "\\toprule",
      "Language & Source corpus & Domain & Train / val / test & \\multicolumn{1}{c}{Texts with} & \\multicolumn{1}{c}{Words with} & \\multicolumn{1}{c}{Words} & \\multicolumn{1}{c}{Restoration} \\\\",
      " & & & & \\multicolumn{1}{c}{diacritics (\\%)} & \\multicolumn{1}{c}{diacritics (\\%)} & \\multicolumn{1}{c}{per text} & \\multicolumn{1}{c}{accuracy (\\%)} \\\\", "\\midrule"]
 for l in ORDER + ["pl_tw", "yo"]:
     if l == "pl_tw": r.append("\\midrule")
     m, s = meta.loc[l], st.loc[l]
-    r.append(f"{NAME[l]} & {SRC[l][0]} & {SRC[l][1]} & {int(m.n_train):,} / {int(m.n_val):,} / {int(m.n_test):,} & {r1(s.test_pct_texts_with_diacritics)} & {r1(s.test_pct_words_with_diacritics)} & {r1(s.test_mean_words)} & {r1(s.restore_word_acc_affected)} \\\\")
+    r.append(f"{NAME[l]} & {SRC[l][0]} & {SRC[l][1]} & {int(m.n_train):,} / {int(m.n_val):,} / {int(m.n_test):,} & {r1(s.test_pct_texts_with_diacritics)} & {r1(s.test_pct_words_with_diacritics)} & {r1(s.test_mean_words)} & {r1(s3.loc[l, 'word_acc_affected_full'] if l in s3.index else s.restore_word_acc_affected)} \\\\")
 r += ["\\bottomrule", "\\end{tabular}", "\\end{table*}"]
 T.append("\n".join(r))
 # ---------- Tablo 2: ana sonuç (duygu)

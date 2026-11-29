@@ -325,6 +325,7 @@ for _ in range(2000):
     s_ = shares(k22, idx)
     for r in bs: bs[r].append(s_[r])
 print("  95% interval for the median share (texts resampled within language, 22 cells):", {r: (round(np.percentile(v, 2.5), 1), round(np.percentile(v, 97.5), 1)) for r, v in bs.items()})
+pd.DataFrame([dict(remedy=r, median=shares(k22)[r], lo=np.percentile(v, 2.5), hi=np.percentile(v, 97.5), median_holm19=shares(k19)[r]) for r, v in bs.items()]).to_csv(f"{OUT}/r3_median_share.csv", index=False)
 
 # ======================================================================================================================
 print("\n== 13. Near-duplicate threshold sensitivity (0.7, 0.8, 0.9), first run ==")
@@ -373,3 +374,104 @@ for m in MODELS:
     zn = new("hu", m); a = zn[0]["affected"]; C = {k: corr(zn, k)[:, a].mean(0) for k in ("r100", "restore", "restore_train", "restore_train1")}
     print(f"  {SHORT[m]}: pooled {ci(C['restore'] - C['r100'])[0]:.2f}, training-only {ci(C['restore_train'] - C['r100'])[0]:.2f}, training-only with single forms {ci(C['restore_train1'] - C['r100'])[0]:.2f} | single forms minus twice: {fmt(ci(C['restore_train1'] - C['restore_train']))}")
 print("  lexicon sizes hu: pooled %d, training-only %d, with single forms %d" % (s3.loc["hu", "lexicon_full"], s3.loc["hu", "lexicon_train"], s3.loc["hu", "lexicon_train1"]))
+
+# ======================================================================================================================
+# Third round of pre-submission review. Sections 18-23 are appended so that every output above is unchanged.
+# ======================================================================================================================
+print("\n== 18. Parallel data: affected sentences, all 204 sentences, and the sentences affected in every language ==")
+SB = {}
+for (lang, model), g in pd.DataFrame(sib, columns=["lang", "model", "seed", "f"]).groupby(["lang", "model"]):
+    SB[(lang, SHORT.get(model, model))] = [np.load(f) for f in g.sort_values("seed").f]
+ys = {l: SB[(l, "XLM-R")][0]["y"] for l in LANGS}
+assert all((ys[l] == ys["vi"]).all() for l in LANGS), "SIB-200 test sentences are not in the same order in every language"
+common = np.logical_and.reduce([SB[(l, "XLM-R")][0]["affected"].astype(bool) for l in LANGS])
+print(f"  sentences: 204 | affected in every language: {int(common.sum())} | affected per language:", {l: int(SB[(l, 'XLM-R')][0]['affected'].sum()) for l in LANGS})
+rows = []
+for (l, mo), zs in sorted(SB.items()):
+    a = zs[0]["affected"].astype(bool); D = corr(zs, "r0") - corr(zs, "r100")
+    for nm, k in (("affected", a), ("all", np.ones_like(a)), ("common", common)):
+        c = ci(D[:, k].mean(0)); rows.append(dict(lang=l, model=mo, subset=nm, n=int(k.sum()), loss=c[0], lo=c[1], hi=c[2], p=c[3]))
+X18 = pd.DataFrame(rows); X18.to_csv(f"{OUT}/r3_sib_subsets.csv", index=False)
+print(X18.pivot_table(index=["lang", "model"], columns="subset", values="loss").round(2).to_string())
+print("  measurable losses:", {nm: int(((X18.subset == nm) & (X18.lo > 0)).sum()) for nm in ("affected", "all", "common")})
+c18 = []
+for nm in ("affected", "all", "common"):
+    Lsub = X18[X18.subset == nm].pivot(index="lang", columns="model", values="loss")
+    for mo in ("XLM-R", "mBERT", "mDeBERTa"):
+        r, pa, pe = exact_spearman(sdens.loc[EU], Lsub.loc[EU, mo]); c18.append(dict(subset=nm, model=mo, n=9, rho=r, p_exact=pe))
+X18c = pd.DataFrame(c18); X18c.to_csv(f"{OUT}/r3_sib_correlations.csv", index=False); print(X18c.round(4).to_string(index=False))
+
+# ======================================================================================================================
+print("\n== 19. Direct comparisons of the remedies (first run, 22 combinations with a measurable loss): bootstrap p and Holm over 44 tests ==")
+rows = []
+for k in k22:
+    d = D1[k]
+    for nm, v in (("lexicon - mixed", d["LEX"] - d["MIX"]), ("lexicon - stripped", d["LEX"] - d["FOLD"])):
+        c = ci(v); rows.append(dict(lang=k[0], model=k[1], contrast=nm, diff=c[0], lo=c[1], hi=c[2], p=c[3]))
+X19 = pd.DataFrame(rows); X19["holm"], X19["p_holm"] = holm(X19.p); X19.to_csv(f"{OUT}/r3_remedy_tests.csv", index=False)
+w = X19.pivot_table(index=["lang", "model"], columns="contrast", values=["lo", "holm"], aggfunc="first")
+print(X19.round(4).to_string(index=False))
+print("  measurable (unadjusted): over mixed %d, over stripped %d, over both %d | after Holm (44 tests): over mixed %d, over stripped %d, over both %d" % (
+    (w[("lo", "lexicon - mixed")] > 0).sum(), (w[("lo", "lexicon - stripped")] > 0).sum(), ((w[("lo", "lexicon - mixed")] > 0) & (w[("lo", "lexicon - stripped")] > 0)).sum(),
+    w[("holm", "lexicon - mixed")].sum(), w[("holm", "lexicon - stripped")].sum(), (w[("holm", "lexicon - mixed")] & w[("holm", "lexicon - stripped")]).sum()))
+
+# ======================================================================================================================
+print("\n== 20. Restoration gain by whether the pooled lexicon restores a text without error (first run, 22 combinations) ==")
+rows = []
+for l in LANGS:
+    g2 = pd.read_csv(f"{P3}/features/features_{l}.csv"); ok = g2.n_wrong_full.values == 0; nw = g2.n_words.values
+    for m in MODELS:
+        if not sel.loc[(l, SHORT[m]), "lo"] > 0: continue
+        zo = old(l, m, "clean"); a = zo[0]["affected"]; C0, C100, CR = (corr(zo, k).mean(0) for k in ("r0", "r100", "restore"))
+        for nm, k in (("exact", a & ok), ("with error", a & ~ok)):
+            if k.sum() < 10: continue
+            lo_, ga, sh = ci((C0 - C100)[k]), ci((CR - C100)[k]), ci((C0 - CR)[k])
+            rows.append(dict(lang=l, model=SHORT[m], group=nm, n=int(k.sum()), mean_words=float(nw[k].mean()), loss=lo_[0], loss_lo=lo_[1], loss_hi=lo_[2],
+                             gain=ga[0], gain_lo=ga[1], gain_hi=ga[2], shortfall=sh[0], shortfall_lo=sh[1], shortfall_hi=sh[2]))
+X20 = pd.DataFrame(rows); X20.to_csv(f"{OUT}/r3_restoration_errors.csv", index=False); print(X20.round(2).to_string(index=False))
+
+# ======================================================================================================================
+print("\n== 21. Vietnamese class shift, first run (positive predictions and recall by class, %) ==")
+rows = []
+for m in MODELS:
+    zo = old("vi", m, "clean"); y = zo[0]["y"]
+    rec = lambda k, c: np.mean([((z[k] == c) & (y == c)).sum() / (y == c).sum() for z in zo]) * 100
+    rows.append(dict(model=SHORT[m], pos_intact=np.mean([z["r0"].mean() for z in zo]) * 100, pos_stripped=np.mean([z["r100"].mean() for z in zo]) * 100,
+                     rec_neg_intact=rec("r0", 0), rec_neg_stripped=rec("r100", 0), rec_pos_intact=rec("r0", 1), rec_pos_stripped=rec("r100", 1)))
+X21 = pd.DataFrame(rows); X21.to_csv(f"{OUT}/r3_vi_class_shift.csv", index=False); print(X21.round(1).to_string(index=False))
+
+# ======================================================================================================================
+print("\n== 22. Harmful-change regression: per-language models with diacritic density, leave-one-seed-out, predicted probabilities ==")
+rows = []
+for m in MODELS:
+    F = frame(m, EU); Hh = F[F.c0 == 1].copy()
+    for l in EU:                                                  # per language, with the share of diacritic-bearing words added
+        H_ = Hh[Hh.lang == l]; r = fit(H_, ["frac_unseen_strip", "frac_aff", "log_words"], 1 - H_.c100, fe_lang=False)
+        if r is not None:
+            lo, hi = r.conf_int().loc["frac_unseen_strip"]; rows.append(dict(model=SHORT[m], analysis="per language, density added", subset=l, OR=np.exp(r.params["frac_unseen_strip"]), lo=np.exp(lo), hi=np.exp(hi), n=len(H_)))
+    for s_out in range(3):                                        # leave one seed out (European model of Table 10)
+        H_ = Hh[Hh.seed != s_out]; pr_ = [p for p in PRED if H_[p].std() > 1e-9]; r = fit(H_, pr_, 1 - H_.c100)
+        lo, hi = r.conf_int().loc["frac_unseen_strip"]; rows.append(dict(model=SHORT[m], analysis="leave one seed out", subset=f"without seed {SEEDS[s_out]}", OR=np.exp(r.params["frac_unseen_strip"]), lo=np.exp(lo), hi=np.exp(hi), n=len(H_)))
+    pr_ = [p for p in PRED if Hh[p].std() > 1e-9]; r = fit(Hh, pr_, 1 - Hh.c100)   # predicted probability of a harmful change at -1, 0, +1 SD
+    Xs = Hh[pr_].astype(float); mu, sd = Xs.mean(), Xs.std(); Z = (Xs - mu) / sd
+    Xd = sm.add_constant(pd.concat([Z, pd.get_dummies(Hh.lang, drop_first=True).astype(float)], axis=1)); Xd = Xd[r.params.index]
+    for dz in (-1.0, 0.0, 1.0):
+        X_ = Xd.copy(); X_["frac_unseen_strip"] = Xd["frac_unseen_strip"] + dz
+        rows.append(dict(model=SHORT[m], analysis="predicted probability (%)", subset=f"unseen stripped {dz:+.0f} SD", OR=100 * float(r.predict(X_).mean()), lo=np.nan, hi=np.nan, n=len(Hh)))
+X22 = pd.DataFrame(rows); X22.to_csv(f"{OUT}/r3_regression_extra.csv", index=False); print(X22.round(3).to_string(index=False))
+
+# ======================================================================================================================
+print("\n== 23. Token inflation in the nine European languages (tokens per word, stripped / intact) ==")
+inf = lv.loc[EU, [f"infl_{mo}" for mo in ("XLM-R", "mBERT", "mDeBERTa")]]
+print(inf.round(3).to_string(), "\n  range %.3f..%.3f" % (inf.values.min(), inf.values.max()))
+
+# ======================================================================================================================
+print("\n== 24. Loss in each seed (first run, affected texts, %) ==")
+rows = []
+for l in LANGS:
+    for m in MODELS:
+        zo = old(l, m, "clean"); a = zo[0]["affected"]; per = (corr(zo, "r0") - corr(zo, "r100"))[:, a].mean(1) * 100
+        rows.append(dict(lang=l, model=SHORT[m], **{f"loss_seed{s}": v for s, v in zip(SEEDS, per)}, min_seed=per.min(), max_seed=per.max()))
+X24 = pd.DataFrame(rows); X24.to_csv(f"{OUT}/r3_seed_losses.csv", index=False)
+ok22 = X24.merge(X2[["lang", "model", "lo"]], on=["lang", "model"]); ok22 = ok22[ok22.lo > 0]
+print(X24.round(2).to_string(index=False)); print("  22 measurable: positive in every seed:", int((ok22.min_seed > 0).sum()), "of", len(ok22))

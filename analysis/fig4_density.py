@@ -1,6 +1,8 @@
 from figstyle import *
 import numpy as np
 from scipy import stats as ss
+import os, pandas as pd
+XC = pd.read_csv(os.path.join(os.environ.get("OUT_DIR", "analysis/output"), "r2_correlations.csv")).set_index("analysis")
 D = data(); rem, sib, st, sst = D["rem"], D["sib"], D["stats"].set_index("lang"), D["sibstats"].set_index("lang")
 eu = ORDER[1:]
 def tab_a(m): g = rem[rem.model == m].set_index("lang"); return -g.loc[eu, "stripped"]
@@ -27,12 +29,14 @@ for ax, (tag, title, subt, f, dens, yl, yt, note) in zip(axes, PAN):
     ax.text(0.0, 1.135, title, transform=ax.transAxes, ha="left", va="bottom", fontsize=FS_T, fontweight="bold")
     ax.text(0.0, 1.04, subt, transform=ax.transAxes, ha="left", va="bottom", fontsize=FS_S, color=INK2)
     # Spearman tablosu (Vietnamca hariç dokuz dil)
-    ax.text(0.03, 0.97, "Spearman ρ, nine languages", transform=ax.transAxes, ha="left", va="top", fontsize=FS_S, color=INK2)
+    ax.text(0.03, 0.97, "Spearman ρ, nine languages (exact p)", transform=ax.transAxes, ha="left", va="top", fontsize=FS_S, color=INK2)
     for k, (m, s) in enumerate(ENC.items()):
         r = ss.spearmanr(dens.values, vals[m].values); yy = 0.885 - 0.066 * k
+        pe = XC.loc[f"{'sentiment' if tag == 'a' else 'parallel'} density | {s['label']}", "p_exact"]   # exact permutation p (all 9! orderings)
+        assert abs(XC.loc[f"{'sentiment' if tag == 'a' else 'parallel'} density | {s['label']}", "rho"] - r.statistic) < 1e-9
         ax.plot([0.045], [yy], marker=s["marker"], ms=s["ms"] - 0.6, mfc=s["color"], mec="none", transform=ax.transAxes, clip_on=False, zorder=5)
         ax.text(0.075, yy, f"{s['label']}", transform=ax.transAxes, ha="left", va="center", fontsize=FS_S)
-        ax.text(0.265, yy, f"{r.statistic:+.2f}".replace("-", "−") + f"   p = {r.pvalue:.3f}", transform=ax.transAxes, ha="left", va="center", fontsize=FS_S, color=INK2)
+        ax.text(0.265, yy, f"{r.statistic:+.2f}".replace("-", "−") + f"   p = {pe:.3f}", transform=ax.transAxes, ha="left", va="center", fontsize=FS_S, color=INK2)
     ax.text(0.995, 0.02, note, transform=ax.transAxes, ha="right", va="bottom", fontsize=FS_S, color=INK3, style="italic")
     sub(fig, [ax], tag, 0.012)
 axes[0].set_ylabel("Accuracy lost with all diacritics\nremoved (points)")

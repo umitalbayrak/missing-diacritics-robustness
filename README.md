@@ -17,13 +17,15 @@ The study fine-tunes multilingual encoders (XLM-R, mBERT, mDeBERTa) for binary s
 | `notebooks/03_vietnamese_models_and_split_ids.ipynb` | PhoBERT and ViSoBERT on Vietnamese (12 runs); export of the split identifiers |
 | `notebooks/04_second_run_and_restoration_variants.ipynb` | Second training run of the intact regime (93 runs) with additional test conditions; text statistics computed without exporting text (Unicode normalization, 128-token window, near-duplicates, lexicon accuracy, Vietnamese tone placement and word segmentation) |
 | `notebooks/05_turkish_casing_and_text_audits.ipynb` | Turkish models of the intact regime trained again (sentiment and topic, 18 runs) and tested with the original and the corrected restoration of the dotted capital İ; text audits without exporting text (overlap between lexicon sources and other test sets, near-duplicates within test sets, input lengths for the LLM limit) |
+| `notebooks/06_mixed_training_longer_schedule.ipynb` | Mixed training repeated with six instead of three epochs for Vietnamese and Hungarian (18 runs), with test accuracy after every epoch |
 | `analysis/` | Scripts that produce every table, figure and number in the article from `results/` |
 | `results/main/` | Per-run scores (`results.csv`), per-item predictions (`preds/*.npz`), language and tokenizer statistics, text-level features |
 | `results/supplementary/` | SIB-200 and LLM scores and predictions |
 | `results/vietnamese_models/` | PhoBERT and ViSoBERT scores and predictions |
 | `results/second_run/` | Scores, per-item predictions and class probabilities of the second run; per-text numeric features; language-level and tokenizer-level statistics; package versions (`ek3_environment.csv`) |
 | `results/turkish_rerun/` | Scores and per-item predictions of the Turkish rerun (notebook 05) and the text audits |
-| `paper/supplementary_tables.pdf` | Supplementary Tables S1-S23 |
+| `results/mixed_training_long/` | Scores and per-item predictions (every epoch) of the six-epoch mixed training (notebook 06) |
+| `paper/supplementary_tables.pdf` | Supplementary Tables S1-S28 and Supplementary Notes 1-5 |
 | `split_ids/<lang>.csv` | For each training, validation and test text: split, label, and the first 20 hexadecimal digits of the SHA-256 digest of its NFC-normalized text |
 
 The notebooks were written for Google Colab; their comments and messages are in Turkish, while all code identifiers, file names and outputs are in English.
@@ -41,24 +43,24 @@ Seeds were 13, 42 and 7 for model training. Results can differ slightly across G
 Python 3.10 or later with `numpy`, `pandas`, `scipy`, `matplotlib` and `statsmodels`. Run the scripts **from the repository root**:
 
 ```bash
-python analysis/fig_data.py            # collects results into analysis/output/figdata.pkl
+python analysis/reviewer_checks.py > analysis/output/reviewer_checks.txt            # harmful-change regression, truncation, pairwise remedy comparisons, full-test metrics
+python analysis/second_run.py > analysis/output/second_run.txt                      # second run: lexicon source, pass-through restoration, Vietnamese mark layers, near-duplicates
+python analysis/second_review_checks.py > analysis/output/second_review_checks.txt  # loss tests (one set of 20,000 resamples for intervals, p-values and Holm), remedies across runs, parallel-data subsets, correlations, regression specifications, controls
+python analysis/turkish_rerun.py > analysis/output/turkish_rerun.txt                # Turkish rerun with the corrected capital I (notebook 05)
+python analysis/mixed_training_long.py > analysis/output/mixed_training_long.txt    # six-epoch mixed training (notebook 06)
+python analysis/vietnamese_models.py > analysis/output/vietnamese_models.txt        # Vietnamese-specific encoders
+python analysis/fig_data.py            # collects results into analysis/output/figdata.pkl (needs the loss tests above)
 python analysis/fig0_overview.py       # Fig. 1 (study design)
 python analysis/fig1_loss.py           # Fig. 2
 python analysis/fig2_dose.py           # Fig. 3
 python analysis/fig3_remedy.py         # Fig. 4
-python analysis/fig4_density.py        # Fig. 5
+python analysis/fig4_density.py        # Fig. 5 (exact permutation p-values from second_review_checks.py)
 python analysis/fig5_tokens.py         # Fig. 6
 python analysis/make_tables.py         # data, main, remedies, parallel-data and LLM tables (LaTeX) in analysis/output/tex/
-python analysis/facts.py               # every number cited in the text
-python analysis/robustness_checks.py   # seed resampling, Holm correction, macro-F1, remedy comparisons
-python analysis/vietnamese_models.py   # Vietnamese-specific encoders
-python analysis/reviewer_checks.py > analysis/output/reviewer_checks.txt   # harmful-transition regression, truncation, pairwise remedy comparisons, full-test metrics
-python analysis/second_run.py > analysis/output/second_run.txt             # second run: lexicon source, pass-through restoration, Vietnamese mark layers, near-duplicates
-python analysis/second_review_checks.py > analysis/output/second_review_checks.txt   # remedies across runs, exact and permutation tests, partial removal, regression specifications, controls
-python analysis/supplementary_tables.py   # Tables 6 and 10 and supplement.tex (after the three scripts above)
+python analysis/supplementary_tables.py   # Tables 6 and 10 and supplement.tex (tables S1-S28 and the notes in supplementary_notes.tex)
 ```
 
-`reviewer_checks.py`, `second_run.py` and `second_review_checks.py` use 20,000 bootstrap resamples and take a few minutes each (the last one about ten).
+Every interval and p-value uses 20,000 bootstrap resamples; the scripts take a few minutes each (`second_review_checks.py` about fifteen). `facts.py` and `robustness_checks.py` belong to an earlier version of the analysis and are kept for reference only.
 
 The figures use the Liberation Sans and Liberation Serif fonts (metric-compatible with Arial and Times New Roman). All bootstrap computations use fixed random seeds.
 
@@ -93,4 +95,4 @@ If you use this repository, please cite the article (see `CITATION.cff`). The ar
 
 ## Use of generative AI
 
-Generative artificial intelligence (Claude, Anthropic; Claude Fable 5.2 and Claude Opus 5.5) was used extensively in this work, under the direction and supervision of the author: in planning the experiments, in writing and testing the code for the experiments and the analysis, in preparing all figures and tables, and in drafting and editing the text of the article. Three systems (ChatGPT, OpenAI; Gemini, Google; Claude, Anthropic) were also used to review drafts critically before submission; the notebooks and scripts that mention a "review" refer to these checks. The author defined the research goal, decided on the design and scope of the study, ran all experiments, verified the results, the references and the text, and takes full responsibility for the content. The same statement appears in the Acknowledgment section of the article.
+Generative artificial intelligence (Claude, Anthropic; Claude Fable 5.2 and Claude Opus 5.5) was used extensively in this work, under the direction and supervision of the author: in planning the experiments, in writing and testing the code for the experiments and the analysis, in preparing all figures and tables, and in drafting and editing the text of the article. Three systems (ChatGPT, OpenAI; Gemini, Google; Claude, Anthropic) were also used to review three drafts critically before submission; every number in the article and its supplement is produced by the analysis scripts of this repository from the stored predictions; the notebooks and scripts that mention a "review" refer to these checks. The author defined the research goal, decided on the design and scope of the study, ran all experiments, verified the results, the references and the text, and takes full responsibility for the content. The same statement appears in the Acknowledgment section of the article.

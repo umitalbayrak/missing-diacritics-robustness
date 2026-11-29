@@ -74,6 +74,7 @@ for s in ENC.values():
 Y[0] -= 1.5; body(p, "three training regimes:")
 Y[0] -= 2; chips(p, ("intact", "mixed", "stripped"))
 Y[0] += 1; body(p, "3 random seeds each")
+body(p, "also AfroXLMR (Yoruba),", size=6.9, c=INK3); body(p, "PhoBERT, ViSoBERT (vi)", size=6.9, c=INK3)
 gap(); head(p, "Zero-shot LLMs")
 for s in LLM.values():
     ax.plot([p + 3.5], [Y[0] + 0.3], marker=s["marker"], ms=s["ms"] - 0.3, mfc=s.get("mfc"), mec=s["color"], mew=0.8, zorder=3); body(p + 11, s["label"].split(",")[0], c=INK, size=7.5, step=11)
@@ -83,8 +84,9 @@ x = X[3]; card(x, Ws[3], 4, "Evaluation"); p = x + 9
 head(p, "Test conditions"); Y[0] -= 1.5
 chips(p, ("intact", "stripped"))
 chips(p, ("lexicon-restored",), fc=mpl.colors.to_rgba(BLUE, 0.10), ec=mpl.colors.to_rgba(BLUE, 0.6))
+body(p, "four lexicon sources;", size=6.9, c=INK3); body(p, "strip-first or pass-through", size=6.9, c=INK3)
 gap(3); head(p, "Measure"); body(p, "accuracy on texts with"); body(p, "at least one diacritic;"); body(p, "95% bootstrap intervals")
 gap(); head(p, "Explanations tested")
 body(p, "density, tokenization,"); body(p, "collisions, exposure")
-foot(p, "504 fine-tuning runs")
+foot(p, "522 fine-tuning runs")
 save(fig, "albay1")
