@@ -50,7 +50,7 @@ r += ["\\bottomrule", "\\end{tabular}", "\\end{table*}"]; open(f"{PAPER}/tab_reg
 
 # ---------------- Ek tablolar ----------------
 S = []
-def table(title, head, rows, spec, note="", size="\\scriptsize"):
+def table(title, head, rows, spec, note="", size="\\footnotesize"):
     n = len(S) + 1
     S.append("\n".join(["\\begin{table}[p]", f"\\caption{{{title}}}", f"\\label{{tab:s{n}}}", f"\\centering{size}\\setlength{{\\tabcolsep}}{{4pt}}", f"\\begin{{tabular}}{{{spec}}}", "\\toprule"] + head + ["\\midrule"] + rows +
                        ["\\bottomrule", "\\end{tabular}"] + ([f"\\par\\medskip\\parbox{{0.95\\linewidth}}{{\\footnotesize {note}}}"] if note else []) + ["\\end{table}"]))
