@@ -2,7 +2,7 @@ from figstyle import *
 import numpy as np
 from matplotlib.lines import Line2D
 D = data(); rem = D["rem"]
-REM = [("restore", "Lexicon restoration", "no training; in-domain unigram lexicon"),
+REM = [("restore", "Lexicon restoration", "no training; pooled unigram lexicon"),
        ("mixed", "Mixed training", "half of the training texts stripped"),
        ("folded", "Consistent stripping", "training and test texts both stripped")]
 OFF = np.array([-0.26, 0.0, 0.26]); eu = ORDER[1:]
