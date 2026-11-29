@@ -1,0 +1,12 @@
+kind,lang,n_test,n_sim_ge_thr,n_sim_ge_0_9
+sentiment,vi,2000,48,16
+sentiment,cs,2000,0,0
+sentiment,hu,2000,15,0
+sentiment,sk,2000,6,4
+sentiment,tr,2000,0,0
+sentiment,pl,2000,4,2
+sentiment,sv,2000,12,10
+sentiment,fr,2000,0,0
+sentiment,es,2000,6,0
+sentiment,de,2000,6,4
+sentiment,pl_tw,2000,4,2

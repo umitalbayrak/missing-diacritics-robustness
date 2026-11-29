@@ -1,0 +1,4 @@
+corpus,lang,lexicon,n_texts,n_affected,n_words,n_words_with_capital_dotted_i,n_words_hit,n_texts_hit,n_texts_changed_by_fix,case_sensitive_word_acc_old,case_sensitive_word_acc_new,damage_unaffected_old
+sentiment,tr,full,2000,1916,64868,112,75,48.0,55,90.85219214404637,90.9462292655855,5.22072162870389
+sentiment,tr,train,2000,1916,64868,112,75,48.0,53,85.82814330640686,85.92218042794599,4.434589800443459
+sib200,tr,full,204,203,3581,19,14,,14,86.79139905054454,87.12650097738062,
