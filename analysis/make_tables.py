@@ -22,7 +22,7 @@ def ci(v, lo, hi): return f"{f1(v)}\\,{{\\scriptsize[{f1(lo)}, {f1(hi)}]}}"
 def sgn(v): return ("+" if round(float(v), 6) >= 0.05 else "") + f1(v)
 T = []
 # ---------- Tablo 1: veri
-r = ["\\begin{table*}[t]", "\\caption{Sentiment corpora. All splits are class-balanced (positive/negative) and disjoint; diacritic statistics refer to the test split. Restoration accuracy is the share of diacritic-bearing test words that the in-domain unigram lexicon restores correctly.}", "\\label{tab:data}", "\\centering\\small\\setlength{\\tabcolsep}{2.9pt}",
+r = ["\\begin{table*}[t]", "\\caption{Sentiment corpora. All splits are class-balanced (positive/negative) and disjoint; diacritic statistics refer to the test split. Restoration accuracy is the share of diacritic-bearing test words that the pooled unigram lexicon (training set and lexicon pool) restores correctly; for Turkish it includes the words whose dotted capital \\.{I} was not restored (Section~\\ref{sec:lexicon}).}", "\\label{tab:data}", "\\centering\\small\\setlength{\\tabcolsep}{2.9pt}",
      "\\begin{tabular}{lllrrrrr}", "\\toprule",
      "Language & Source corpus & Domain & Train / val / test & \\multicolumn{1}{c}{Texts with} & \\multicolumn{1}{c}{Words with} & \\multicolumn{1}{c}{Words} & \\multicolumn{1}{c}{Restoration} \\\\",
      " & & & & \\multicolumn{1}{c}{diacritics (\\%)} & \\multicolumn{1}{c}{diacritics (\\%)} & \\multicolumn{1}{c}{per text} & \\multicolumn{1}{c}{accuracy (\\%)} \\\\", "\\midrule"]
@@ -43,7 +43,7 @@ for l in ORDER:
     r.append(f"{NAME[l]} & " + " & ".join(cells) + " \\\\")
 r += ["\\bottomrule", "\\end{tabular}", "\\end{table*}"]; T.append("\n".join(r))
 # ---------- Tablo 3: çareler
-r = ["\\begin{table*}[t]", "\\caption{Remedies on fully stripped test text: accuracy relative to intact text (percentage points; 0 means full recovery). \\emph{None}: model fine-tuned on intact text, no remedy; \\emph{Lex.}: input restored with the in-domain unigram lexicon; \\emph{Mixed}: fine-tuned on a mixture of intact and stripped text; \\emph{Strip.}: fine-tuned and tested on stripped text. The remedy with the highest accuracy is in bold where the loss without a remedy differs from zero (95\\% interval).}", "\\label{tab:remedies}", "\\centering\\small",
+r = ["\\begin{table*}[t]", "\\caption{Remedies on fully stripped test text: accuracy relative to intact text (percentage points; 0 means full recovery). \\emph{None}: model fine-tuned on intact text, no remedy; \\emph{Lex.}: input restored with the pooled unigram lexicon; \\emph{Mixed}: fine-tuned on a mixture of intact and stripped text; \\emph{Strip.}: fine-tuned and tested on stripped text. The remedy with the highest point estimate is in bold where the loss without a remedy differs from zero (95\\% interval); for mBERT on Hungarian, restoration leads consistent stripping by 0.06 points. Direct comparisons between the remedies are in Supplementary Table~S4.}", "\\label{tab:remedies}", "\\centering\\small",
      "\\begin{tabular}{l rrrr rrrr rrrr}", "\\toprule", " & \\multicolumn{4}{c}{XLM-R} & \\multicolumn{4}{c}{mBERT} & \\multicolumn{4}{c}{mDeBERTa} \\\\", "\\cmidrule(lr){2-5}\\cmidrule(lr){6-9}\\cmidrule(lr){10-13}",
      "Language" + " & None & Lex. & Mixed & Strip." * 3 + " \\\\", "\\midrule"]
 for l in ORDER:
@@ -54,7 +54,7 @@ for l in ORDER:
     r.append(f"{NAME[l]} & " + " & ".join(cells) + " \\\\")
 r += ["\\bottomrule", "\\end{tabular}", "\\end{table*}"]; T.append("\n".join(r))
 # ---------- Tablo 4: paralel veri
-r = ["\\begin{table*}[t]", "\\caption{Topic classification on multi-way parallel sentences (SIB-200): accuracy on intact text, accuracy lost under complete removal, and the accuracy regained (in points, not as a share of the loss) by restoring the input with the lexicon built from the sentiment corpus of the same language (out-of-domain). Percentage points; 95\\% bootstrap intervals in brackets. An interval endpoint printed as 0.0 is a rounded value; whether an interval excludes zero is decided on the unrounded values.}", "\\label{tab:parallel}", "\\centering\\footnotesize\\setlength{\\tabcolsep}{3.6pt}",
+r = ["\\begin{table*}[t]", "\\caption{Topic classification on multi-way parallel sentences (SIB-200): accuracy on intact text, accuracy lost under complete removal, and the accuracy regained (in points, not as a share of the loss) by restoring the input with the lexicon built from the sentiment corpus of the same language (cross-task lexicon). Percentage points; 95\\% bootstrap intervals in brackets. An interval endpoint printed as 0.0 is a rounded value; whether an interval excludes zero is decided on the unrounded values.}", "\\label{tab:parallel}", "\\centering\\footnotesize\\setlength{\\tabcolsep}{3.6pt}",
      "\\begin{tabular}{l r rlr rlr rlr}", "\\toprule", " & \\multicolumn{1}{c}{Words with} & \\multicolumn{3}{c}{XLM-R} & \\multicolumn{3}{c}{mBERT} & \\multicolumn{3}{c}{mDeBERTa} \\\\", "\\cmidrule(lr){3-5}\\cmidrule(lr){6-8}\\cmidrule(lr){9-11}",
      "Language & \\multicolumn{1}{c}{diacritics (\\%)}" + " & Intact & \\multicolumn{1}{c}{Loss} & Regained" * 3 + " \\\\", "\\midrule"]
 for l in ORDER:
@@ -64,7 +64,7 @@ for l in ORDER:
     r.append(f"{NAME[l]} & " + " & ".join(cells) + " \\\\")
 r += ["\\bottomrule", "\\end{tabular}", "\\end{table*}"]; T.append("\n".join(r))
 # ---------- Tablo 5: büyük dil modelleri
-r = ["\\begin{table*}[t]", "\\caption{Zero-shot classification with instruction-tuned LLMs: accuracy on intact text, accuracy lost under complete removal, and the accuracy regained (in points, not as a share of the loss) by lexicon restoration (in-domain lexicon for sentiment, out-of-domain lexicon for topic). Percentage points; 95\\% bootstrap intervals in brackets. An interval endpoint printed as 0.0 is a rounded value; whether an interval excludes zero is decided on the unrounded values.}", "\\label{tab:llm}", "\\centering\\footnotesize\\setlength{\\tabcolsep}{1.9pt}",
+r = ["\\begin{table*}[t]", "\\caption{Zero-shot classification with instruction-tuned LLMs: accuracy on intact text, accuracy lost under complete removal, and the accuracy regained (in points, not as a share of the loss) by lexicon restoration (pooled lexicon for sentiment, cross-task lexicon for topic). Percentage points; 95\\% bootstrap intervals in brackets. An interval endpoint printed as 0.0 is a rounded value; whether an interval excludes zero is decided on the unrounded values.}", "\\label{tab:llm}", "\\centering\\footnotesize\\setlength{\\tabcolsep}{1.9pt}",
      "\\begin{tabular}{l rlr rlr rlr rlr}", "\\toprule", " & \\multicolumn{6}{c}{Sentiment (user-generated text)} & \\multicolumn{6}{c}{Topic (parallel sentences)} \\\\", "\\cmidrule(lr){2-7}\\cmidrule(lr){8-13}",
      " & \\multicolumn{3}{c}{Qwen3-4B} & \\multicolumn{3}{c}{Qwen3-8B} & \\multicolumn{3}{c}{Qwen3-4B} & \\multicolumn{3}{c}{Qwen3-8B} \\\\", "\\cmidrule(lr){2-4}\\cmidrule(lr){5-7}\\cmidrule(lr){8-10}\\cmidrule(lr){11-13}",
      "Language" + " & Intact & \\multicolumn{1}{c}{Loss} & Reg." * 4 + " \\\\", "\\midrule"]

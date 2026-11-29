@@ -15,11 +15,11 @@ def load(l, m, reg): return [np.load(f"{P}/preds/{l}__{m}__{reg}__{s}.npz") for 
 def corr(zs, key): return np.stack([(z[key] == z["y"]).astype(float) for z in zs])
 def ci(d):
     n = len(d); bs = np.concatenate([d[rng.integers(0, n, (2000, n))].mean(1) for _ in range(B // 2000)])
-    p = 2 * min((bs <= 0).mean(), (bs >= 0).mean()); return d.mean() * 100, np.percentile(bs, 2.5) * 100, np.percentile(bs, 97.5) * 100, max(p, 1 / B)
+    p = 2 * min((bs <= 0).mean(), (bs >= 0).mean()); return d.mean() * 100, round(np.percentile(bs, 2.5) * 100, 10) + 0.0, round(np.percentile(bs, 97.5) * 100, 10) + 0.0, max(p, 1 / B)   # rounding removes floating-point residue such as -1e-17 at an endpoint that is exactly zero
 def ci_h(D):
     S, n = D.shape; out = np.empty(B)
     for b in range(B): out[b] = D[rng.integers(0, S, S)][:, rng.integers(0, n, n)].mean()
-    return np.percentile(out, 2.5) * 100, np.percentile(out, 97.5) * 100
+    return round(np.percentile(out, 2.5) * 100, 10) + 0.0, round(np.percentile(out, 97.5) * 100, 10) + 0.0
 def mf1(zs, key, mask=None):
     return 100 * np.mean([f1_score(z["y"] if mask is None else z["y"][mask], z[key] if mask is None else z[key][mask], average="macro") for z in zs])
 FT = {l: pd.read_csv(f"{P}/test_features_{l}.csv") for l in LANGS}

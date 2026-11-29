@@ -86,5 +86,5 @@ chips(p, ("lexicon-restored",), fc=mpl.colors.to_rgba(BLUE, 0.10), ec=mpl.colors
 gap(3); head(p, "Measure"); body(p, "accuracy on texts with"); body(p, "at least one diacritic;"); body(p, "95% bootstrap intervals")
 gap(); head(p, "Explanations tested")
 body(p, "density, tokenization,"); body(p, "collisions, exposure")
-foot(p, "486 fine-tuning runs")
+foot(p, "504 fine-tuning runs")
 save(fig, "albay1")

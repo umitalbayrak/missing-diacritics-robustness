@@ -4,7 +4,7 @@ Code, split identifiers and text-free results for the article
 
 > Ü. Albayrak, "Missing Diacritics in User-Generated Text: A Cross-Lingual Robustness Study of Multilingual Sentiment Classifiers and Low-Cost Remedies," submitted to *IEEE Access*, 2027.
 
-The study fine-tunes multilingual encoders (XLM-R, mBERT, mDeBERTa) for binary sentiment classification on user-generated text in ten Latin-script languages (Vietnamese, Czech, Hungarian, Slovak, Turkish, Polish, Swedish, French, Spanish, German), removes a controlled share of diacritics from the test text, and compares three low-cost remedies: lexicon-based restoration of the input, fine-tuning on mixed text, and consistent stripping. Supplementary experiments use multi-way parallel topic data (SIB-200), two zero-shot LLMs (Qwen3-4B and Qwen3-8B), Vietnamese-specific encoders (PhoBERT, ViSoBERT) and two control corpora (Polish tweets, Yoruba tweets). A second training run of the reference configuration evaluates variants of the restoration step (lexicon built from the training texts alone, pass-through restoration, a lexicon from another domain) and separates tone marks from vowel-quality marks in Vietnamese.
+The study fine-tunes multilingual encoders (XLM-R, mBERT, mDeBERTa) for binary sentiment classification on user-generated text in ten Latin-script languages (Vietnamese, Czech, Hungarian, Slovak, Turkish, Polish, Swedish, French, Spanish, German), removes a controlled share of diacritics from the test text, and compares three low-cost remedies: lexicon-based restoration of the input, fine-tuning on mixed text, and consistent stripping. Supplementary experiments use multi-way parallel topic data (SIB-200), two zero-shot LLMs (Qwen3-4B and Qwen3-8B), Vietnamese-specific encoders (PhoBERT, ViSoBERT) and two control corpora (Polish tweets, Yoruba tweets). A second training run of the reference configuration evaluates variants of the restoration step (lexicon built from the training texts alone, pass-through restoration, a lexicon from another domain) and separates tone marks from segmental marks in Vietnamese. A Turkish rerun measures the effect of correcting the restoration of the dotted capital İ.
 
 **No text from any corpus is redistributed in this repository.** It contains code, model predictions, aggregate statistics and hashed text identifiers only.
 
@@ -16,12 +16,14 @@ The study fine-tunes multilingual encoders (XLM-R, mBERT, mDeBERTa) for binary s
 | `notebooks/02_parallel_data_and_llms.ipynb` | SIB-200 parallel topic classification (93 runs) and zero-shot evaluation of two Qwen3 models (42 jobs) |
 | `notebooks/03_vietnamese_models_and_split_ids.ipynb` | PhoBERT and ViSoBERT on Vietnamese (12 runs); export of the split identifiers |
 | `notebooks/04_second_run_and_restoration_variants.ipynb` | Second training run of the intact regime (93 runs) with additional test conditions; text statistics computed without exporting text (Unicode normalization, 128-token window, near-duplicates, lexicon accuracy, Vietnamese tone placement and word segmentation) |
+| `notebooks/05_turkish_casing_and_text_audits.ipynb` | Turkish models of the intact regime trained again (sentiment and topic, 18 runs) and tested with the original and the corrected restoration of the dotted capital İ; text audits without exporting text (overlap between lexicon sources and other test sets, near-duplicates within test sets, input lengths for the LLM limit) |
 | `analysis/` | Scripts that produce every table, figure and number in the article from `results/` |
 | `results/main/` | Per-run scores (`results.csv`), per-item predictions (`preds/*.npz`), language and tokenizer statistics, text-level features |
 | `results/supplementary/` | SIB-200 and LLM scores and predictions |
 | `results/vietnamese_models/` | PhoBERT and ViSoBERT scores and predictions |
 | `results/second_run/` | Scores, per-item predictions and class probabilities of the second run; per-text numeric features; language-level and tokenizer-level statistics; package versions (`ek3_environment.csv`) |
-| `paper/supplementary_tables.pdf` | Supplementary Tables S1-S11 |
+| `results/turkish_rerun/` | Scores and per-item predictions of the Turkish rerun (notebook 05) and the text audits |
+| `paper/supplementary_tables.pdf` | Supplementary Tables S1-S23 |
 | `split_ids/<lang>.csv` | For each training, validation and test text: split, label, and the first 20 hexadecimal digits of the SHA-256 digest of its NFC-normalized text |
 
 The notebooks were written for Google Colab; their comments and messages are in Turkish, while all code identifiers, file names and outputs are in English.
@@ -52,10 +54,11 @@ python analysis/robustness_checks.py   # seed resampling, Holm correction, macro
 python analysis/vietnamese_models.py   # Vietnamese-specific encoders
 python analysis/reviewer_checks.py > analysis/output/reviewer_checks.txt   # harmful-transition regression, truncation, pairwise remedy comparisons, full-test metrics
 python analysis/second_run.py > analysis/output/second_run.txt             # second run: lexicon source, pass-through restoration, Vietnamese mark layers, near-duplicates
-python analysis/supplementary_tables.py   # Tables 6 and 10 and supplement.tex (after the two scripts above)
+python analysis/second_review_checks.py > analysis/output/second_review_checks.txt   # remedies across runs, exact and permutation tests, partial removal, regression specifications, controls
+python analysis/supplementary_tables.py   # Tables 6 and 10 and supplement.tex (after the three scripts above)
 ```
 
-`reviewer_checks.py` and `second_run.py` use 20,000 bootstrap resamples and take a few minutes each.
+`reviewer_checks.py`, `second_run.py` and `second_review_checks.py` use 20,000 bootstrap resamples and take a few minutes each (the last one about ten).
 
 The figures use the Liberation Sans and Liberation Serif fonts (metric-compatible with Arial and Times New Roman). All bootstrap computations use fixed random seeds.
 
