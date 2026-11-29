@@ -33,7 +33,7 @@ for l in ORDER + ["pl_tw", "yo"]:
 r += ["\\bottomrule", "\\end{tabular}", "\\end{table*}"]
 T.append("\n".join(r))
 # ---------- Tablo 2: ana sonuç (duygu)
-r = ["\\begin{table*}[t]", "\\caption{Sentiment classification: accuracy on intact text and accuracy lost when all diacritics are removed (percentage points; mean of three seeds; 95\\% bootstrap interval in brackets). Computed on test texts that contain at least one diacritic.}", "\\label{tab:main}", "\\centering\\small",
+r = ["\\begin{table*}[t]", "\\caption{Sentiment classification: accuracy on intact text and accuracy lost when all diacritics are removed (percentage points; mean of three seeds; 95\\% bootstrap interval in brackets). Computed on test texts that contain at least one diacritic. An interval endpoint printed as 0.0 is a rounded value; whether an interval excludes zero is decided on the unrounded values.}", "\\label{tab:main}", "\\centering\\small",
      "\\begin{tabular}{l rl rl rl}", "\\toprule", " & \\multicolumn{2}{c}{XLM-R} & \\multicolumn{2}{c}{mBERT} & \\multicolumn{2}{c}{mDeBERTa} \\\\", "\\cmidrule(lr){2-3}\\cmidrule(lr){4-5}\\cmidrule(lr){6-7}",
      "Language & Intact & \\multicolumn{1}{c}{Loss} & Intact & \\multicolumn{1}{c}{Loss} & Intact & \\multicolumn{1}{c}{Loss} \\\\", "\\midrule"]
 for l in ORDER:
@@ -43,7 +43,7 @@ for l in ORDER:
     r.append(f"{NAME[l]} & " + " & ".join(cells) + " \\\\")
 r += ["\\bottomrule", "\\end{tabular}", "\\end{table*}"]; T.append("\n".join(r))
 # ---------- Tablo 3: çareler
-r = ["\\begin{table*}[t]", "\\caption{Remedies on fully stripped test text: accuracy relative to intact text (percentage points; 0 means full recovery). \\emph{None}: model fine-tuned on intact text, no remedy; \\emph{Lex.}: input restored with the in-domain unigram lexicon; \\emph{Mixed}: fine-tuned on a mixture of intact and stripped text; \\emph{Strip.}: fine-tuned and tested on stripped text. The best remedy is in bold where the loss without a remedy differs from zero (95\\% interval).}", "\\label{tab:remedies}", "\\centering\\small",
+r = ["\\begin{table*}[t]", "\\caption{Remedies on fully stripped test text: accuracy relative to intact text (percentage points; 0 means full recovery). \\emph{None}: model fine-tuned on intact text, no remedy; \\emph{Lex.}: input restored with the in-domain unigram lexicon; \\emph{Mixed}: fine-tuned on a mixture of intact and stripped text; \\emph{Strip.}: fine-tuned and tested on stripped text. The remedy with the highest accuracy is in bold where the loss without a remedy differs from zero (95\\% interval).}", "\\label{tab:remedies}", "\\centering\\small",
      "\\begin{tabular}{l rrrr rrrr rrrr}", "\\toprule", " & \\multicolumn{4}{c}{XLM-R} & \\multicolumn{4}{c}{mBERT} & \\multicolumn{4}{c}{mDeBERTa} \\\\", "\\cmidrule(lr){2-5}\\cmidrule(lr){6-9}\\cmidrule(lr){10-13}",
      "Language" + " & None & Lex. & Mixed & Strip." * 3 + " \\\\", "\\midrule"]
 for l in ORDER:
@@ -54,7 +54,7 @@ for l in ORDER:
     r.append(f"{NAME[l]} & " + " & ".join(cells) + " \\\\")
 r += ["\\bottomrule", "\\end{tabular}", "\\end{table*}"]; T.append("\n".join(r))
 # ---------- Tablo 4: paralel veri
-r = ["\\begin{table*}[t]", "\\caption{Topic classification on multi-way parallel sentences (SIB-200): accuracy on intact text, accuracy lost under complete removal, and the part regained by restoring the input with the lexicon built from the sentiment corpus of the same language (out-of-domain). Percentage points; 95\\% bootstrap intervals in brackets.}", "\\label{tab:parallel}", "\\centering\\footnotesize\\setlength{\\tabcolsep}{3.6pt}",
+r = ["\\begin{table*}[t]", "\\caption{Topic classification on multi-way parallel sentences (SIB-200): accuracy on intact text, accuracy lost under complete removal, and the accuracy regained (in points, not as a share of the loss) by restoring the input with the lexicon built from the sentiment corpus of the same language (out-of-domain). Percentage points; 95\\% bootstrap intervals in brackets. An interval endpoint printed as 0.0 is a rounded value; whether an interval excludes zero is decided on the unrounded values.}", "\\label{tab:parallel}", "\\centering\\footnotesize\\setlength{\\tabcolsep}{3.6pt}",
      "\\begin{tabular}{l r rlr rlr rlr}", "\\toprule", " & \\multicolumn{1}{c}{Words with} & \\multicolumn{3}{c}{XLM-R} & \\multicolumn{3}{c}{mBERT} & \\multicolumn{3}{c}{mDeBERTa} \\\\", "\\cmidrule(lr){3-5}\\cmidrule(lr){6-8}\\cmidrule(lr){9-11}",
      "Language & \\multicolumn{1}{c}{diacritics (\\%)}" + " & Intact & \\multicolumn{1}{c}{Loss} & Regained" * 3 + " \\\\", "\\midrule"]
 for l in ORDER:
@@ -64,7 +64,7 @@ for l in ORDER:
     r.append(f"{NAME[l]} & " + " & ".join(cells) + " \\\\")
 r += ["\\bottomrule", "\\end{tabular}", "\\end{table*}"]; T.append("\n".join(r))
 # ---------- Tablo 5: büyük dil modelleri
-r = ["\\begin{table*}[t]", "\\caption{Zero-shot classification with instruction-tuned LLMs: accuracy on intact text, accuracy lost under complete removal, and the part regained by lexicon restoration (in-domain lexicon for sentiment, out-of-domain lexicon for topic). Percentage points; 95\\% bootstrap intervals in brackets.}", "\\label{tab:llm}", "\\centering\\footnotesize\\setlength{\\tabcolsep}{1.9pt}",
+r = ["\\begin{table*}[t]", "\\caption{Zero-shot classification with instruction-tuned LLMs: accuracy on intact text, accuracy lost under complete removal, and the accuracy regained (in points, not as a share of the loss) by lexicon restoration (in-domain lexicon for sentiment, out-of-domain lexicon for topic). Percentage points; 95\\% bootstrap intervals in brackets. An interval endpoint printed as 0.0 is a rounded value; whether an interval excludes zero is decided on the unrounded values.}", "\\label{tab:llm}", "\\centering\\footnotesize\\setlength{\\tabcolsep}{1.9pt}",
      "\\begin{tabular}{l rlr rlr rlr rlr}", "\\toprule", " & \\multicolumn{6}{c}{Sentiment (user-generated text)} & \\multicolumn{6}{c}{Topic (parallel sentences)} \\\\", "\\cmidrule(lr){2-7}\\cmidrule(lr){8-13}",
      " & \\multicolumn{3}{c}{Qwen3-4B} & \\multicolumn{3}{c}{Qwen3-8B} & \\multicolumn{3}{c}{Qwen3-4B} & \\multicolumn{3}{c}{Qwen3-8B} \\\\", "\\cmidrule(lr){2-4}\\cmidrule(lr){5-7}\\cmidrule(lr){8-10}\\cmidrule(lr){11-13}",
      "Language" + " & Intact & \\multicolumn{1}{c}{Loss} & Reg." * 4 + " \\\\", "\\midrule"]
