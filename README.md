@@ -101,4 +101,4 @@ This DOI always resolves to the latest version; version v1.0.0 has the DOI [10.5
 
 ## Use of generative AI
 
-The author designed the study, ran all experiments and directed the preparation of the article. Claude (Anthropic; Claude Fable 5.2 and Claude Opus 5.5) was used under the author's direction to write and test the experiment and analysis code, to prepare the figures and tables, and to draft and edit the text. The author checked all code, results, references and text and takes full responsibility for the content. The same statement appears in the Acknowledgment section of the article. Scripts whose names contain `review_checks` hold checks added after critical readings of the drafts before submission.
+Claude (Anthropic; Claude Fable 5.2 and Claude Opus 5.5) was used under the author's direction to write code, prepare figures and tables, and draft and edit the text. The author designed the study, ran all experiments, verified all content and takes full responsibility for it.
