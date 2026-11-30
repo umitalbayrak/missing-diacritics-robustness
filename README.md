@@ -25,7 +25,7 @@ The study fine-tunes multilingual encoders (XLM-R, mBERT, mDeBERTa) for binary s
 | `results/second_run/` | Scores, per-item predictions and class probabilities of the second run; per-text numeric features; language-level and tokenizer-level statistics; package versions (`ek3_environment.csv`) |
 | `results/turkish_rerun/` | Scores and per-item predictions of the Turkish rerun (notebook 05) and the text audits |
 | `results/mixed_training_long/` | Scores and per-item predictions (every epoch) of the six-epoch mixed training (notebook 06) |
-| `paper/supplementary_tables.pdf` | Supplementary Tables S1-S34 and Supplementary Notes 1-5 |
+| `paper/supplementary_tables.pdf` | Supplementary Tables S1-S35 and Supplementary Notes 1-5 |
 | `split_ids/<lang>.csv` | For each training, validation and test text: split, label, and the first 20 hexadecimal digits of the SHA-256 digest of its NFC-normalized text |
 
 The notebooks were written for Google Colab; their comments and messages are in Turkish, while all code identifiers, file names and outputs are in English.
@@ -50,6 +50,7 @@ python analysis/turkish_rerun.py > analysis/output/turkish_rerun.txt            
 python analysis/mixed_training_long.py > analysis/output/mixed_training_long.txt    # six-epoch mixed training (notebook 06)
 python analysis/vietnamese_models.py > analysis/output/vietnamese_models.txt        # Vietnamese-specific encoders
 python analysis/fourth_review_checks.py > analysis/output/fourth_review_checks.txt  # 60-comparison Holm, drift between runs, six-epoch seeds and rate 0.5, regained intervals (Tables 7-9), all-text losses and F1, restoration errors, leave-one-language-out regression, truncation, cleaning flow
+python analysis/fifth_review_checks.py > analysis/output/fifth_review_checks.txt    # PhoBERT vs mDeBERTa on SIB-200, positive-class shares, Yoruba topic results, shares regained
 python analysis/fig_data.py            # collects results into analysis/output/figdata.pkl (needs the loss tests above)
 python analysis/fig0_overview.py       # Fig. 1 (study design)
 python analysis/fig1_loss.py           # Fig. 2
@@ -58,7 +59,7 @@ python analysis/fig3_remedy.py         # Fig. 4
 python analysis/fig4_density.py        # Fig. 5 (exact permutation p-values from second_review_checks.py)
 python analysis/fig5_tokens.py         # Fig. 6
 python analysis/make_tables.py         # data, main, remedies, parallel-data and LLM tables (LaTeX) in analysis/output/tex/
-python analysis/supplementary_tables.py   # Tables 6 and 10 and supplement.tex (tables S1-S34 and the notes in supplementary_notes.tex)
+python analysis/supplementary_tables.py   # Tables 6 and 10 and supplement.tex (tables S1-S35 and the notes in supplementary_notes.tex)
 ```
 
 Every interval and p-value comes from one function, `analysis/bootlib.py`, with 20,000 resamples and no exception. Its random generator is seeded from the per-text differences being resampled, so the same quantity gets the same interval in every script and table, whatever the order of the calls. The interval runs from the 500th smallest to the 500th largest resampled mean, and the two-sided p-value counts ties at zero in both tails, so that an interval excludes zero exactly when p < 0.05. The scripts take a few minutes each (`reviewer_checks.py` and `second_review_checks.py` about ten). `facts.py` and `robustness_checks.py` belong to an earlier version of the analysis and are kept for reference only.
