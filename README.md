@@ -25,7 +25,7 @@ The study fine-tunes multilingual encoders (XLM-R, mBERT, mDeBERTa) for binary s
 | `results/second_run/` | Scores, per-item predictions and class probabilities of the second run; per-text numeric features; language-level and tokenizer-level statistics; package versions (`ek3_environment.csv`) |
 | `results/turkish_rerun/` | Scores and per-item predictions of the Turkish rerun (notebook 05) and the text audits |
 | `results/mixed_training_long/` | Scores and per-item predictions (every epoch) of the six-epoch mixed training (notebook 06) |
-| `paper/supplementary_tables.pdf` | Supplementary Tables S1-S39 and Supplementary Notes 1-5 |
+| `paper/supplementary_tables.pdf` | Supplementary Tables S1-S39 and Supplementary Notes 1-6 |
 | `split_ids/<lang>.csv` | For each training, validation and test text: split, label, and the first 20 hexadecimal digits of the SHA-256 digest of its NFC-normalized text |
 
 The notebooks were written for Google Colab; their comments and messages are in Turkish, while all code identifiers, file names and outputs are in English.
