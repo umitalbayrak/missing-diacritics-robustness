@@ -2,7 +2,7 @@
 
 Code, split identifiers and text-free results for the article
 
-> Ü. Albayrak, "Missing Diacritics in User-Generated Text: A Cross-Lingual Robustness Study of Multilingual Sentiment Classifiers and Low-Cost Remedies," submitted to *IEEE Access*, 2027.
+> Ü. Albayrak, "Missing Diacritics in User-Generated Text: A Cross-Lingual Robustness Study of Multilingual Sentiment Classifiers and Low-Cost Remedies," manuscript, 2026.
 
 The study fine-tunes multilingual encoders (XLM-R, mBERT, mDeBERTa) for binary sentiment classification on user-generated text in ten Latin-script languages (Vietnamese, Czech, Hungarian, Slovak, Turkish, Polish, Swedish, French, Spanish, German), removes a controlled share of diacritics from the test text, and compares three low-cost remedies: lexicon-based restoration of the input, fine-tuning on mixed text, and consistent stripping. Supplementary experiments use multi-way parallel topic data (SIB-200), two zero-shot LLMs (Qwen3-4B and Qwen3-8B), Vietnamese-specific encoders (PhoBERT, ViSoBERT) and two control corpora (Polish tweets, Yoruba tweets). A second training run of the reference configuration evaluates variants of the restoration step (lexicon built from the training texts alone, pass-through restoration, a lexicon from another domain) and separates tone marks from segmental marks in Vietnamese. A Turkish rerun measures the effect of correcting the restoration of the dotted capital İ.
 
@@ -97,4 +97,4 @@ If you use this repository, please cite the article (see `CITATION.cff`). The ar
 
 ## Use of generative AI
 
-The author used Claude (Anthropic; Claude Fable 5.2 and Claude Opus 5.5) to write and test the experiment and analysis code, to prepare the figures and tables, and to draft and edit the text of all sections. The author designed the study, ran all experiments, checked all code, results, references and text, and takes full responsibility for the content. The same statement appears in the Acknowledgment section of the article. Scripts whose names contain `review_checks` hold checks added after critical readings of the drafts before submission.
+The author designed the study, ran all experiments and directed the preparation of the article. Claude (Anthropic; Claude Fable 5.2 and Claude Opus 5.5) was used under the author's direction to write and test the experiment and analysis code, to prepare the figures and tables, and to draft and edit the text. The author checked all code, results, references and text and takes full responsibility for the content. The same statement appears in the Acknowledgment section of the article. Scripts whose names contain `review_checks` hold checks added after critical readings of the drafts before submission.
