@@ -16,6 +16,7 @@ T = pd.read_csv(f"{Y}/ek3_hucreler.csv"); C = pd.read_csv(f"{Y}/ek_careler.csv")
 KR = pd.read_csv(f"{Y}/ek_kirpma.csv"); ND = pd.read_csv(f"{Y}/ek3_yakin_kopya.csv"); st = pd.read_csv(f"{P3}/ek3_stats_lang.csv").set_index("lang")
 cell = lambda D, l, m: D[(D.lang == l) & (D.model == m)].iloc[0]
 LT = pd.read_csv(f"{Y}/r2_loss_tests.csv"); SL = pd.read_csv(f"{Y}/r3_seed_losses.csv")
+def pex(p): return rd(p, 4) if 0.045 <= p < 0.055 else rd(p, 3)          # exact permutation p near 0.05 gets a fourth decimal
 def pfmt(p): return "$<$0.0001" if p <= 1 / 20000 + 1e-12 else (rd(p, 4) if p < 0.1 else rd(p, 3))
 
 # ---------------- Makale tablosu: sözlük kaynağı ----------------
@@ -229,15 +230,18 @@ rows += ["\\addlinespace[4pt]", "\\multicolumn{7}{l}{\\emph{E. As in Table~10, o
 for sd_ in (13, 42, 7):
     rows.append(f"Without seed {sd_} & " + " & ".join(orci(rx("leave one seed out", f"without seed {sd_}", m)) for m in MS) + " & & & \\\\")
 rows += ["\\addlinespace[4pt]", "\\multicolumn{7}{l}{\\emph{F. Predicted probability of a harmful change (\\%), model of Table~10, share of unseen stripped forms shifted for every text}} \\\\"]
-for dz in ("-1", "+0", "+1"):
-    rows.append({"-1": "One standard deviation lower", "+0": "As observed", "+1": "One standard deviation higher"}[dz] + " & " + " & ".join(rd(rx("predicted probability (%)", f"unseen stripped {dz} SD", m).iloc[0].OR, 2) for m in MS) + " & & & \\\\")
+for dz in ("+0", "+1"):
+    rows.append({"-1": "One standard deviation lower (unconstrained)", "+0": "As observed", "+1": "+1 SD for every text (unconstrained)"}[dz] + " & " + " & ".join(rd(rx("predicted probability (%)", f"unseen stripped {dz} SD", m).iloc[0].OR, 2) for m in MS) + " & & & \\\\")
+FE = pd.read_csv(f"{Y}/r5_regression_feasible.csv").set_index("model")
+for k, lab in (("plus1sd_capped", "+1 SD, capped at the share of diacritic-bearing words"),):
+    rows.append(lab + " & " + " & ".join(rd(FE.loc[m, k], 2) for m in MS) + " & & & \\\\")
 LO = pd.read_csv(f"{Y}/r4_regression_lolo.csv")
 rows += ["\\addlinespace[4pt]", "\\multicolumn{7}{l}{\\emph{G. As in Table~10, European languages left out one at a time (and Hungarian and Turkish together)}} \\\\"]
 for sub in [f"without {l}" for l in EU_ORDER] + ["without hu and tr"]:
     lab = "Without Hungarian and Turkish" if sub == "without hu and tr" else "Without " + NAME[sub.split()[-1]]
     rows.append(lab + " & " + " & ".join(orci(LO[(LO.subset == sub) & (LO.pred == "frac_unseen_strip") & (LO.model == m)]) for m in MS) + " & & & \\\\")
-table("Harmful-change regression (first training run): stability of the estimates. Odds ratios per standard deviation with 95\\% intervals (standard errors clustered by text); the pooled European models include language fixed effects. The coefficients describe associations with harmful changes among texts classified correctly when intact; they are not causal effects. A bound that lies within 0.005 of one is printed with three decimals (for example Swedish, mBERT, Panel~D: lower bound 0.999, so that interval includes one). Panel F shifts the predictor by one standard deviation for every text while holding the other predictors fixed; it is a model-based illustration, and the shifted values can lie outside the range that the predictor can take for some texts (it is a share between 0 and 1).",
-      [" & \\multicolumn{3}{c}{European languages} & \\multicolumn{3}{c}{Vietnamese} \\\\", "\\cmidrule(lr){2-4}\\cmidrule(lr){5-7}", "Specification & XLM-R & mBERT & mDeBERTa & XLM-R & mBERT & mDeBERTa \\\\"], rows, "p{8.4cm} lll lll", size="\\scriptsize\\renewcommand{\\arraystretch}{0.8}")
+table("Harmful-change regression (first training run): stability of the estimates. Odds ratios per standard deviation with 95\\% intervals (standard errors clustered by text); the pooled European models include language fixed effects. The coefficients describe associations with harmful changes among texts classified correctly when intact; they are not causal effects. A bound within 0.005 of one is printed with three decimals. Panel F (model-based illustration) changes this share for every text and holds the other predictors fixed; the unconstrained shift is impossible for about 42\\% of the texts, because the share cannot exceed that of diacritic-bearing words, so the article uses the capped rows.",
+      [" & \\multicolumn{3}{c}{European languages} & \\multicolumn{3}{c}{Vietnamese} \\\\", "\\cmidrule(lr){2-4}\\cmidrule(lr){5-7}", "Specification & XLM-R & mBERT & mDeBERTa & XLM-R & mBERT & mDeBERTa \\\\"], rows, "p{10.4cm} lll lll", size="\\scriptsize\\renewcommand{\\arraystretch}{0.8}")
 # S21 parallel data tests and rank correlations
 table("Parallel topic data (SIB-200, encoders fine-tuned on intact text): accuracy lost under complete removal (percentage points, affected test sentences), two-sided bootstrap $p$-value, Holm-adjusted $p$-value over the 30 tests, and whether the loss remains measurable when seeds are resampled together with the sentences. Each loss, its interval, its $p$-value and the outcome of Holm's procedure come from the same 20,000 resamples as the interval printed in Table~7 of the article. Three intervals end exactly at zero (XLM-R on Slovak, Swedish and French); their $p$-values are 0.05 or slightly above and they are not counted as measurable." + ZNOTE,
       ["Language & Model & \\multicolumn{1}{c}{Loss} & $p$ & Holm-adj. $p$ & Seeds + texts \\\\"],
@@ -248,10 +252,10 @@ CLAB = [("sentiment density", "Sentiment: share of diacritic-bearing words"), ("
 rows = []
 for k, lab in CLAB:
     xs = [CO[CO.analysis == f"{k} | {m}"].iloc[0] for m in MS]
-    rows.append(lab + " & " + " & ".join(f"{rd(x.rho, 2)} ({rd(x.p_exact, 3)}; {rd(x.loo_min, 2)}..{rd(x.loo_max, 2)})" for x in xs) + " \\\\")
+    rows.append(lab + " & " + " & ".join(f"{rd(x.rho, 2)} ({pex(x.p_exact)}; {rd(x.loo_min, 2)}..{rd(x.loo_max, 2)})" for x in xs) + " \\\\")
 for a_, b_ in (("XLM-R", "mBERT"), ("XLM-R", "mDeBERTa"), ("mBERT", "mDeBERTa")):
-    x = CO[CO.analysis == f"between models | {a_} vs {b_}"].iloc[0]; rows.append(f"Between models: {a_} and {b_} & \\multicolumn{{3}}{{l}}{{{rd(x.rho, 2)} ({rd(x.p_exact, 3)}; {rd(x.loo_min, 2)}..{rd(x.loo_max, 2)})}} \\\\")
-table("Spearman rank correlations between language-level quantities and the accuracy loss under complete removal (nine European languages unless noted). Each cell: $\\rho$ (exact two-sided permutation $p$-value over all orderings; range of $\\rho$ when one language is left out). With nine languages, an exact $p$ below 0.05 requires $\\rho$ of about 0.70 or more.",
+    x = CO[CO.analysis == f"between models | {a_} vs {b_}"].iloc[0]; rows.append(f"Between models: {a_} and {b_} & \\multicolumn{{3}}{{l}}{{{rd(x.rho, 2)} ({pex(x.p_exact)}; {rd(x.loo_min, 2)}..{rd(x.loo_max, 2)})}} \\\\")
+table("Spearman rank correlations between language-level quantities and the accuracy loss under complete removal (nine European languages unless noted). Each cell: $\\rho$ (exact two-sided permutation $p$-value over all orderings; range of $\\rho$ when one language is left out). With nine languages, an exact $p$ below 0.05 requires $\\rho$ of about 0.70 or more; values between 0.045 and 0.055 are printed with four decimals ($\\rho=0.68$ gives 0.0503, just above 0.05).",
       ["Quantity & XLM-R & mBERT & mDeBERTa \\\\"], rows, "p{7cm} lll")
 # S23 reproducibility
 EP = {"clean": "intact", "mixed": "mixed", "folded": "stripped"}
@@ -313,7 +317,7 @@ def s25(l, m):
 rows = grid(s25)
 rows += ["\\addlinespace[4pt]", "\\multicolumn{6}{l}{\\emph{Spearman $\\rho$ between diacritic density and loss, nine European languages (exact $p$)}} \\\\"]
 for m in MS:
-    rows.append(f" & {m} & & " + " & ".join(f"{rd(x.rho, 2)} ({rd(x.p_exact, 3)})" for x in [SC[(SC.subset == k) & (SC.model == m)].iloc[0] for k in ("affected", "all", "common")]) + " \\\\")
+    rows.append(f" & {m} & & " + " & ".join(f"{rd(x.rho, 2)} ({pex(x.p_exact)})" for x in [SC[(SC.subset == k) & (SC.model == m)].iloc[0] for k in ("affected", "all", "common")]) + " \\\\")
 table("Parallel topic data (SIB-200): accuracy lost under complete removal on three evaluation sets (percentage points, 95\\% bootstrap intervals over sentences, 20,000 resamples). \\emph{Affected}: sentences that carry a diacritic in the language concerned (as in Table~7 of the article and Table~S21; these intervals are the same resamples as there); "
       f"\\emph{{All}}: all 204 sentences; \\emph{{Common}}: the {nsub('vi', 'common')} sentences that carry a diacritic in every one of the ten languages, so that the same sentences are compared across languages. The test sentences are in the same order in every language (identical label sequences). On these sentences the cross-task lexicon restores " + (lambda q: f"{rd(q.drop('vi').restore_word_acc_affected.min())}--{rd(q.drop('vi').restore_word_acc_affected.max())}\\% of the diacritic-bearing words of the European languages and {rd(q.loc['vi', 'restore_word_acc_affected'])}\\% in Vietnamese, where it alters {rd(q.loc['vi', 'restore_damage_unaffected'])}\\% of the words without a diacritic")(pd.read_csv("results/supplementary/sib_stats.csv").set_index("lang").loc[ORDER]) + "." + ZNOTE,
       ["Language & Model & Affected (n) & \\multicolumn{1}{c}{Affected} & \\multicolumn{1}{c}{All 204} & \\multicolumn{1}{c}{Common} \\\\"], rows, "ll r lll")
@@ -333,7 +337,7 @@ RT["meas"] = RT.lo > 0; RT["meas_h"] = RT.h_lo > 0; R22 = RT[RT.measurable_loss]
 c1, c2, c3_, c4 = _cnt(R22, "meas"), _cnt(R22, "meas_h"), _cnt(R22, "holm44"), _cnt(RT, "holm60")
 note = (f" In the 22 combinations, the lexicon is measurably ahead without adjustment of mixed training in {c1[0]}, of consistent stripping in {c1[1]} and of both in {c1[2]} ({c2[0]}, {c2[1]} and {c2[2]} when seeds are resampled together with the texts, Table~S4); "
         f"after Holm's correction over the 44 tests: {c3_[0]}, {c3_[1]} and {c3_[2]}. Over all 60 comparisons, which do not depend on the selection by the observed loss: {c4[0]}, {c4[1]} and {c4[2]}. No comparison favours a training-side remedy measurably. "
-        "The comparison of the lexicon with consistent stripping for XLM-R on Slovak lies at the boundary of the 44-test procedure ($p$ = " + pfmt(RT[(RT.lang == 'sk') & (RT.model == 'XLM-R') & (RT.contrast == 'lexicon - stripped')].p.iloc[0]) + " against a threshold of 0.05/29 = 0.0017).")
+        "The comparison of the lexicon with consistent stripping for XLM-R on Slovak lies at the boundary of the 44-test procedure ($p$ = " + pfmt(RT[(RT.lang == 'sk') & (RT.model == 'XLM-R') & (RT.contrast == 'lexicon - stripped')].p.iloc[0]) + " against a threshold of 0.05/29 = 0.0017; with 200,000 resamples it is 0.0019 and no longer significant, which gives 8, 7 and 6; Table~S36). When the $p$-values come from resampling seeds together with texts, Holm's procedure leaves 3, 4 and 3 over all 60 comparisons and the same over the 44 (Table~S36).")
 table("Direct comparison of the remedies on fully stripped text (first training run; percentage points, affected test texts): difference with 95\\% interval over texts, two-sided bootstrap $p$-value (20,000 resamples, floor 1/20,000), Holm-adjusted $p$-value over the 44 comparisons in the 22 combinations with a measurable loss (conditional family) and over all 60 comparisons in the 30 combinations (unconditional family); $^{\\ast}$: significant after adjustment (5\\% level); $^{\\circ}$: no measurable loss, not in the conditional family. These comparisons are exploratory." + note + ZNOTE,
       ["Language & Model & \\multicolumn{1}{c}{Lexicon $-$ mixed} & $p$ & Holm (44) & Holm (60) & \\multicolumn{1}{c}{Lexicon $-$ stripped} & $p$ & Holm (44) & Holm (60) \\\\"], rows, "ll lrrr lrrr", size="\\scriptsize")
 # S27 shortfall of restoration by restoration errors (three groups), with an adjusted linear model
@@ -353,10 +357,10 @@ for l in ORDER:
     if l != ORDER[-1]: rows.append("\\addlinespace[2pt]")
 ra = lambda mo, t: RA[(RA.model == mo) & (RA.term == t)].iloc[0]
 adjn = "; ".join(f"{lab}: {f(ra(mo, 'wrong').coef, 2)} [{f(ra(mo, 'wrong').lo, 2)}, {f(ra(mo, 'wrong').hi, 2)}] and {f(ra(mo, 'damage').coef, 2)} [{f(ra(mo, 'damage').lo, 2)}, {f(ra(mo, 'damage').hi, 2)}]"
-                 for mo, lab in (("unadjusted", "without adjustment"), ("length", "adjusted for length"), ("length and per-text loss", "adjusted for length and for the loss of the text")))
-table("Accuracy lost and the part of it that restoration does not regain (shortfall), by the restoration errors of the pooled lexicon in a text (first training run, 22 combinations with a measurable loss; percentage points, affected test texts). Groups: no word of the text restored wrongly (the restored text is then the intact text, so the shortfall is zero by construction, up to Unicode normalization); errors only on words that carry no diacritic in the intact text (a diacritic added wrongly); at least one diacritic-bearing word restored wrongly. \\emph{Shortfall}: accuracy on intact text minus accuracy on restored text, with 95\\% interval over texts. The groups differ in length (mean number of words) and in the loss, so the comparison is descriptive; groups with fewer than ten texts are omitted. "
-      f"A linear model of the per-text shortfall (points; indicators for the two error types, combination fixed effects, standard errors clustered by text, {int(RA.n.iloc[0]):,} text--combination pairs) gives for an error on a diacritic-bearing word and for errors only on other words: " + adjn + ". These are associations, not causal effects." + ZNOTE,
-      [" & & \\multicolumn{4}{c}{No error} & \\multicolumn{4}{c}{Errors only on words without diacritics} & \\multicolumn{4}{c}{Error on a diacritic-bearing word} \\\\", "\\cmidrule(lr){3-6}\\cmidrule(lr){7-10}\\cmidrule(lr){11-14}", "Language & Model" + " & Texts & Words & Loss & \\multicolumn{1}{c}{Shortfall}" * 3 + " \\\\"], rows, "ll rrrl rrrl rrrl", size="\\scriptsize")
+                 for mo, lab in (("length", "adjusted for length (principal model)"), ("unadjusted", "without adjustment"), ("length and per-text loss", "adjusted also for the loss of the text (sensitivity only: the shortfall and the loss share the term for intact text, and the loss is itself a response to stripping, so this adjustment is mathematically coupled with the outcome)")))
+table("Accuracy lost and the part of it that restoration does not regain (shortfall), by the restoration errors of the pooled lexicon in a text (first training run, 22 combinations with a measurable loss; percentage points, affected test texts). Groups: no word of the text restored to a different lowercase form. Errors are counted on lowercased words, whereas the restorer rebuilds only lower-case, capitalized and upper-case words, so a word with mixed letter case (for example a hashtag written in camel case) can come back with different letter case without counting as an error; the shortfall in this group is therefore close to, but not exactly, zero. Of the 60,876 predictions in it (texts $\\times$ seeds $\\times$ models, first run), two differ between intact and restored input. One, for XLM-R on Swedish, recurs in the second run, where the predicted probability changes from 0.15 to 0.51, so the input differs; the other, for XLM-R on Vietnamese (seed 42), does not recur in the second run, where the two inputs receive the same probability, and is attributed to numerical differences in the first run, whose probabilities were not stored (\\texttt{r5\\_s27\\_noerror.csv}). Other groups: errors only on words that carry no diacritic in the intact text (a diacritic added wrongly); at least one diacritic-bearing word restored wrongly. \\emph{Shortfall}: accuracy on intact text minus accuracy on restored text, with 95\\% interval over texts. The groups differ in length (mean number of words) and in the loss, so the comparison is descriptive; groups with fewer than ten texts are omitted. "
+      f"A linear model of the per-text shortfall (points; indicators for the two error types, combination fixed effects, standard errors clustered by text, {int(RA.n.iloc[0]):,} text--combination pairs) gives for at least one error on a diacritic-bearing word and for errors only on other words (indicators, not per-word effects): " + adjn + ". These are associations, not causal effects." + ZNOTE,
+      [" & & \\multicolumn{4}{c}{No lowercase error} & \\multicolumn{4}{c}{Errors only on words without diacritics} & \\multicolumn{4}{c}{Error on a diacritic-bearing word} \\\\", "\\cmidrule(lr){3-6}\\cmidrule(lr){7-10}\\cmidrule(lr){11-14}", "Language & Model" + " & Texts & Words & Loss & \\multicolumn{1}{c}{Shortfall}" * 3 + " \\\\"], rows, "ll rrrl rrrl rrrl", size="\\scriptsize")
 
 doc = ["\\documentclass[10pt,a4paper]{article}", "\\usepackage[margin=1.6cm,landscape]{geometry}", "\\usepackage{cmap}", "\\usepackage[T1]{fontenc}", "\\usepackage{lmodern}", "\\input{glyphtounicode}\\pdfgentounicode=1", "\\usepackage{booktabs,array,caption}", "\\captionsetup{font=small,labelfont=bf,labelsep=period}",
        "\\renewcommand{\\thetable}{S\\arabic{table}}", "\\pagestyle{plain}", "\\begin{document}",
@@ -455,6 +459,77 @@ def s35(l, m):
     return " & ".join([f(x.loss, 2)] + [f"{f(x[f'loss_{t}'], 2)} ({int(x[f'drop_train_{t}'])})" for t in ("0.7", "0.8", "0.9")] + [f(x.gain, 2)] + [f"{f(x[f'gain_{t}'], 2)} ({int(x[f'drop_pool_{t}'])})" for t in ("0.7", "0.8", "0.9")])
 table("Near-duplicate check at three thresholds of cosine similarity (TF-IDF over word unigrams and bigrams of the normalization key; first run; percentage points, affected test texts). Loss on all affected texts and after excluding texts whose most similar training text reaches the threshold (number excluded in parentheses); accuracy regained with the pooled lexicon on all affected texts and after excluding texts with a similar training or pool text. Table~S11 gives the 0.8 threshold with intervals.",
       [" & & \\multicolumn{4}{c}{Loss} & \\multicolumn{4}{c}{Regained, pooled lexicon} \\\\", "\\cmidrule(lr){3-6}\\cmidrule(lr){7-10}", "Language & Model & All & $<$0.7 & $<$0.8 & $<$0.9 & All & $<$0.7 & $<$0.8 & $<$0.9 \\\\"], grid(s35), "ll rrrr rrrr", size="\\scriptsize")
+
+# S36 remedy comparisons under stricter inference; decisions near a Holm threshold with 200,000 resamples; six minus three epochs
+RJ = pd.read_csv(f"{Y}/r5_remedy_joint_holm.csv"); BL = pd.read_csv(f"{Y}/r5_borderline_200k.csv"); TR5 = pd.read_csv(f"{Y}/r5_truncation_remedies.csv"); G5 = pd.read_csv(f"{Y}/r5_mixed6_minus3.csv")
+def _cnt2(df, col):
+    w = df.pivot_table(index=["lang", "model"], columns="contrast", values=col, aggfunc="first").fillna(False).astype(bool)
+    return int(w["lexicon - mixed"].sum()), int(w["lexicon - stripped"].sum()), int((w["lexicon - mixed"] & w["lexicon - stripped"]).sum())
+R44 = RT[RT.measurable_loss].copy(); bl44 = BL[BL.family == "44 remedy contrasts"]
+p2 = R44.merge(bl44[["lang", "model", "contrast", "p200k"]], how="left", on=["lang", "model", "contrast"]); p2["p2"] = p2.p200k.fillna(p2.p)
+from bootlib import holm as _holm
+R44["holm44_200k"] = _holm(p2.p2.values)[0]
+RJ44 = RJ[RJ.measurable_loss]
+crit = [("Resampling of texts, unadjusted (22 combinations)", _cnt(R22, "meas")), ("Resampling of seeds and texts, unadjusted (22)", _cnt(R22, "meas_h")),
+        ("Holm over the 44 comparisons in the 22 combinations (20,000 resamples)", _cnt(R22, "holm44")), ("As above, decisions near the threshold recomputed with 200,000 resamples", _cnt2(R44, "holm44_200k")),
+        ("Holm over all 60 comparisons in the 30 combinations (unchanged with 200,000 resamples)", _cnt(RT, "holm60")),
+        ("Seeds and texts resampled, Holm over the 44 comparisons", _cnt2(RJ44, "h_holm44")), ("Seeds and texts resampled, Holm over all 60 comparisons", _cnt2(RJ, "h_holm60")),
+        ("Texts that fit into 128 tokens intact and stripped, unadjusted (22)", (int((TR5.lex_mix_lo > 0).sum()), int((TR5.lex_fold_lo > 0).sum()), int(((TR5.lex_mix_lo > 0) & (TR5.lex_fold_lo > 0)).sum())))]
+rows = ["\\multicolumn{4}{l}{\\emph{A. Combinations in which the pooled lexicon is measurably more accurate than \\dots}} \\\\", " & mixed training & consistent stripping & both \\\\", "\\addlinespace[2pt]"]
+rows += [f"{lab} & {a} & {b} & {c} \\\\" for lab, (a, b, c) in crit]
+rows += ["\\addlinespace[4pt]", "\\multicolumn{4}{l}{\\emph{B. Holm decisions within a factor of three of their threshold: $p$ with 20,000 and with 200,000 resamples}} \\\\", " & $p$ (20,000) & $p$ (200,000) & threshold \\\\", "\\addlinespace[2pt]"]
+FAM = {"30 losses": "Loss (30 tests)", "60 remedy contrasts": "Remedies (60)", "44 remedy contrasts": "Remedies (44)"}
+for _, x in BL.iterrows():
+    ctr = "" if not isinstance(x.contrast, str) else (", lexicon $-$ mixed" if x.contrast == "lexicon - mixed" else ", lexicon $-$ stripped")
+    chg = " (decision changes)" if ((x.p20k <= x.threshold) != (x.p200k <= x.threshold)) else ""
+    rows.append(f"{FAM[x.family]}: {NAME[x.lang]}, {x.model}{ctr}{chg} & {rd(x.p20k, 4)} & {rd(x.p200k, 5)} & {rd(x.threshold, 5)} \\\\")
+rows += ["\\addlinespace[4pt]", "\\multicolumn{4}{l}{\\emph{C. Six minus three epochs of mixed training (percentage points, affected texts; Table~S28)}} \\\\", " & stripped text, texts & stripped text, seeds + texts & intact text, texts \\\\", "\\addlinespace[2pt]"]
+for l in ("vi", "hu"):
+    for m in MS:
+        a_ = G5[(G5.lang == l) & (G5.model == m) & (G5.input == "r100")].iloc[0]; b_ = G5[(G5.lang == l) & (G5.model == m) & (G5.input == "r0")].iloc[0]
+        rows.append(f"{NAME[l]}, {m} & {ci(a_['diff'], a_.lo, a_.hi, 2, True)} & {{\\scriptsize[{f(a_.h_lo, 2)}, {f(a_.h_hi, 2)}]}}" + ("$^{\\dagger}$" if a_.h_lo > 1e-9 or a_.h_hi < -1e-9 else "") + f" & {ci(b_['diff'], b_.lo, b_.hi, 2, True)} \\\\")
+table("Comparisons of the remedies under stricter inference (first training run; exploratory). A: counts of combinations under each criterion. With seeds resampled, $p$-values come from the same 20,000 joint resamples as the intervals of Table~S4. The pooled lexicon is ahead of both training-side remedies under the strictest criterion for XLM-R on Vietnamese, Hungarian and Polish. Restored inputs were not re-tokenized, so the 128-token subset is defined by the intact and stripped lengths. B: Holm decisions whose $p$-value lies within a factor of three of its threshold, recomputed with 200,000 resamples (the first 20,000 are the same resamples); only the comparison of XLM-R on Slovak with consistent stripping changes, in the 44-test family. C: six-epoch minus three-epoch mixed training; the two schedules also differ in learning-rate trajectory, augmented exposures and checkpoints available for selection, so the difference is that of the schedule, not of the number of epochs alone." + ZNOTE,
+      ["Criterion & \\multicolumn{3}{c}{} \\\\"], rows, "p{9.4cm} lll", size="\\scriptsize")
+# S37 absolute accuracy regained, without selection by the observed loss
+HS = pd.read_csv(f"{Y}/r5_absolute_summary.csv").set_index("subset")
+SUBL = {"all 30": "All 30 combinations", "all 30 without Vietnamese": "All 27 European combinations", "22 measurable": "22 with a measurable loss", "22 measurable, European": "19 European with a measurable loss",
+        "loss >= 1 point": "Loss of at least 1 point", "loss >= 1 point, European": "Loss of at least 1 point, European", "loss >= 2 points": "Loss of at least 2 points", "loss >= 2 points, European": "Loss of at least 2 points, European"}
+RM = ["lexicon", "mixed", "stripping", "lex_train", "lex_full2"]
+rows = ["\\multicolumn{7}{l}{\\emph{A. Median accuracy regained (percentage points)}} \\\\"] + [f"{SUBL[k]} & {int(HS.loc[k, 'n'])} & " + " & ".join(f(HS.loc[k, 'median_' + r], 2) for r in RM) + " \\\\" for k in SUBL]
+rows += ["\\addlinespace[4pt]", "\\multicolumn{7}{l}{\\emph{B. Mean over languages of the mean over models (percentage points)}} \\\\"] + [f"{SUBL[k]} & {int(HS.loc[k, 'n'])} & " + " & ".join(f(HS.loc[k, 'langw_' + r], 2) for r in RM) + " \\\\" for k in ("all 30", "all 30 without Vietnamese", "loss >= 1 point, European")]
+rows += ["\\addlinespace[4pt]", "\\multicolumn{7}{l}{\\emph{C. Median share of the loss regained (\\%)}} \\\\"] + [f"{SUBL[k]} & {int(HS.loc[k, 'n'])} & " + " & ".join(rd(HS.loc[k, 'share_' + r], 1) for r in RM) + " \\\\" for k in SUBL]
+table("Accuracy regained on fully stripped text by each remedy (affected test texts), without and with selection by the observed loss. Run 1: pooled lexicon, mixed training and consistent stripping, each against the model fine-tuned on intact text of run 1. Run 2: training-only and pooled lexicon against the intact-regime model of run 2. Thresholds use the run-1 loss. Absolute differences are the primary measure of the comparison; shares are conditional summaries that weight a combination with a small loss as much as a Vietnamese one and can exceed 100\\% or fall below zero.",
+      [" & & \\multicolumn{3}{c}{Run 1} & \\multicolumn{2}{c}{Run 2} \\\\", "\\cmidrule(lr){3-5}\\cmidrule(lr){6-7}", "Subset & $n$ & Pooled lexicon & Mixed & Stripping & Training-only lexicon & Pooled lexicon \\\\"], rows, "p{6.6cm} r rrr rr")
+# S38 expected accuracy over mixtures of input conditions
+IM = pd.read_csv(f"{Y}/r5_mixtures.csv"); IC5 = pd.read_csv(f"{Y}/r5_mixtures_contrasts.csv")
+METH = ["none (run 2)", "strip-first lexicon (run 2)", "pass-through lexicon (run 2)", "pass-through training-only lexicon (run 2)", "mixed training (run 1)", "consistent stripping (run 1)"]
+MX = [("1/0/0", "intact only"), ("0.9/0.05/0.05", "10\\% stripped"), ("0.5/0.25/0.25", "50\\% stripped"), ("0/0/1", "fully stripped")]
+mt = IM.groupby(["lang", "mix", "method"]).acc.mean()
+rows = []
+for l in ORDER:
+    for i, (mx, lab) in enumerate(MX):
+        vals = [mt.loc[(l, mx, k)] for k in METH]; b = int(np.argmax(vals))
+        rows.append((NAME[l] if i == 0 else "") + f" & {lab} & " + " & ".join(("\\textbf{" + rd(v, 1) + "}") if j == b else rd(v, 1) for j, v in enumerate(vals)) + " \\\\")
+    if l != ORDER[-1]: rows.append("\\addlinespace[2pt]")
+pc = lambda mx, c: IC5[(IC5.mix == mx) & (IC5.contrast == c)]
+cn = "; ".join(f"{lab}, {int((pc(mx, 'pass-through pooled - none').lo > 0).sum())} and {int((pc(mx, 'pass-through pooled - none').hi < 0).sum())}" for mx, lab in MX[:2] + [("0.7/0.15/0.15", "30\\% stripped")] + MX[2:3])
+table("Expected accuracy (\\%, all 2,000 test texts, mean over the three models) when the input is a mixture of intact text, text with half of its diacritic-bearing words stripped (removal rate 0.5) and fully stripped text; \\emph{10\\% stripped} means 90\\% intact, 5\\% half-stripped and 5\\% fully stripped, and \\emph{50\\% stripped} means 50\\%, 25\\% and 25\\%. Each value is the weighted mean of the accuracies on the three versions of the same texts. Highest value of a row in bold. Columns from run 2 and run 1 cross runs (Table~S31). Pass-through pipelines fill in only words without diacritics; on fully stripped text they equal the strip-first pipeline with the same lexicon. Partly stripped input other than rate 0.5 was not evaluated with every pipeline and is not interpolated. Pass-through pipeline with the pooled lexicon minus no remedy: number of the 30 combinations of language and model in which the difference is measurably above and measurably below zero: " + cn + ".",
+      [" & & & \\multicolumn{3}{c}{Lexicon pipelines (run 2)} & \\multicolumn{2}{c}{Retraining (run 1)} \\\\", "\\cmidrule(lr){4-6}\\cmidrule(lr){7-8}", "Language & Input & None & Strip-first & Pass-through & Pass-through, training-only & Mixed & Stripping \\\\"], rows, "ll rrrrrr", size="\\scriptsize")
+# S39 shape of the loss curve: r * loss(1) - loss(r)
+CV = pd.read_csv(f"{Y}/r5_curvature.csv")
+rows = []
+for m in MS:
+    rows.append(("Vietnamese" if m == MS[0] else "") + f" & {m} & " + " & ".join(ci(x.contrast, x.lo, x.hi, 2, True) for x in [CV[(CV.lang == "vi") & (CV.model == m) & (CV.rate == r_)].iloc[0] for r_ in (0.25, 0.5, 0.75)]) + " \\\\")
+rows.append("\\addlinespace[2pt]")
+for l in EU_ORDER:
+    for i, m in enumerate(MS):
+        xs = [CV[(CV.lang == l) & (CV.model == m) & (CV.rate == r_)].iloc[0] for r_ in (0.25, 0.5, 0.75)]
+        rows.append((NAME[l] if i == 0 else "") + f" & {m}{'' if xs[0].measurable else '$^{\\circ}$'} & " + " & ".join(ci(x.contrast, x.lo, x.hi, 2, True) for x in xs) + " \\\\")
+    if l != EU_ORDER[-1]: rows.append("\\addlinespace[2pt]")
+e5 = CV[(CV.lang != "vi") & CV.measurable]
+table("Shape of the loss curve (first run, models fine-tuned on intact text; percentage points, affected test texts): $r$ times the loss under complete removal minus the loss at removal rate $r$. A positive value means that the loss at $r$ is smaller than proportional, that is, the loss grows faster than in proportion to the rate. "
+      f"In Vietnamese the contrast is positive and measurable at every rate for every model. In the 19 European combinations with a measurable loss ($^{{\\circ}}$: no measurable loss), it is measurable in {int((e5.lo > 0).sum())} of {len(e5)} combinations of model and rate (above zero) and below zero in {int((e5.hi < 0).sum())}, so these curves cannot be distinguished from proportional. Each text has one fixed mask, so the contrasts are conditional on these masks." + ZNOTE,
+      ["Language & Model & \\multicolumn{1}{c}{$r=0.25$} & \\multicolumn{1}{c}{$r=0.5$} & \\multicolumn{1}{c}{$r=0.75$} \\\\"], rows, "ll lll", size="\\scriptsize")
 
 NOTES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "supplementary_notes.tex")
 notes = ("\n\\clearpage\n" + open(NOTES, encoding="utf-8").read()) if os.path.exists(NOTES) else ""

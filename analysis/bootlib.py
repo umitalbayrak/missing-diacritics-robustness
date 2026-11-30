@@ -11,7 +11,7 @@
 #   * the 95% interval runs from the 500th smallest to the 500th largest of the 20,000 resampled means (order statistics,
 #     no interpolation);
 #   * the two-sided p-value is 2 * min(share of resampled means <= 0, share >= 0), so ties at zero count in both tails,
-#     with a floor of 1/20,000.
+#     with a floor of 1/20,000 and a ceiling of 1 (ties at zero counted in both tails could otherwise give a value above 1).
 # With these two rules an interval excludes zero exactly when p < 0.05, so the interval and the p-value can never
 # disagree about a borderline case.
 import hashlib
@@ -50,14 +50,24 @@ def paired(d, b=B):
     return d.mean() * 100, lo * 100, hi * 100, p
 
 
-def joint(D, b=B):
-    """Seeds and texts resampled jointly; D is seed x text. Returns (lo, hi) in points."""
+def _joint_means(D, b=B):
     D = np.asarray(D, dtype=float); S, n = D.shape; r = _rng(D); out = np.empty(b)
     for i in range(0, b, 250):
         k = min(250, b - i); si = r.integers(0, S, (k, S)); ti = r.integers(0, n, (k, n))
         out[i:i + k] = D[si[:, :, None], ti[:, None, :]].mean((1, 2))
-    lo, hi, _ = _summ(out)
+    return out
+
+
+def joint(D, b=B):
+    """Seeds and texts resampled jointly; D is seed x text. Returns (lo, hi) in points."""
+    lo, hi, _ = _summ(_joint_means(D, b))
     return lo * 100, hi * 100
+
+
+def joint_p(D, b=B):
+    """As joint(), from the same resamples, with the two-sided p-value: (lo, hi, p)."""
+    lo, hi, p = _summ(_joint_means(D, b))
+    return lo * 100, hi * 100, p
 
 
 def interval(bs):
