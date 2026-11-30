@@ -93,7 +93,11 @@ The code in `notebooks/` and `analysis/` is released under the MIT License (see 
 
 ## Citation
 
-If you use this repository, please cite the article (see `CITATION.cff`). The archived release has a DOI on Zenodo.
+If you use this repository, please cite the article (see `CITATION.cff`) and the archived software:
+
+> Ü. Albayrak, *Missing Diacritics in User-Generated Text: code, split identifiers and results*, Zenodo, 2026. doi: [10.5281/zenodo.24696143](https://doi.org/10.5281/zenodo.24696143)
+
+This DOI always resolves to the latest version; version v1.0.0 has the DOI [10.5281/zenodo.24696144](https://doi.org/10.5281/zenodo.24696144).
 
 ## Use of generative AI
 

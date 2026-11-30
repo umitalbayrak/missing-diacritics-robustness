@@ -7,6 +7,15 @@ authors:
     affiliation: "Department of Computer Technologies, Ilgın Vocational School, Selçuk University, Konya, Türkiye"
     orcid: "https://orcid.org/0000-0002-7942-7191"
 version: 1.0.0
+doi: 10.5281/zenodo.24696143
+date-released: 2026-11-30
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24696143
+    description: "Concept DOI (all versions)"
+  - type: doi
+    value: 10.5281/zenodo.24696144
+    description: "Version v1.0.0"
 license: MIT
 repository-code: "https://github.com/umitalbayrak/missing-diacritics-robustness"
 keywords: [diacritics, multilingual language models, robustness, sentiment analysis, text normalization]
