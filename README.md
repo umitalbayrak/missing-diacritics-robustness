@@ -50,8 +50,8 @@ python analysis/turkish_rerun.py > analysis/output/turkish_rerun.txt            
 python analysis/mixed_training_long.py > analysis/output/mixed_training_long.txt    # six-epoch mixed training (notebook 06)
 python analysis/vietnamese_models.py > analysis/output/vietnamese_models.txt        # Vietnamese-specific encoders
 python analysis/fourth_review_checks.py > analysis/output/fourth_review_checks.txt  # 60-comparison Holm, drift between runs, six-epoch seeds and rate 0.5, regained intervals (Tables 7-9), all-text losses and F1, restoration errors, leave-one-language-out regression, truncation, cleaning flow
+python analysis/fig_data.py            # collects results into analysis/output/figdata.pkl (needs the loss tests above; run before fifth_review_checks.py)
 python analysis/fifth_review_checks.py > analysis/output/fifth_review_checks.txt    # PhoBERT vs mDeBERTa on SIB-200, positive-class shares, Yoruba topic results, shares regained; Holm with seeds resampled, borderline decisions with 200,000 resamples, absolute gains, input mixtures, loss-curve shape, truncation subset for the remedies, capped predicted probabilities, Table S27 check
-python analysis/fig_data.py            # collects results into analysis/output/figdata.pkl (needs the loss tests above)
 python analysis/fig0_overview.py       # Fig. 1 (study design)
 python analysis/fig1_loss.py           # Fig. 2
 python analysis/fig2_dose.py           # Fig. 3
