@@ -2,7 +2,7 @@
 
 Code, split identifiers and text-free results for the article
 
-> Ü. Albayrak, "Missing Diacritics in User-Generated Text: A Cross-Lingual Robustness Study of Multilingual Sentiment Classifiers and Low-Cost Remedies," manuscript, 2026.
+> Ü. Albayrak, "Missing Diacritics in User-Generated Text: A Cross-Lingual Robustness Study of Multilingual Sentiment Classifiers and Low-Cost Remedies," submitted to *IEEE Access*, 2026.
 
 The study fine-tunes multilingual encoders (XLM-R, mBERT, mDeBERTa) for binary sentiment classification on user-generated text in ten Latin-script languages (Vietnamese, Czech, Hungarian, Slovak, Turkish, Polish, Swedish, French, Spanish, German), removes a controlled share of diacritics from the test text, and compares three low-cost remedies: lexicon-based restoration of the input, fine-tuning on mixed text, and consistent stripping. Supplementary experiments use multi-way parallel topic data (SIB-200), two zero-shot LLMs (Qwen3-4B and Qwen3-8B), Vietnamese-specific encoders (PhoBERT, ViSoBERT) and two control corpora (Polish tweets, Yoruba tweets). A second training run of the reference configuration evaluates variants of the restoration step (lexicon built from the training texts alone, pass-through restoration, a lexicon from another domain) and separates tone marks from segmental marks in Vietnamese. A Turkish rerun measures the effect of correcting the restoration of the dotted capital İ.
 
@@ -97,7 +97,7 @@ If you use this repository, please cite the article (see `CITATION.cff`) and the
 
 > Ü. Albayrak, *Missing Diacritics in User-Generated Text: code, split identifiers and results*, Zenodo, 2026. doi: [10.5281/zenodo.24696143](https://doi.org/10.5281/zenodo.24696143)
 
-This DOI always resolves to the latest version; version v1.0.0 has the DOI [10.5281/zenodo.24696144](https://doi.org/10.5281/zenodo.24696144).
+This DOI always resolves to the latest version; version v1.0.0 has the DOI [10.5281/zenodo.24696144](https://doi.org/10.5281/zenodo.24696144). Version v1.0.1 is the state of the repository at submission to *IEEE Access* (1 December 2026).
 
 ## Use of generative AI
 

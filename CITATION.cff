@@ -6,9 +6,9 @@ authors:
     given-names: Ümit
     affiliation: "Department of Computer Technologies, Ilgın Vocational School, Selçuk University, Konya, Türkiye"
     orcid: "https://orcid.org/0000-0002-7942-7191"
-version: 1.0.0
+version: 1.0.1
 doi: 10.5281/zenodo.24696143
-date-released: 2026-11-30
+date-released: 2026-12-01
 identifiers:
   - type: doi
     value: 10.5281/zenodo.24696143
@@ -27,4 +27,4 @@ preferred-citation:
       given-names: Ümit
       orcid: "https://orcid.org/0000-0002-7942-7191"
   year: 2026
-  notes: "Manuscript"
+  notes: "Submitted to IEEE Access"

@@ -1,7 +1,7 @@
 {
   "title": "Missing Diacritics in User-Generated Text: code, split identifiers and results",
   "upload_type": "software",
-  "description": "Code, hashed split identifiers and text-free results (scores and per-item predictions) for the article 'Missing Diacritics in User-Generated Text: A Cross-Lingual Robustness Study of Multilingual Sentiment Classifiers and Low-Cost Remedies'. The analysis scripts rebuild every table, figure and number of the article and its supplement from the stored predictions. No corpus text is redistributed; the benchmark corpora are obtained from their original sources. Code: MIT License; derived results: CC BY 4.0 (see README).",
+  "description": "Code, hashed split identifiers and text-free results (scores and per-item predictions) for the article (submitted to IEEE Access) 'Missing Diacritics in User-Generated Text: A Cross-Lingual Robustness Study of Multilingual Sentiment Classifiers and Low-Cost Remedies'. The analysis scripts rebuild every table, figure and number of the article and its supplement from the stored predictions. No corpus text is redistributed; the benchmark corpora are obtained from their original sources. Code: MIT License; derived results: CC BY 4.0 (see README).",
   "creators": [
     {
       "name": "Albayrak, Ümit",
@@ -21,5 +21,6 @@
     "Vietnamese"
   ],
   "language": "eng",
-  "access_right": "open"
+  "access_right": "open",
+  "version": "1.0.1"
 }
